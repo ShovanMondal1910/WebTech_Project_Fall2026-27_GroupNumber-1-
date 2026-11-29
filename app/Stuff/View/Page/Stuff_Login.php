@@ -5,8 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Staff Login</title>
-    <link rel="stylesheet" href="../Design/Stuff_Login.css">
-    <script src="../JS/Stuff_Login.js" defer></script>
+    <link rel="stylesheet" href="../Design/Staff_Login.css">
+    <script src="../JS/Staff_Login.js" defer></script>
 </head>
 
 <body>
@@ -56,7 +56,7 @@
   </form>
 
     <div class="register-text">
-        New user? <a href="Stuff_Registration.php">Register here</a>
+        New user? <a href="Staff_Registration.php">Register here</a>
     </div>
 
 </body>
