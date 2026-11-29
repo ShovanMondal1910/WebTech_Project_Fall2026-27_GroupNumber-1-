@@ -36,11 +36,11 @@
                 </a>
             </div>
 
-            <div class="user-card stuff">
-                <h2>Stuff</h2>
+            <div class="user-card staff">
+                <h2>Staff</h2>
                 <p>Registers with department, role, shift, and qualifications.</p>
-                <a href="Stuff\View\Page\Stuff_Login.php">
-                    <button type="button" class="user-btn" onclick="goToRegistration('stuff')">Stuff Registration</button>
+                <a href="Staff\View\Page\Staff_Login.php">
+                    <button type="button" class="user-btn" onclick="goToRegistration('staff')">Staff Registration</button>
                 </a>
             </div>
 
