@@ -3,32 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../Design/viewallstuffs.css">
-    <script src="../JS/ViewAllStuffs.js" defer></script>
-    <title>View All Stuffs</title>
+    <link rel="stylesheet" href="../Design/viewallstaffs.css">
+    <script src="../JS/ViewAllStaffs.js" defer></script>
+    <title>View All Staffs</title>
 </head>
 
 <body>
 <div class="topnav">
-    <a href="Stuff_Welcome.html">Stuff Panel</a>
-    <a href="ViewAllStuffs.html" class="active">View All Stuffs</a>
-    <a href="UpdateStuff.html">Update Stuff</a>
-    <a href="SellMedicine.html">Sell Medicine</a>
+    <a href="Staff_Welcome.php">Staff Panel</a>
+    <a href="ViewAllStaffs.php" class="active">View All Staffs</a>
+    <a href="UpdateStaff.php">Update Staff</a>
+    <a href="SellMedicine.php">Sell Medicine</a>
 </div>
 
    <img src="../../design/images/logo.png" id="logo" alt="Logo">
     <br>
 
-    <h1>All Stuffs Information</h1>
+    <h1>All Staffs Information</h1>
 
     <form id="searchForm" action="" method="post">
         <fieldset>
-            <legend> Search Stuff </legend>
+            <legend> Search Staff </legend>
             <table>
                 <tr>
-                    <td><label for="search"> Search Stuff : </label></td>
+                    <td><label for="search"> Search Staff : </label></td>
                     <td>
-                        <input type="text" name="search" id="search" placeholder="Search by Stuff ID / Employee Code / Name">
+                        <input type="text" name="search" id="search" placeholder="Search by Staff ID / Employee Code / Name">
                         <p id="SearchError"></p>
                     </td>
                     <td><input type="submit" id="searchBtn" value="Search"></td>
@@ -38,10 +38,10 @@
     </form>
     <br>
 
-    <table id="stuffTable" border="1" cellpadding="8" cellspacing="0" width="100%">
+    <table id="staffTable" border="1" cellpadding="8" cellspacing="0" width="100%">
         <thead>
             <tr>
-                <th>Stuff ID</th>
+                <th>Staff ID</th>
                 <th>Employee Code</th>
                 <th>Name</th>
                 <th>Phone</th>
@@ -66,7 +66,7 @@
                 <td>2026-01-10</td>
                 <td>Active</td>
                 <td>
-                    <a href="UpdateStuff.html">Edit</a>
+                    <a href="UpdateStaff.php">Edit</a>
                     <a href="#" class="deleteLink">Delete</a>
                 </td>
             </tr>
@@ -81,7 +81,7 @@
                 <td>2026-03-15</td>
                 <td>Active</td>
                 <td>
-                    <a href="UpdateStuff.html">Edit</a>
+                    <a href="UpdateStaff.php">Edit</a>
                     <a href="#" class="deleteLink">Delete</a>
                 </td>
             </tr>
@@ -96,7 +96,7 @@
                 <td>2026-05-20</td>
                 <td>On Leave</td>
                 <td>
-                    <a href="UpdateStuff.html">Edit</a>
+                    <a href="UpdateStaff.php">Edit</a>
                     <a href="#" class="deleteLink">Delete</a>
                 </td>
             </tr>
