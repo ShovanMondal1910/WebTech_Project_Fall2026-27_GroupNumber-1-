@@ -1,3 +1,10 @@
+<?php
+//require"";
+//require_once"";
+
+include"../../controllers/RegistrationController.php;
+?>
+
 <!DOCTYPE html>
 <html lang="en-US">
     <head>
