@@ -2,7 +2,7 @@
 //require"";
 //require_once"";
 
-include"../../controllers/RegistrationController.php;
+include"../controllers/RegistrationController.php";
 ?>
 
 <!DOCTYPE html>
@@ -27,7 +27,10 @@ include"../../controllers/RegistrationController.php;
                <table>
                 <tr>
                     <td> <label for="CustomerName"> Customer Name :  </label> </td>
-                    <td> <input type="text" name="CustomerName" id="CustomerName" for="CustomerName" placeholder="Enter Your Name"> 
+                    <td> <input type="text" name="CustomerName" id="CustomerName" for="CustomerName" placeholder="Enter Your Name" value="<?php echo htmlspecialchars($Name); ?>">
+                    <span class="error">
+                        <?php echo $NameError; ?>
+                    </span> 
                     <p id="CustomerNameError" class="Errors"></p></td>
                 </tr>
 
