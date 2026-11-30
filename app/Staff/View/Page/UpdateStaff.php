@@ -3,30 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../Design/UpdateStuff.css">
-    <script src="../JS/UpdateStuff.js" defer></script>
-    <title>Update Stuff</title>
+    <link rel="stylesheet" href="../Design/UpdateStaff.css">
+    <script src="../JS/UpdateStaff.js" defer></script>
+    <title>Update Staff</title>
 </head>
 
 <body>
 <div class="topnav">
-    <a href="Stuff_Welcome.html">Stuff Panel</a>
-    <a href="ViewAllStuffs.html">View All Stuffs</a>
-    <a href="UpdateStuff.html" class="active">Update Stuff</a>
-    <a href="SellMedicine.html">Sell Medicine</a>
+    <a href="Staff_Welcome.php">Staff Panel</a>
+    <a href="ViewAllStaffs.php">View All Staffs</a>
+    <a href="UpdateStaff.php" class="active">Update Staff</a>
+    <a href="SellMedicine.php">Sell Medicine</a>
 </div>
     <img src="../../design/images/logo.png" id="logo" alt="Logo">
     <br>
-    <h1>Update Stuff</h1>
+    <h1>Update Staff</h1>
 
     <form id="searchForm" action="" method="post">
         <fieldset>
-            <legend> Search Stuff </legend>
+            <legend> Search Staff </legend>
             <table>
                 <tr>
-                    <td><label for="search"> Stuff ID / Name : </label></td>
+                    <td><label for="search"> Staff ID / Name : </label></td>
                     <td>
-                        <input type="text" name="search" id="search" placeholder="Enter Stuff ID or Stuff Name">
+                        <input type="text" name="search" id="search" placeholder="Enter Staff ID or Staff Name">
                         <p id="SearchError"></p>
                     </td>
                 </tr>
@@ -41,19 +41,19 @@
 
     <form id="updateForm" action="" method="post">
         <fieldset>
-            <legend> Stuff Personal Information </legend>
+            <legend> Staff Personal Information </legend>
             <table>
                 <tr>
-                    <td><label for="stuffId"> Stuff ID : </label></td>
+                    <td><label for="stuffId"> Staff ID : </label></td>
                     <td>
-                        <input type="text" name="stuffId" id="stuffId" placeholder="Search a stuff first" readonly>
+                        <input type="text" name="stuffId" id="stuffId" placeholder="Search a staff first" readonly>
                         <p id="StuffIdError"></p>
                     </td>
                 </tr>
                 <tr>
-                    <td><label for="name"> Stuff Name : </label></td>
+                    <td><label for="name"> Staff Name : </label></td>
                     <td>
-                        <input type="text" name="name" id="name" placeholder="Enter Stuff Name">
+                        <input type="text" name="name" id="name" placeholder="Enter Staff Name">
                         <p id="NameError"></p>
                     </td>
                 </tr>
@@ -125,7 +125,7 @@
         <br>
 
         <div class="button-group">
-            <input type="submit" id="submit" value="Update Stuff">
+            <input type="submit" id="submit" value="Update Staff">
             <input type="reset" id="reset" value="Reset">
         </div>
     </form>

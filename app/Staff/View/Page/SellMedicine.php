@@ -12,9 +12,9 @@
 <body>
 
 <div class="topnav">
-    <a href="Stuff_Welcome.php">Stuff Panel</a>
-    <a href="ViewAllStuffs.php">View All Stuffs</a>
-    <a href="UpdateStuff.php">Update Stuff</a>
+    <a href="Staff_Welcome.php">Staff Panel</a>
+    <a href="ViewAllStaffs.php">View All Staffs</a>
+    <a href="UpdateStaff.php">Update Staff</a>
     <a href="SellMedicine.php" class="active">Sell Medicine</a>
 </div>
 

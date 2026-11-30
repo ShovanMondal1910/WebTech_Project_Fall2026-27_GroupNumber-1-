@@ -4,9 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Stuff Login</title>
-    <link rel="stylesheet" href="../Design/Stuff_Login.css">
-    <script src="../JS/Stuff_Login.js" defer></script>
+    <title>Staff Login</title>
+    <link rel="stylesheet" href="../Design/Staff_Login.css">
+    <script src="../JS/Staff_Login.js" defer></script>
 </head>
 
 <body>
@@ -17,7 +17,7 @@
 
     <img src="../../design/images/logo.png" id="logo" alt="Logo">
     <br>
-    <h1>Stuff Login</h1>
+    <h1>Staff Login</h1>
     
   <form id="loginForm" action="" method="post">
 
@@ -56,7 +56,7 @@
   </form>
 
     <div class="register-text">
-        New user? <a href="Stuff_Registration.php">Register here</a>
+        New user? <a href="Staff_Registration.php">Register here</a>
     </div>
 
 </body>

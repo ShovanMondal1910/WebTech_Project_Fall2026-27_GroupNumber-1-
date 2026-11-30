@@ -4,10 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Stuff Registration</title>
-    <link rel="stylesheet" href="../Design/Stuff_Registration.css">
-    <script src="../JS/Stuff_Registration.js" defer></script>
-</head>
+    <title>Staff Registration</title>
+    <link rel="stylesheet" href="../Design/Staff_Registration.css">
+    <script src="../JS/Staff_Registration.js" defer></scr</head>
 
 <body>
 
@@ -17,17 +16,17 @@
 
     <img src="../../design/images/logo.png" id="logo" alt="Logo">
     <br>
-    <h1>Stuff Registration</h1>
+    <h1>Staff Registration</h1>
 
-    <form id="stuffForm" action="" method="post">
+    <form id="staffForm" action="" method="post">       
 
         <fieldset>
-            <legend> Stuff Personal Information </legend>
+            <legend> Staff Personal Information </legend>
             <table>
                 <tr>
-                    <td><label for="name"> Stuff Name : </label></td>
-                    <td>
-                        <input type="text" name="name" id="name" placeholder="Enter Stuff Name">
+                    <td><label for="name"> Staff Name : </label></td>
+                    <td>                
+                        <input type="text" name="name" id="name" placeholder="Enter Staff Name">
                         <p id="NameError"></p>
                     </td>
                 </tr>
@@ -65,7 +64,7 @@
         <br>
 
         <fieldset>
-            <legend> Stuff Job Information </legend>
+            <legend> Staff Job Information </legend>
             <table>
                 <tr>
                     <td><label for="department"> Department : </label></td>
@@ -154,7 +153,7 @@
         <br>
 
         <div class="button-group">
-            <input type="submit" id="submit" value="Create Stuff">
+            <input type="submit" id="submit" value="Create Staff">
             <input type="reset" id="reset" value="Reset">
         </div>
 
