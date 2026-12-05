@@ -230,8 +230,7 @@ if (($_SERVER["REQUEST_METHOD"] ?? "") === "POST")
     $UsernameError        = validateUsername($Username);
     $PasswordError        = validatePassword($Password);
 
-    $isValid =
-        $DoctorNameError === "" && $DOBError === "" && $GenderError === "" &&
+    $isValid =$DoctorNameError === "" && $DOBError === "" && $GenderError === "" &&
         $PhoneError === "" && $EmailError === "" && $AddressError === "" &&
         $LicenseError === "" && $SpecializationError === "" && $QualificationError === "" &&
         $DesignationError === "" && $VisitingDaysError === "" && $VisitingHoursError === "" &&
