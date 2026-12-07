@@ -90,10 +90,6 @@ function validatePhone() {
         Error.innerHTML = "Phone number must start with 01";
         return false;
     }
-    else if (phone.length < 11) {
-        Error.innerHTML = "Phone number must be at least 11 digits";
-        return false;
-    }
     else {
         Error.innerHTML = "";
         return true;
@@ -104,14 +100,9 @@ function validateEmail() {
     let email = document.getElementById("email").value;
     let Error = document.getElementById("EmailError");
 
-    let emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 
     if (email == "") {
         Error.innerHTML = "Enter email address";
-        return false;
-    }
-    else if (!emailPattern.test(email)) {
-        Error.innerHTML = "Enter a valid email address (e.g., name@example.com)";
         return false;
     }
     else {
@@ -191,7 +182,7 @@ function validateDesignation() {
 }
 
 function validateVisitingDays() {
-    let days = document.querySelectorAll('input[name="visitingDays"]');
+    let days = document.querySelectorAll('input[name="visitingDays[]"]');
     let Error = document.getElementById("VisitingDaysError");
     let hasDay = false;
 

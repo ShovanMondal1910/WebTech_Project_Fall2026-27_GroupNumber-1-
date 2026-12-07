@@ -208,7 +208,7 @@ if (($_SERVER["REQUEST_METHOD"] ?? "") === "POST")
     $Specialization  = trim($_POST["specialization"]   ?? "");
     $Qualification   = trim($_POST["qualification"]    ?? "");
     $Designation     = trim($_POST["designation"]      ?? "");
-    $VisitingDays    = $_POST["visitingDays"]          ?? [];
+    $VisitingDays    = (isset($_POST["visitingDays"]) && is_array($_POST["visitingDays"])) ? $_POST["visitingDays"] : [];
     $VisitingHours   = trim($_POST["visitingHours"]    ?? "");
     $ConsultationFee = trim($_POST["consultationFee"]  ?? "");
     $Username        = trim($_POST["username"]         ?? "");
@@ -238,7 +238,7 @@ if (($_SERVER["REQUEST_METHOD"] ?? "") === "POST")
 
     if ($isValid)
     {
-        header("Location: Login.php");
+        header("Location: login.php");
         exit();
     }
 }
