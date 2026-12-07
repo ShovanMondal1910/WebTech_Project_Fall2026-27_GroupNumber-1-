@@ -10,7 +10,7 @@ $VisitingDays = (isset($VisitingDays) && is_array($VisitingDays)) ? $VisitingDay
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Add Doctor</title>
     <link rel="stylesheet" href="../views/css/doctor.css">
-    <script src="../views/js/add_doctor_validation.js" defer></script>
+    <script src="../views/js/add_doctor_validation.js?v=2" defer></script>
 </head>
 
 <body>
