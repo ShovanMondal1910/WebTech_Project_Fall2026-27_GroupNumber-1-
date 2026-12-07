@@ -267,3 +267,19 @@ function validatePassword() {
     }
 }
 
+function reset_doctor_form() {
+    let form = document.getElementById("doctorForm");
+
+    form.querySelectorAll("input:not([type='submit']):not([type='reset']):not([type='radio']):not([type='checkbox']), textarea")
+        .forEach(el => el.value = "");
+
+    form.querySelectorAll("select").forEach(el => el.selectedIndex = 0);
+
+    form.querySelectorAll("input[type='radio'], input[type='checkbox']")
+        .forEach(el => el.checked = false);
+
+    form.querySelectorAll(".Errors").forEach(el => el.innerHTML = "");
+
+    return false;
+}
+

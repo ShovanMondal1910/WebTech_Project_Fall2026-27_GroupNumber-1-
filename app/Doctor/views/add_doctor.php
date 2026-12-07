@@ -10,7 +10,7 @@ $VisitingDays = (isset($VisitingDays) && is_array($VisitingDays)) ? $VisitingDay
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Add Doctor</title>
     <link rel="stylesheet" href="../views/css/doctor.css">
-    <script src="../views/js/add_doctor_validation.js?v=2" defer></script>
+    <script src="../views/js/add_doctor_validation.js?v=3" defer></script>
 </head>
 
 <body>
@@ -200,7 +200,7 @@ $VisitingDays = (isset($VisitingDays) && is_array($VisitingDays)) ? $VisitingDay
 
         <div class="button-group">
             <input type="submit" id="submit" value="Add Doctor">
-            <input type="reset" id="reset" value="Reset">
+            <input type="reset" id="reset" value="Reset" onclick="return reset_doctor_form()">
         </div>
 
     </form>
