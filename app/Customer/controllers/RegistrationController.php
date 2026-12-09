@@ -85,3 +85,37 @@ function validateFile()
 
     return "";
 }
+
+function validateCitizen($Citizen)
+{
+    if($Citizen == "")
+      {
+          return "Citizenship Required";
+      }
+
+    $Countries = ["BD", "IND", "PAK", "USA", "UK", "AUS", "JP", "CN",
+                  "MR", "SA", "SG", "TH", "CA", "FR", "GE", "SK",
+                  "MAL", "UAE"];
+
+    if(!in_array($Citizen, $Countries))
+      {
+          return "Select a Valid Country";
+      }
+
+    return "";
+}
+
+function validateUserName($UserName)
+{
+    if($UserName == "")
+      {
+          return "Username Is Required";
+      }
+
+    if(!preg_match("/^[a-zA-Z0-9_]{4,20}$/", $UserName))
+      {
+          return "Username Must be 4-20 characters (letters, numbers, underscore)";
+      }
+
+    return "";
+}
