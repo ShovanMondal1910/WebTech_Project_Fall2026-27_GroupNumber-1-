@@ -1,6 +1,6 @@
 <?php
 $Page = "register";
-include __DIR__ . "/../Controller/Staff_Control.php";
+include __DIR__ . "/../../Controllers/Staff_regControl.php";
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -14,11 +14,11 @@ include __DIR__ . "/../Controller/Staff_Control.php";
 
 <body>
 
-    <a href="../../index.php" target="_top">
+    <a href="../../../index.php" target="_top">
         <button type="button" id="back">Home</button>
     </a>
 
-    <img src="../../design/images/logo.png" id="logo" alt="Logo">
+    <img src="../images/logo.png" id="logo" alt="Logo">
     <br>
     <h1>Staff Registration</h1>
 
