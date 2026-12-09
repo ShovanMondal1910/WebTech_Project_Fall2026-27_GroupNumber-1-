@@ -68,9 +68,7 @@ include "../../controllers/LoginController.php";
                 
             </div>
 
-            <p class="error">
-                <?php echo $Message; ?>
-            </p>
+            <p class="error"> <?php echo $Message; ?> </p>
         </form>
     </body>
     </html>
