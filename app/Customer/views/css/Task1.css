@@ -1,0 +1,100 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 17px;
+    color: darkslategrey;
+    background-color: honeydew;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 30px 20px;
+}
+
+h1 {
+    text-align: center;
+    color: darkgreen;
+    border: 2px solid darkgreen;
+    padding: 12px 0;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    background-color: lightgreen;
+}
+
+form {
+    background-color: white;
+    border: 2px solid darkgreen;
+    border-radius: 10px;
+    padding: 22px;
+    box-shadow: 0 4px 14px rgba(30, 65, 48, 0.07);
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-top: 16px;
+    margin-bottom: 6px;
+}
+
+form label:first-of-type {
+    margin-top: 0;
+}
+
+input[type="text"],
+input[type="tel"],
+input[type="email"],
+input[type="password"] {
+    display: block;
+    width: 100%;
+    padding: 10px 12px;
+    font-family: inherit;
+    font-size: 15px;
+    color: darkslategrey;
+    background-color: whitesmoke;
+    border: 1px solid darkgreen;
+    border-radius: 7px;
+    transition: 0.3s;
+}
+
+input[type="text"]:focus,
+input[type="tel"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus {
+    outline: none;
+    border-color: seagreen;
+    background-color: white;
+    box-shadow: 0 0 5px rgba(53, 107, 76, 0.3);
+}
+
+.error {
+    display: block;
+    color: firebrick;
+    font-size: 13px;
+    font-weight: normal;
+    margin-top: 4px;
+    min-height: 16px;
+}
+
+input[type="submit"] {
+    display: block;
+    width: 250px;
+    margin: 24px auto 0;
+    padding: 13px 20px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: bold;
+    color: white;
+    background-color: darkgreen;
+    border: 1px solid darkgreen;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+input[type="submit"]:hover {
+    background-color: darkseagreen;
+    color: darkgreen;
+    border-color: darkseagreen;
+    box-shadow: 0 4px 12px rgba(30, 65, 48, 0.2);
+}
