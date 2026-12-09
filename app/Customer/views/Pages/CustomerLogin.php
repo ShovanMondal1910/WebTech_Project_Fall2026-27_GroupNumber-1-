@@ -9,7 +9,7 @@
         <script src="../js/CustomerLoginValidation.js"></script>
     </head>
     <body>
-        <img src="../../admin/page/logo.png" id="logo" alt="Logo"> 
+        <img src="../../../admin/Views/logo.png" id="logo" alt="Logo"> 
         <br>
 
         <h1>Login </h1>
