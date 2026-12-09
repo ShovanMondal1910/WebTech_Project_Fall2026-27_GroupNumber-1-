@@ -42,11 +42,19 @@ if(($Page ?? "") == "login")
         $UserNameError = "";
         $PasswordError = "";
         $LoginError = "";
+        $Remember = false;
+
+        if(isset($_COOKIE["remember_user"]))
+            {
+                $UserName = $_COOKIE["remember_user"];
+                $Remember = true;
+            }
 
         if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
             {
                 $UserName = trim($_POST["username"] ?? "");
                 $Password = $_POST["password"] ?? "";
+                $Remember = isset($_POST["remember"]);
 
                 $UserNameError = validateUserName($UserName);
                 $PasswordError = validatePassword($Password);
@@ -71,6 +79,15 @@ if(($Page ?? "") == "login")
                                         $_SESSION["stuff_id"] = $Staff["stuffId"];
                                         $_SESSION["username"] = $User["username"];
                                         $_SESSION["name"] = $User["name"];
+
+                                        if($Remember)
+                                            {
+                                                setcookie("remember_user", $UserName, time() + 86400, "/");
+                                            }
+                                        else
+                                            {
+                                                setcookie("remember_user", "", time() - 86400, "/");
+                                            }
 
                                         header("Location: Staff_Welcome.php");
                                         exit();

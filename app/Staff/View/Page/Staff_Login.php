@@ -42,6 +42,9 @@ include __DIR__ . "/../../Controllers/Staff_loginControl.php";
                     </td>
                 </tr>
             </table>
+            <p>
+                <input type="checkbox" name="remember" id="remember" <?php if($Remember) echo "checked"; ?>> Remember Me
+            </p>
             <p id="LoginError"><?php echo $LoginError; ?></p>
         </fieldset>
         <br>
