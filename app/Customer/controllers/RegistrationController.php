@@ -24,3 +24,14 @@ function validateDOB($DOB)
         }
     return"";
 }
+
+function validateGender($Gender)
+{
+    if($GEnder=="")
+        {
+            return "Gender is Required";
+        }
+    return"";
+    
+}
+
