@@ -16,7 +16,7 @@ include"../../controllers/RegistrationController.php";
         <br>
 
         <h1>Customer Registration Page </h1>
-        <form method="post" action="">
+        <form method="post" action="" enctype="multipart/form-data">
         
 
             <fieldset>
@@ -25,9 +25,11 @@ include"../../controllers/RegistrationController.php";
                 <tr>
                     <td> <label for="CustomerName"> Customer Name :  </label> </td>
                     <td> <input type="text" name="CustomerName" id="CustomerName" for="CustomerName" placeholder="Enter Your Name" value="<?php echo htmlspecialchars($Name); ?>">
+                    
                     <span class="error">
                         <?php echo $NameError; ?>
-                    </span> 
+                    </span>
+
                     <p id="CustomerNameError" class="Errors"></p></td>
                 </tr>
 
