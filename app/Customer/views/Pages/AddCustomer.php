@@ -10,12 +10,12 @@ include"../controllers/RegistrationController.php";
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="css/CustomerStyle.css"> 
+        <link rel="stylesheet" href="../css/CustomerStyle.css"> 
         <title> Customer Registration Form </title>
-        <script src="js/CustomerValidation.js"></script>
+        <script src="../js/CustomerValidation.js"></script>
     </head>
     <body>
-        <img src="../../admin/page/logo.png" id="logo" alt="Logo"> 
+        <img src="../../../admin/page/logo.png" id="logo" alt="Logo"> 
         <br>
 
         <h1>Customer </h1>
