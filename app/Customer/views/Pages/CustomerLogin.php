@@ -1,3 +1,7 @@
+<?php
+include "../../controllers/LoginController.php
+?>
+
 <!DOCTYPE html>
 <html lang="en-US">
     <head>
