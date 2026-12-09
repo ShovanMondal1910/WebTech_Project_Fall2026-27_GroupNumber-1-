@@ -45,8 +45,17 @@ include "../../controllers/LoginController.php";
                     </td>
                 </tr>
                 </table>
+
+                <br>
+                <input type="checkbox" name="remember" id="remember"
+                value="1"
+                <?php if(isset($Remember) && $Remember) echo "checked"; ?>>
+
+                <label for="remember">Remember Me</label>
+
                 </fieldset>
                 <br>
+
                 <label for="signup"> Create new account </label>
                 <label for ="signup"><a href="AddCustomer.php">Sign Up</a></label>
                 <br>
@@ -58,6 +67,8 @@ include "../../controllers/LoginController.php";
                
                 
             </div>
+
+            <p class="error"> <?php echo $Message; ?> </p>
         </form>
     </body>
     </html>

@@ -61,18 +61,17 @@ nav a:not(.active):hover{
 
 
 
-.welcome-section{
-    width:100%;
+.welcome-section {
+    width: 100%;
     min-height: 290px;
     text-align: left;
     padding: 55px 7%;
-    background-color: #e3f2e8;
-    background-image: url('../photos/CustomerHome.jpg');
-    background-repeat: no-repeat;
-    
-    background-size: cover;
-    background-position: right center;
 
+    background-color: #e3f2e8;
+    background-image: url("../photos/CustomerHome.jpg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
 }
 
 .welcome-section h1{
