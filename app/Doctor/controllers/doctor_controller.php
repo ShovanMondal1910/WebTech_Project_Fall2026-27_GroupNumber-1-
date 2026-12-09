@@ -163,38 +163,9 @@ function validatePassword($Password)
 
 
 
-$DoctorName         = "";
-$DOB                = "";
-$Gender             = "";
-$Phone              = "";
-$Email              = "";
-$Address            = "";
-$LicenseNo          = "";
-$Specialization     = "";
-$Qualification      = "";
-$Designation        = "";
+$DoctorName = $DOB = $Gender = $Phone = $Email = $Address = $LicenseNo = $Specialization = $Qualification = $Designation = $VisitingHours = $ConsultationFee = $Username = $Password = "";
 $VisitingDays       = [];
-$VisitingHours      = "";
-$ConsultationFee    = "";
-$Username           = "";
-$Password           = "";
-
-
-$DoctorNameError        = "";
-$DOBError               = "";
-$GenderError            = "";
-$PhoneError             = "";
-$EmailError             = "";
-$AddressError           = "";
-$LicenseError           = "";
-$SpecializationError    = "";
-$QualificationError     = "";
-$DesignationError       = "";
-$VisitingDaysError      = "";
-$VisitingHoursError     = "";
-$FeeError               = "";
-$UsernameError          = "";
-$PasswordError          = "";
+$DoctorNameError = $DOBError = $GenderError = $PhoneError = $EmailError = $AddressError = $LicenseError = $SpecializationError = $QualificationError = $DesignationError = $VisitingDaysError = $VisitingHoursError = $FeeError = $UsernameError = $PasswordError = "";
 
 
 if (($_SERVER["REQUEST_METHOD"] ?? "") === "POST")
@@ -231,25 +202,17 @@ if (($_SERVER["REQUEST_METHOD"] ?? "") === "POST")
     $UsernameError        = validateUsername($Username);
     $PasswordError        = validatePassword($Password);
 
-    $isValid =$DoctorNameError === "" && $DOBError === "" && $GenderError === "" &&
-        $PhoneError === "" && $EmailError === "" && $AddressError === "" &&
-        $LicenseError === "" && $SpecializationError === "" && $QualificationError === "" &&
-        $DesignationError === "" && $VisitingDaysError === "" && $VisitingHoursError === "" &&
-        $FeeError === "" && $UsernameError === "" && $PasswordError === "";
+    $isValid = $DoctorNameError === "" && $DOBError === "" && $GenderError === "" && $PhoneError === "" && $EmailError === "" && $AddressError === "" && $LicenseError === "" && $SpecializationError === "" && $QualificationError === "" &&$DesignationError === "" && $VisitingDaysError === "" && $VisitingHoursError === "" &&$FeeError === "" && $UsernameError === "" && $PasswordError === "";
 
     if ($isValid)
     {
         $db = new Database();
 
-        if ($db->doctorExists($Username, $Email, $LicenseNo))
+        if ($db->usernameExist($Username))
         {
-            $UsernameError = "Username, email, or license number already exists.";
+            $UsernameError = "Username already exists. Please choose a different one.";
         }
-        else if ($db->createDoctor(
-            $DoctorName, $DOB, $Gender, $Phone, $Email, $Address,
-            $LicenseNo, $Specialization, $Qualification, $Designation,
-            $VisitingDays, $VisitingHours, $ConsultationFee, $Username, $Password
-        ))
+        else if ($db->createDoctor($DoctorName, $DOB, $Gender, $Phone, $Email, $Address,$LicenseNo, $Specialization, $Qualification, $Designation,$VisitingDays, $VisitingHours, $ConsultationFee, $Username, $Password))
         {
             if (session_status() === PHP_SESSION_NONE)
             {
@@ -261,7 +224,7 @@ if (($_SERVER["REQUEST_METHOD"] ?? "") === "POST")
         }
         else
         {
-            $UsernameError = "Registration failed. Please try again.";
+            $UsernameError = "Registration failed. Email or license number may already exist.";
         }
     }
 }
