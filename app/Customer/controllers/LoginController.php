@@ -42,15 +42,23 @@ function validatePassword($Password)
 
 
 $UserName = $Password = "";
-
-
 $UserNameError =$PasswordError = "";
+
+$Message = "";
+$Remember = false;
+
+if(isset($_COOKIE["remember_user"]))
+{
+    $UserName = $_COOKIE["remember_user"];
+    $Remember = true;
+}
 
 
 if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
 {
     $UserName = trim($_POST["username"] ?? "");
     $Password = $_POST["password"] ?? "";
+    $Remember = isset($_POST["remember"]);
 
     $UserNameError = validateUserName($UserName);
     $PasswordError = validatePassword($Password);
