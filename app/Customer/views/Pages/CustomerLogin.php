@@ -1,5 +1,5 @@
 <?php
-include "../../controllers/LoginController.php
+include "../../controllers/LoginController.php";
 ?>
 
 <!DOCTYPE html>
@@ -7,8 +7,8 @@ include "../../controllers/LoginController.php
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="../css/customerStyle.css"> 
-         <link rel="stylesheet" href="../css/CustomerLogin.css"> 
+        <link rel="stylesheet" href="../Design/customerStyle.css"> 
+        <link rel="stylesheet" href="../Design/CustomerLogin.css"> 
         <title> Customer Registration Form </title>
         <script src="../js/CustomerLoginValidation.js"></script>
     </head>
@@ -17,13 +17,17 @@ include "../../controllers/LoginController.php
         <br>
 
         <h1>Login </h1>
-        <form onsubmit="return collect_customer_login_data()">
+        <form method="post" action="">
             <fieldset>
                  <legend> Customer Personal Information </legend>
                <table>
                 <tr>
                     <td> <label for="username"> Username :  </label> </td>
-                    <td> <input type="text" name="username" id="username" for="username" placeholder="Enter your username"> 
+                    <td> <input type="text" name="username" id="username" for="username" placeholder="Enter your username"value="<?php echo htmlspecialchars($UserName); ?>"> 
+
+                    <span class="error">
+                        <?php echo $UserNameError; ?>
+                    </span>
 
                     <p id="usernameError" class="Errors"></p>
                 </td>
@@ -31,7 +35,11 @@ include "../../controllers/LoginController.php
 
                 <tr>
                     <td> <label for="password"> Password :  </label> </td>
-                    <td> <input type="password" name="password" id="password" for="password" placeholder="Enter your password"> 
+                    <td> <input type="password" name="password" id="password" for="password" placeholder="Enter your password">
+                    
+                    <span class="error">
+                        <?php echo $PasswordError ?>
+                    </span>
 
                     <p id="passwordError" class="Errors"></p>
                     </td>
