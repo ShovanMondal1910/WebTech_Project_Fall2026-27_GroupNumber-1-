@@ -134,3 +134,70 @@ function validateEmail($Email)
 
     return "";
 }
+
+function validatePassword($Password)
+{
+    if($Password == "")
+      {
+          return "Password Is Required";
+      }
+
+    if(strlen($Password) < 8)
+      {
+          return "Password Must be at least 8 characters";
+      }
+
+    if(!preg_match("/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$/", $Password))
+      {
+          return "Password must contain an uppercase letter, a lowercase letter, a number and a special character";
+      }
+
+    return "";
+}
+
+$CustomerName = $CustomerPhone = $Email = $UserName = $Password = "";
+$DOB = $Gender = $Address = $Citizen = "";
+
+
+$NameError = $PhoneError = $EmailError = $UserNameError = $PasswordError = "";
+$DOBError = $GenderError = $AddressError = $CitizenError = $FileError = "";
+
+if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
+{
+    // Collect Form Data
+    $CustomerName = trim($_POST["CustomerName"] ?? "");
+    $DOB = trim($_POST["DOB"] ?? "");
+    $Gender = $_POST["gender"] ?? "";
+    $CustomerPhone = trim($_POST["CustomerPhone"] ?? "");
+    $Address = trim($_POST["Address"] ?? "");
+    $Citizen = $_POST["Citizen"] ?? "";
+    $UserName = trim($_POST["username"] ?? "");
+    $Email = trim($_POST["email"] ?? "");
+    $Password = $_POST["password"] ?? "";
+
+
+    // Call Validation Functions
+    $NameError = validateName($CustomerName);
+    $DOBError = validateDOB($DOB);
+    $GenderError = validateGender($Gender);
+    $PhoneError = validatePhone($CustomerPhone);
+    $AddressError = validateAddress($Address);
+    $FileError = validateFile();
+    $CitizenError = validateCitizen($Citizen);
+    $UserNameError = validateUserName($UserName);
+    $EmailError = validateEmail($Email);
+    $PasswordError = validatePassword($Password);
+
+
+    // Check All Errors
+    if($NameError == "" && $DOBError == "" && $GenderError == "" &&
+       $PhoneError == "" && $AddressError == "" && $FileError == "" &&
+       $CitizenError == "" && $UserNameError == "" &&
+       $EmailError == "" && $PasswordError == "")
+    {
+        header("Location: CustomerLogin.php");
+        exit();
+    }
+}
+
+?>
