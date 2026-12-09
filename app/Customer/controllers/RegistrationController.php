@@ -119,3 +119,18 @@ function validateUserName($UserName)
 
     return "";
 }
+
+function validateEmail($Email)
+{
+    if($Email == "")
+      {
+          return "Email Is Required";
+      }
+
+    if(!filter_var($Email, FILTER_VALIDATE_EMAIL))
+      {
+          return "Enter a Valid Email Address";
+      }
+
+    return "";
+}
