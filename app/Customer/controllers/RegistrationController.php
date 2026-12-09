@@ -3,7 +3,7 @@ function validateName($CustomerName)
 {
     if($CustomerName=="")
         {
-            return "Name Required";
+            return "Name is Required";
         }
     if(!preg_match("/^[a-zA-Z][a-zA-Z .]{2,49}$/", $CustomerName))
         {
