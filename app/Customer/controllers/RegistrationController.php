@@ -58,3 +58,30 @@ function validateAddress($Address)
         }
     return "";
 }
+
+function validateFile()
+{
+    if(!isset($_FILES["file"]) || $_FILES["file"]["error"] == UPLOAD_ERR_NO_FILE)
+      {
+          return "Medical History File Required";
+      }
+
+    if($_FILES["file"]["error"] != UPLOAD_ERR_OK)
+      {
+          return "File Upload Failed";
+      }
+
+    $FileType = strtolower(pathinfo($_FILES["file"]["name"], PATHINFO_EXTENSION));
+
+    if(!in_array($FileType, ["pdf", "jpg", "jpeg", "png"]))
+      {
+          return "Only PDF, JPG, JPEG and PNG files are allowed";
+      }
+
+    if($_FILES["file"]["size"] > 5 * 1024 * 1024)
+      {
+          return "File size must be less than 5 MB";
+      }
+
+    return "";
+}
