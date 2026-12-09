@@ -27,7 +27,7 @@ function validateDOB($DOB)
 
 function validateGender($Gender)
 {
-    if($GEnder=="")
+    if($Gender=="")
         {
             return "Gender is Required";
         }
@@ -35,7 +35,7 @@ function validateGender($Gender)
     
 }
 
-function validate($CustomerPhone)
+function validateCustomerPhone($CustomerPhone)
 {
     if($CustomerPhone == "")
       {
@@ -180,7 +180,7 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
     $NameError = validateName($CustomerName);
     $DOBError = validateDOB($DOB);
     $GenderError = validateGender($Gender);
-    $PhoneError = validatePhone($CustomerPhone);
+    $PhoneError = validateCustomerPhone($CustomerPhone);
     $AddressError = validateAddress($Address);
     $FileError = validateFile();
     $CitizenError = validateCitizen($Citizen);
