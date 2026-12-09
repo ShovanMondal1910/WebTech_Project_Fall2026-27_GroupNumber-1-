@@ -3,7 +3,7 @@ class Database{
     private $host = "localhost";
     private $user = "root";
     private $pass = "";
-    private $dbname = "section_t";
+    private $dbname = "Stuff_db";
 
     private $conn;
     public function __construct()
