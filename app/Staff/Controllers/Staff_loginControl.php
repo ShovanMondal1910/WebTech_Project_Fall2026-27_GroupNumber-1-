@@ -72,7 +72,7 @@ if(($Page ?? "") == "login")
                                         $_SESSION["username"] = $User["username"];
                                         $_SESSION["name"] = $User["name"];
 
-                                        header("Location: Staff_Dashboard.php");
+                                        header("Location: Staff_Welcome.php");
                                         exit();
                                     }
                                 else
