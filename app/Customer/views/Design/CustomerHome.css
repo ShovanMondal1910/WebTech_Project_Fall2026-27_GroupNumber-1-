@@ -67,7 +67,7 @@ nav a:not(.active):hover{
     text-align: left;
     padding: 55px 7%;
     background-color: #e3f2e8;
-    background-image: url('../../customer/images/CustomerHome.jpg');
+    background-image: url('../Pages/photos/CustomerHome.jpg');
     background-repeat: no-repeat;
     
     background-size: cover;

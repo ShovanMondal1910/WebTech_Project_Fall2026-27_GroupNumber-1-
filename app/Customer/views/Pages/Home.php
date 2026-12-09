@@ -3,14 +3,14 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="../views/css/CustomerHome.css"> 
+        <link rel="stylesheet" href="../Design/CustomerHome.css"> 
         <title> Medi-Life Pharma | Home </title>
     </head>
     <body>
 
         <header>
             <div class="logo">
-                <img src="../customer/images/HomeLogo.jpg" id="logo" alt="Logo">
+                <img src="photos/HomeLogo.jpg" id="logo" alt="Logo">
 
 
             </div>
