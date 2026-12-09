@@ -23,7 +23,7 @@
             <div class="user-card admin">
                 <h2>Admin</h2>
                 <p>Manages doctors, staff, customers, and system records.</p>
-                <a href="admin/Views/adminlogin.php">
+                <a href="admin/Views/adminreg.php">
                     <button type="button" class="user-btn" onclick="goToRegistration('admin')">Admin Registration</button>
                 </a>
             </div>
