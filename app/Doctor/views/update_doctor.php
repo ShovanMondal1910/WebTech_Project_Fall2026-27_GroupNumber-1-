@@ -1,3 +1,6 @@
+<?php
+include __DIR__ . "/../controllers/auth_check.php";
+?>
 <!DOCTYPE html>
 <html lang="en">
 

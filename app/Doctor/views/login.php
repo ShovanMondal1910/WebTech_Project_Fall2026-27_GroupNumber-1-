@@ -1,3 +1,6 @@
+<?php
+include __DIR__ . "/../controllers/login_controller.php";
+?>
 <!DOCTYPE html>
 <html lang="en-US">
 
@@ -6,33 +9,48 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../views/css/doctor.css">
     <title>Login</title>
-    <script src="../views/js/login.js" defer></script>
+    <script src="../views/js/login.js?v=2" defer></script>
 </head>
 
 <body>
     <h1>Login</h1>
-    <form onsubmit="return validateLogin()">
+    <?php if ($FlashMessage !== ""): ?>
+        <p style="text-align: center; color: green; font-weight: bold;"><?php echo htmlspecialchars($FlashMessage); ?></p>
+    <?php endif; ?>
+    <form id="loginForm" action="" method="post" onsubmit="return validateLogin()" novalidate>
         <fieldset>
             <legend>User Login</legend>
             <table>
                 <tr>
                     <td><label for="email">Email:</label></td>
-                    <td><input type="email" id="email" name="email" placeholder="Enter your email" required></td>
+                    <td>
+                        <input type="email" id="email" name="email" value="<?php echo htmlspecialchars($Email); ?>" placeholder="Enter your email">
+                        <p id="EmailError" class="Errors"><?php echo htmlspecialchars($EmailError); ?></p>
+                    </td>
                 </tr>
                 <tr>
                     <td><label for="password">Password:</label></td>
-                    <td><input type="password" id="password" name="password" placeholder="Enter your password" required></td>
+                    <td>
+                        <input type="password" id="password" name="password" placeholder="Enter your password">
+                        <p id="PasswordError" class="Errors"><?php echo htmlspecialchars($PasswordError); ?></p>
+                    </td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td>
+                        <input type="checkbox" name="remember" id="remember" <?php echo $Remember ? "checked" : ""; ?>>
+                        <label for="remember">Remember Me</label>
+                    </td>
                 </tr>
                 <tr>
                     <td><a href="forget_password.php">Forgot password?</a></td>
                 </tr>
             </table>
-            <p id="loginError"></p>
         </fieldset>
         <br>
         <div class="button-group">
             <input type="submit" id="submit" value="Login">
-            <input type="reset" id="reset" value="Reset">
+            <input type="reset" id="reset" value="Reset" onclick="return resetLoginForm()">
         </div>
         <br>
         <div style="text-align: center;">

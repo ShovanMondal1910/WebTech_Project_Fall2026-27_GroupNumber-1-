@@ -14,9 +14,10 @@ function collect_doctor_data() {
     let validFee = validateFee();
     let validUsername = validateUsername();
     let validPassword = validatePassword();
-    let validConfirmPassword = validateConfirmPassword();
-
-    return false;
+    return validName && validDOB && validGender && validPhone && validEmail &&
+           validAddress && validLicense && validSpecialization && validQualification &&
+           validDesignation && validDays && validHours && validFee &&
+           validUsername && validPassword;
 }
 
 function validateDoctorForm() {
@@ -29,14 +30,16 @@ function validateDoctorName() {
 
     if (name == "") {
         Error.innerHTML = "Enter doctor name";
+        return false;
     }
     else if (name.length < 3) {
         Error.innerHTML = "Doctor name must be at least 3 characters";
+        return false;
     }
     else {
         Error.innerHTML = "";
+        return true;
     }
-    return false;
 }
 
 function validateDOB() { 
@@ -47,20 +50,7 @@ function validateDOB() {
         Error.innerHTML = "Select date of birth"; 
         return false; 
     } 
-    let dobDate = new Date(dob);
-    let today = new Date();
-    
-    let age = today.getFullYear() - dobDate.getFullYear();
-    let monthDiff = today.getMonth() - dobDate.getMonth();
-    
-    if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < dobDate.getDate())) {
-        age--;
-    }
-
-    if (age <= 25) { 
-        Error.innerHTML = "Age must be greater than 25 years old."; 
-        return false;
-    } else { 
+    else { 
         Error.innerHTML = "";
         return true;
     } 
@@ -94,38 +84,31 @@ function validatePhone() {
 
     if (phone == "") {
         Error.innerHTML = "Enter phone number";
+        return false;
     }
     else if (!phone.startsWith("01")) {
         Error.innerHTML = "Phone number must start with 01";
         return false;
     }
-    else if (phone.length < 11) {
-        Error.innerHTML = "Phone number must be at least 11 digits";
-    }
     else {
         Error.innerHTML = "";
+        return true;
     }
-    return false;
 }
 
 function validateEmail() {
     let email = document.getElementById("email").value;
     let Error = document.getElementById("EmailError");
 
-    let emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 
     if (email == "") {
         Error.innerHTML = "Enter email address";
-    }
-   
-    else if (!emailPattern.test(email)) {
-        Error.innerHTML = "Enter a valid email address (e.g., name@example.com)";
         return false;
     }
     else {
         Error.innerHTML = "";
+        return true;
     }
-    return false;
 }
 
 function validateAddress() {
@@ -134,11 +117,12 @@ function validateAddress() {
 
     if (address == "") {
         Error.innerHTML = "Enter address";
+        return false;
     }
     else {
         Error.innerHTML = "";
+        return true;
     }
-    return false;
 }
 
 function validateLicense() {
@@ -147,11 +131,12 @@ function validateLicense() {
 
     if (license == "") {
         Error.innerHTML = "Enter license number";
+        return false;
     }
     else {
         Error.innerHTML = "";
+        return true;
     }
-    return false;
 }
 
 function validateSpecialization() {
@@ -160,11 +145,12 @@ function validateSpecialization() {
 
     if (specialization == "" || specialization == "Select Specialization") {
         Error.innerHTML = "Please select specialization";
+        return false;
     }
     else {
         Error.innerHTML = "";
+        return true;
     }
-    return false;
 }
 
 function validateQualification() {
@@ -173,11 +159,12 @@ function validateQualification() {
 
     if (qualification == "") {
         Error.innerHTML = "Enter qualifications";
+        return false;
     }
     else {
         Error.innerHTML = "";
+        return true;
     }
-    return false;
 }
 
 function validateDesignation() {
@@ -186,15 +173,16 @@ function validateDesignation() {
 
     if (designation == "" || designation == "Select Designation") {
         Error.innerHTML = "Please select designation";
+        return false;
     }
     else {
         Error.innerHTML = "";
+        return true;
     }
-    return false;
 }
 
 function validateVisitingDays() {
-    let days = document.querySelectorAll('input[name="visitingDays"]');
+    let days = document.querySelectorAll('input[name="visitingDays[]"]');
     let Error = document.getElementById("VisitingDaysError");
     let hasDay = false;
 
@@ -221,11 +209,12 @@ function validateVisitingHours() {
 
     if (hours == "") {
         Error.innerHTML = "Enter visiting hours";
+        return false;
     }
     else {
         Error.innerHTML = "";
+        return true;
     }
-    return false;
 }
 
 function validateFee() {
@@ -234,11 +223,12 @@ function validateFee() {
 
     if (fee == "") {
         Error.innerHTML = "Enter consultation fee";
+        return false;
     }
     else {
         Error.innerHTML = "";
+        return true;
     }
-    return false;
 }
 
 function validateUsername() {
@@ -247,14 +237,16 @@ function validateUsername() {
 
     if (username == "") {
         Error.innerHTML = "Enter username";
+        return false;
     }
     else if (username.length < 4) {
         Error.innerHTML = "Username must be at least 4 characters";
+        return false;
     }
     else {
         Error.innerHTML = "";
+        return true;
     }
-    return false;
 }
 
 function validatePassword() {
@@ -263,29 +255,31 @@ function validatePassword() {
 
     if (password == "") {
         Error.innerHTML = "Enter password";
+        return false;
     }
     else if (password.length < 6) {
         Error.innerHTML = "Password must be at least 6 characters";
+        return false;
     }
     else {
         Error.innerHTML = "";
+        return true;
     }
+}
+
+function reset_doctor_form() {
+    let form = document.getElementById("doctorForm");
+
+    form.querySelectorAll("input:not([type='submit']):not([type='reset']):not([type='radio']):not([type='checkbox']), textarea")
+        .forEach(el => el.value = "");
+
+    form.querySelectorAll("select").forEach(el => el.selectedIndex = 0);
+
+    form.querySelectorAll("input[type='radio'], input[type='checkbox']")
+        .forEach(el => el.checked = false);
+
+    form.querySelectorAll(".Errors").forEach(el => el.innerHTML = "");
+
     return false;
 }
 
-function validateConfirmPassword() {
-    let password = document.getElementById("password").value;
-    let confirmPassword = document.getElementById("confirmPassword").value;
-    let Error = document.getElementById("ConfirmPasswordError");
-
-    if (confirmPassword == "") {
-        Error.innerHTML = "Confirm your password";
-    }
-    else if (password != confirmPassword) {
-        Error.innerHTML = "Passwords do not match";
-    }
-    else {
-        Error.innerHTML = "";
-    }
-    return false;
-}

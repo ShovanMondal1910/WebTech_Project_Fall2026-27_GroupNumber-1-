@@ -1,3 +1,6 @@
+<?php
+include __DIR__ . "/../controllers/auth_check.php";
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -93,7 +96,7 @@
     </fieldset>
 
     <div style="text-align: center; margin-top: 20px;">
-        <a href="login.php">Logout</a>
+        <a href="../controllers/logout.php">Logout</a>
     </div>
 </body>
 
