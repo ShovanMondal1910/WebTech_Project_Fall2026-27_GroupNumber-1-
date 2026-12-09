@@ -3,13 +3,13 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="css/customerStyle.css"> 
-         <link rel="stylesheet" href="css/CustomerLogin.css"> 
+        <link rel="stylesheet" href="../css/customerStyle.css"> 
+         <link rel="stylesheet" href="../css/CustomerLogin.css"> 
         <title> Customer Registration Form </title>
-        <script src="js/CustomerLoginValidation.js"></script>
+        <script src="../js/CustomerLoginValidation.js"></script>
     </head>
     <body>
-        <img src="../../admin/page/logo.png" id="logo" alt="Logo"> 
+        <img src="../../../admin/Views/logo.png" id="logo" alt="Logo"> 
         <br>
 
         <h1>Login </h1>
