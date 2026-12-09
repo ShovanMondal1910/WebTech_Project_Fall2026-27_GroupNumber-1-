@@ -182,7 +182,7 @@ include"../../controllers/RegistrationController.php";
                 <input type="reset" id="reset" value="Reset">
             </div>
             <div class="login-link">
-                <p>Already have an account? <a href="CustomerLogin.html">Login here</a></p>
+                <p>Already have an account? <a href="/WebTech_Project_Fall2026-27_GroupNumber-1-/app/Customer/views/Pages/CustomerLogin.php">Login here</a></p>
             </div>
         </form>
     </body>
