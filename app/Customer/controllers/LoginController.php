@@ -1,5 +1,10 @@
 <?php
 
+if(session_status()===PHP_SESSION_NONE)
+    {
+        session_start();
+    }
+
 function validateUserName($UserName)
 {
     if($UserName == "")
@@ -37,15 +42,23 @@ function validatePassword($Password)
 
 
 $UserName = $Password = "";
-
-
 $UserNameError =$PasswordError = "";
+
+$Message = "";
+$Remember = false;
+
+if(isset($_COOKIE["remember_user"]))
+{
+    $UserName = $_COOKIE["remember_user"];
+    $Remember = true;
+}
 
 
 if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
 {
     $UserName = trim($_POST["username"] ?? "");
     $Password = $_POST["password"] ?? "";
+    $Remember = isset($_POST["remember"]);
 
     $UserNameError = validateUserName($UserName);
     $PasswordError = validatePassword($Password);
@@ -53,8 +66,20 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
 
     if($UserNameError == "" && $PasswordError == "")
     {
-        header("Location: Home.php");
-        exit();
+        session_regenerate_id(true);
+        $_SESSION["logged_in"]= true;
+        $_SESSION["username"]= $UserName;
+        $Message= "Logged In Successfully";
+
+        if($Remember)
+            {
+                setcookie("remember_user", $UserName, time() + 86400, "/");
+            }
+        else{
+            setcookie("remember_user", "", time() - 86400, "/");
+        }
+        //header("Location: Home.php");
+        //exit();
     }
 }
 
