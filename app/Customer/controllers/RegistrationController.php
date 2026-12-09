@@ -11,3 +11,16 @@ function validateName($CustomerName)
         }
     return"";
 }
+
+function validateDOB($DOB)
+{
+    if($DOB=="")
+        {
+            return "Date of Birth is Required";
+        }
+    if(strtotime($DOB) === false || strtotime($DOB) > time())
+        {
+            return "Enter a Valid Date of Birth";
+        }
+    return"";
+}
