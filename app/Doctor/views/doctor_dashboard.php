@@ -43,55 +43,6 @@ include __DIR__ . "/../controllers/auth_check.php";
                     <button type="button" class="action-btn">View Appointments</button>
                 </a>
             </div>
-
-            <div class="action-card">
-                <h3>Write Prescription</h3>
-                <p>Create and issue prescriptions for patients with medicine name, dosage, duration, and instructions.</p>
-                <a href="write_prescription.php">
-                    <button type="button" class="action-btn">Write Prescription</button>
-                </a>
-            </div>
-
-            <div class="action-card">
-                <h3>Patient List</h3>
-                <p>View all assigned patients with their basic information, contact details, and current status.</p>
-                <a href="patient_list.php">
-                    <button type="button" class="action-btn">Patient List</button>
-                </a>
-            </div>
-
-            <div class="action-card">
-                <h3>Patient Medical History</h3>
-                <p>Search a patient and review their past diagnoses, prescriptions, lab results, and visit records.</p>
-                <a href="patient_history.php">
-                    <button type="button" class="action-btn">View History</button>
-                </a>
-            </div>
-
-            <div class="action-card">
-                <h3>Lab Test Request</h3>
-                <p>Request blood tests, urine tests, or other diagnostic lab work for a patient.</p>
-                <a href="lab_test_request.php">
-                    <button type="button" class="action-btn">Request Test</button>
-                </a>
-            </div>
-
-            <div class="action-card">
-                <h3>View Lab Results</h3>
-                <p>Check the results of previously requested lab tests and diagnostics for your patients.</p>
-                <a href="view_lab_results.php">
-                    <button type="button" class="action-btn">View Results</button>
-                </a>
-            </div>
-
-            <div class="action-card">
-                <h3>Doctor Profile</h3>
-                <p>View and update your contact details, chamber address, visiting hours, and consultation fee.</p>
-                <a href="doctor_profile.php">
-                    <button type="button" class="action-btn">My Profile</button>
-                </a>
-            </div>
-
         </div>
     </fieldset>
 
