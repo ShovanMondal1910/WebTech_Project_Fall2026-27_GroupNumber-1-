@@ -207,7 +207,7 @@ $VisitingDays = (isset($VisitingDays) && is_array($VisitingDays)) ? $VisitingDay
 
     <div style="text-align: center; margin-top: 16px;">
         <span>Already have an account? <a href="login.php">Login</a></span>
-        &nbsp;|&nbsp;
+        <br>
         <span><a href="doctor_dashboard.php">Back to Dashboard</a></span>
     </div>
 

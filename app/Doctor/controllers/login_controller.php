@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . "/../models/db.php";
+
 if (session_status() === PHP_SESSION_NONE)
 {
     session_start();
@@ -60,20 +62,32 @@ if (($_SERVER["REQUEST_METHOD"] ?? "") === "POST")
 
     if ($EmailError === "" && $PasswordError === "")
     {
-        $_SESSION["doctor_logged_in"] = true;
-        $_SESSION["doctor_email"] = $Email;
+        $db = new Database();
+        $user = $db->loginDoctorByEmail($Email, $Password);
 
-        if ($Remember)
+        if ($user)
         {
-            setcookie("remember_doctor", $Email, time() + 86400, "/");
+            $_SESSION["doctor_logged_in"] = true;
+            $_SESSION["doctor_email"]     = $Email;
+            $_SESSION["doctor_userId"]    = $user["userId"];
+            $_SESSION["doctor_username"]  = $user["username"];
+
+            if ($Remember)
+            {
+                setcookie("remember_doctor", $Email, time() + 86400, "/");
+            }
+            else
+            {
+                setcookie("remember_doctor", "", time() - 86400, "/");
+            }
+
+            header("Location: doctor_dashboard.php");
+            exit();
         }
         else
         {
-            setcookie("remember_doctor", "", time() - 86400, "/");
+            $PasswordError = "Invalid email or password.";
         }
-
-        header("Location: doctor_dashboard.php");
-        exit();
     }
 }
 ?>

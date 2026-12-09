@@ -7,17 +7,15 @@ User -> Customer, Admin, Stuff
 User:
     userId(PK)
     username,
-    email,
     password,
-    userRole
 
 Customer:    
     customerId(PK),
-    userId(FK),
     name,
     dob,
     gender,
     phone,
+    email,
     address,
     medicalHistory,
     citizenship
@@ -29,6 +27,7 @@ Admin:
     dob,
     gender,
     phone,
+    email,
     address,
     designation,
     permissions
@@ -40,6 +39,7 @@ Doctor:
     dob,
     gender,
     phone,
+    email,
     address,
     licenseNo,
     specialization,
@@ -56,6 +56,7 @@ Stuff:
     dob,
     gender,
     phone,
+    email,
     department,
     designation,
     shift,

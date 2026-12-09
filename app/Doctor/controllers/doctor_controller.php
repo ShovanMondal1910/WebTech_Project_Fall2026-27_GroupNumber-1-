@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . "/../models/db.php";
 
 
 function validateDoctorName($DoctorName)
@@ -238,13 +239,30 @@ if (($_SERVER["REQUEST_METHOD"] ?? "") === "POST")
 
     if ($isValid)
     {
-        if (session_status() === PHP_SESSION_NONE)
+        $db = new Database();
+
+        if ($db->doctorExists($Username, $Email, $LicenseNo))
         {
-            session_start();
+            $UsernameError = "Username, email, or license number already exists.";
         }
-        $_SESSION["flash_message"] = "Doctor registered successfully. Please login.";
-        header("Location: login.php");
-        exit();
+        else if ($db->createDoctor(
+            $DoctorName, $DOB, $Gender, $Phone, $Email, $Address,
+            $LicenseNo, $Specialization, $Qualification, $Designation,
+            $VisitingDays, $VisitingHours, $ConsultationFee, $Username, $Password
+        ))
+        {
+            if (session_status() === PHP_SESSION_NONE)
+            {
+                session_start();
+            }
+            $_SESSION["flash_message"] = "Doctor registered successfully. Please login.";
+            header("Location: login.php");
+            exit();
+        }
+        else
+        {
+            $UsernameError = "Registration failed. Please try again.";
+        }
     }
 }
 ?>
