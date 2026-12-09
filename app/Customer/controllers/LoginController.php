@@ -78,8 +78,8 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
         else{
             setcookie("remember_user", "", time() - 86400, "/");
         }
-        header("Location: Home.php");
-        exit();
+        //header("Location: Home.php");
+        //exit();
     }
 }
 
