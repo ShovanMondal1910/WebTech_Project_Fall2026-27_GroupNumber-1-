@@ -24,7 +24,7 @@ include"../../controllers/RegistrationController.php";
                <table>
                 <tr>
                     <td> <label for="CustomerName"> Customer Name :  </label> </td>
-                    <td> <input type="text" name="CustomerName" id="CustomerName" for="CustomerName" placeholder="Enter Your Name" value="<?php echo htmlspecialchars($Name); ?>">
+                    <td> <input type="text" name="CustomerName" id="CustomerName" for="CustomerName" placeholder="Enter Your Name" value="<?php echo htmlspecialchars($CustomerName); ?>">
                     
                     <span class="error">
                         <?php echo $NameError; ?>
