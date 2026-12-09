@@ -39,7 +39,7 @@
             <div class="user-card staff">
                 <h2>Staff</h2>
                 <p>Registers with department, role, shift, and qualifications.</p>
-                <a href="Staff\View\Page\Staff_Login.php">
+                <a href="Staff/View/Page/Staff_Login.php">
                     <button type="button" class="user-btn" onclick="goToRegistration('staff')">Staff Registration</button>
                 </a>
             </div>
