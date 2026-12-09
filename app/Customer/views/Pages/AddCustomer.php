@@ -81,13 +81,19 @@ include"../../controllers/RegistrationController.php";
                         <span class="error">
                            <?php echo $AddressError; ?>
                         </span>
+
                         <p id="AddressError" class="Errors"></p>
                     </td>
                 </tr>
 
                 <tr> 
                     <td> <label for="PatientDoc"> Medical History : </label></td>
-                    <td> <input type ="file" name ="file" id="medicaldoc" for="medicaldoc"> 
+                    <td> <input type ="file" name ="file" id="medicaldoc" for="medicaldoc"accept=".pdf,.jpg,.jpeg,.png"> 
+
+                    <span class="error">
+                        <?php echo $FileError; ?>
+                    </span>
+
                     
                     <p id="fileError" class="Errors"></p>
                     </td>
@@ -98,25 +104,29 @@ include"../../controllers/RegistrationController.php";
                     <td>
                         <select name="Citizen" id="Citizen" for="Citizen">
                             <option value=""> Select Country </option>
-                            <option value="BD"> Bangladesh </option>
-                            <option value="IND"> India </option>
-                            <option value="PAK"> Pakistan </option>
-                            <option value="USA"> USA </option>
-                            <option value ="UK"> UK </option>
-                            <option value="AUS"> Australia </option>
-                            <option value="JP"> Japan </option>
-                            <option value="CN"> China </option>
-                            <option value="MB"> Myanmar </option>
-                            <option value="SA"> Saudi Arabia </option>
-                            <option value="SG"> Singapore </option>
-                            <option value="TH"> Thailand </option>
-                            <option value="CA"> Canada </option>
-                            <option value="FR"> France </option>
-                            <option value="DE"> Germany </option>
-                            <option value="KR"> South Korea </option>
-                            <option value="MAL"> Malaysia </option>
-                            <option value="UAE"> UAE </option>
+                             <option value="BD" <?php if ($Citizen == "BD") echo "selected"; ?>>Bangladesh</option>
+                             <option value="IND" <?php if ($Citizen == "IND") echo "selected"; ?>>India</option>
+                             <option value="PAK" <?php if ($Citizen == "PAK") echo "selected"; ?>>Pakistan</option>
+                             <option value="USA" <?php if ($Citizen == "USA") echo "selected"; ?>>USA</option>
+                             <option value="UK" <?php if ($Citizen == "UK") echo "selected"; ?>>UK</option>
+                             <option value="AUS" <?php if ($Citizen == "AUS") echo "selected"; ?>>Australia</option>
+                             <option value="JP" <?php if ($Citizen == "JP") echo "selected"; ?>>Japan</option>
+                             <option value="CN" <?php if ($Citizen == "CN") echo "selected"; ?>>China</option>
+                             <option value="MR" <?php if ($Citizen == "MR") echo "selected"; ?>>Myanmar</option>
+                             <option value="SA" <?php if ($Citizen == "SA") echo "selected"; ?>>Saudi Arabia</option>
+                             <option value="SG" <?php if ($Citizen == "SG") echo "selected"; ?>>Singapore</option>
+                             <option value="TH" <?php if ($Citizen == "TH") echo "selected"; ?>>Thailand</option>
+                             <option value="CA" <?php if ($Citizen == "CA") echo "selected"; ?>>Canada</option>
+                             <option value="FR" <?php if ($Citizen == "FR") echo "selected"; ?>>France</option>
+                             <option value="GE" <?php if ($Citizen == "GE") echo "selected"; ?>>Germany</option>
+                             <option value="SK" <?php if ($Citizen == "SK") echo "selected"; ?>>South Korea</option>
+                             <option value="MAL" <?php if ($Citizen == "MAL") echo "selected"; ?>>Malaysia</option>
+                             <option value="UAE" <?php if ($Citizen == "UAE") echo "selected"; ?>>UAE</option>
                         </select>
+
+                        <span class="error">
+                            <?php echo $CitizenError; ?>
+                        </span>
                     
                     <p id="citizenError" class="Errors"></p>
                     </td>
@@ -129,14 +139,24 @@ include"../../controllers/RegistrationController.php";
                 <table>
                     <tr>
                         <td> <label for="username"> Username: </label> </td>
-                        <td> <input type="text" id="username" for="username" placeholder="Enter username">
+                        <td> <input type="text" id="username" for="username" placeholder="Enter username" value="<?php echo htmlspecialchars($UserName); ?>">
+
+                        <span class="error">
+                            <?php echo $UserNameError; ?>
+                        </span>
+
+
                         
                          <p id="usernameError" class="Errors"></p>
                         </td>
                     </tr>
                     <tr>
                         <td>  <label for="email"> Email : </label> </td>
-                        <td> <input type="email" name="email" id="email" for="email" placeholder="Enter Your Email "> 
+                        <td> <input type="email" name="email" id="email" for="email" placeholder="Enter Your Email " value="<?php echo htmlspecialchars($Email); ?>">
+
+                        <span class="error">
+                            <?php echo $EmailError; ?>
+                        </span>
                         
                         <p id="emailError" class="Errors"></p>
                         </td>
@@ -144,6 +164,10 @@ include"../../controllers/RegistrationController.php";
                     <tr>
                         <td> <label for="password"> Password: </label></td>
                         <td> <input type="password" id="password" for="password" placeholder="Enter user password">
+
+                         <span class="error">
+                            <?php echo $PasswordError; ?>
+                        </span>
                         
                         <p id="passwordError" class="Errors"></p>
                         </td>
