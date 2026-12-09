@@ -47,7 +47,7 @@
             <div class="user-card customer">
                 <h2>Customer</h2>
                 <p>Registers with personal details, contact, and medical profile.</p>
-                <a href="Customer\views\CustomerLogin.php">
+                <a href="Customer/views/pages/CustomerLogin.php">
                     <button type="button" class="user-btn" onclick="goToRegistration('customer')">Customer Registration</button>
                 </a>
             </div>
