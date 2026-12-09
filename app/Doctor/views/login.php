@@ -22,10 +22,10 @@ include __DIR__ . "/../controllers/login_controller.php";
             <legend>User Login</legend>
             <table>
                 <tr>
-                    <td><label for="email">Email:</label></td>
+                    <td><label for="username">Username:</label></td>
                     <td>
-                        <input type="email" id="email" name="email" value="<?php echo htmlspecialchars($Email); ?>" placeholder="Enter your email">
-                        <p id="EmailError" class="Errors"><?php echo htmlspecialchars($EmailError); ?></p>
+                        <input type="text" id="username" name="username" value="<?php echo htmlspecialchars($Username); ?>" placeholder="Enter your username">
+                        <p id="UsernameError" class="Errors"><?php echo htmlspecialchars($UsernameError); ?></p>
                     </td>
                 </tr>
                 <tr>

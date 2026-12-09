@@ -6,15 +6,11 @@ if (session_status() === PHP_SESSION_NONE)
     session_start();
 }
 
-function validateLoginEmail($Email)
+function validateLoginUsername($Username)
 {
-    if ($Email === "")
+    if ($Username === "")
     {
-        return "Email is required.";
-    }
-    if (!filter_var($Email, FILTER_VALIDATE_EMAIL))
-    {
-        return "Enter a valid email address (e.g., name@example.com).";
+        return "Username is required.";
     }
     return "";
 }
@@ -32,12 +28,12 @@ function validateLoginPassword($Password)
     return "";
 }
 
-$Email = "";
-$Password = "";
-$EmailError = "";
+$Username      = "";
+$Password      = "";
+$UsernameError = "";
 $PasswordError = "";
-$FlashMessage = "";
-$Remember = false;
+$FlashMessage  = "";
+$Remember      = false;
 
 if (!empty($_SESSION["flash_message"]))
 {
@@ -47,34 +43,33 @@ if (!empty($_SESSION["flash_message"]))
 
 if (isset($_COOKIE["remember_doctor"]))
 {
-    $Email = $_COOKIE["remember_doctor"];
+    $Username = $_COOKIE["remember_doctor"];
     $Remember = true;
 }
 
 if (($_SERVER["REQUEST_METHOD"] ?? "") === "POST")
 {
-    $Email = trim($_POST["email"] ?? "");
+    $Username = trim($_POST["username"] ?? "");
     $Password = $_POST["password"] ?? "";
     $Remember = isset($_POST["remember"]);
 
-    $EmailError = validateLoginEmail($Email);
+    $UsernameError = validateLoginUsername($Username);
     $PasswordError = validateLoginPassword($Password);
 
-    if ($EmailError === "" && $PasswordError === "")
+    if ($UsernameError === "" && $PasswordError === "")
     {
-        $db = new Database();
-        $user = $db->loginDoctorByEmail($Email, $Password);
+        $db   = new Database();
+        $user = $db->loginDoctor($Username, $Password);
 
         if ($user)
         {
             $_SESSION["doctor_logged_in"] = true;
-            $_SESSION["doctor_email"]     = $Email;
             $_SESSION["doctor_userId"]    = $user["userId"];
             $_SESSION["doctor_username"]  = $user["username"];
 
             if ($Remember)
             {
-                setcookie("remember_doctor", $Email, time() + 86400, "/");
+                setcookie("remember_doctor", $Username, time() + 86400, "/");
             }
             else
             {
@@ -86,7 +81,7 @@ if (($_SERVER["REQUEST_METHOD"] ?? "") === "POST")
         }
         else
         {
-            $PasswordError = "Invalid email or password.";
+            $PasswordError = "Invalid username or password.";
         }
     }
 }
