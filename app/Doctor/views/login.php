@@ -9,7 +9,7 @@ include __DIR__ . "/../controllers/login_controller.php";
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../views/css/doctor.css">
     <title>Login</title>
-    <script src="../views/js/login.js?v=2" defer></script>
+    <script src="../views/js/login.js?v=3" defer></script>
 </head>
 
 <body>
