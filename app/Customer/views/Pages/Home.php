@@ -10,7 +10,7 @@
 
         <header>
             <div class="logo">
-                <img src="photos/HomeLogo.jpg" id="logo" alt="Logo">
+                <img src="../photos/HomeLogo.jpg" id="logo" alt="Logo">
 
 
             </div>
