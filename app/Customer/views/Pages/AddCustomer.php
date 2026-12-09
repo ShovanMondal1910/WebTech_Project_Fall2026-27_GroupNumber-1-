@@ -1,8 +1,5 @@
 <?php
-//require"";
-//require_once"";
-
-include"../controllers/RegistrationController.php";
+include"../../controllers/RegistrationController.php";
 ?>
 
 <!DOCTYPE html>
@@ -18,8 +15,8 @@ include"../controllers/RegistrationController.php";
         <img src="../../../admin/Views/logo.png" id="logo" alt="Logo"> 
         <br>
 
-        <h1>Customer </h1>
-        <form onsubmit="return collect_customer_data()">
+        <h1>Customer Registration Page </h1>
+        <form method="post" action="">
         
 
             <fieldset>
