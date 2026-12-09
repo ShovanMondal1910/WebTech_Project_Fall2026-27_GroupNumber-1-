@@ -35,18 +35,27 @@ include"../../controllers/RegistrationController.php";
 
                <tr> 
                     <td> <label for="DOB"> Date of Birth : </label></td>
-                    <td> <input type ="date" name ="DOB" id="DOB" for="DOB"> 
+                    <td> <input type ="date" name ="DOB" id="DOB" for="DOB" value="<?php echo htmlspecialchars($DOB); ?>"> 
+                     <span class="error">
+                        <?php echo $DOBError; ?>
+                     </span>
+
                      <p id="DOBError" class="Errors"></p>
                     </td>
                 </tr>
 
                 <tr>
                     <td> <label for="CustomerGender"> Gender : </label></td>
-                    <td> <input type="radio" name="gender" id="Male" value="Male">
+                    <td> <input type="radio" name="gender" id="Male" value="Male"<?php if ($Gender == "Male") echo "checked"; ?>>
                         <label for="Male"> Male</label> 
                         
-                        <input type="radio" name="gender" id="Female" value="Female">
+                        <input type="radio" name="gender" id="Female" value="Female" <?php if ($Gender == "Female") echo "checked"; ?>>
                         <label for="Female"> Female</label>
+
+                    <span class="error">
+                        <?php echo $GenderError; ?>
+                     </span>
+
 
                      <p id="GenderError" class="Errors"></p>
                     </td>
