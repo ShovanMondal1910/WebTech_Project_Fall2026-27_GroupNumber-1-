@@ -7,7 +7,7 @@ include"../../controllers/RegistrationController.php";
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="../css/CustomerStyle.css"> 
+        <link rel="stylesheet" href="../Design/CustomerStyle.css"> 
         <title> Customer Registration Form </title>
         <script src="../js/CustomerValidation.js"></script>
     </head>
@@ -63,7 +63,7 @@ include"../../controllers/RegistrationController.php";
 
                 <tr>
                     <td> <label for="CustomerPhone"> Contact : </label></td>
-                    <td> <input type="phone" name="CustomerPhone" id="CustomerPhone" for="CustomerPhone" placeholder="Enter Your Phone Number" value="<?php echo htmlspecialchars($CustomerPhone); ?>">
+                    <td> <input type="tel" name="CustomerPhone" id="CustomerPhone" for="CustomerPhone" placeholder="Enter Your Phone Number" value="<?php echo htmlspecialchars($CustomerPhone); ?>">
 
                      <span class="error">
                         <?php echo $PhoneError; ?>
