@@ -1,0 +1,61 @@
+<?php
+
+function validateUserName($UserName)
+{
+    if($UserName == "")
+    {
+        return "Username Is Required";
+    }
+
+    if(!preg_match("/^[a-zA-Z0-9_]{4,20}$/", $UserName))
+    {
+        return "Username Must be 4-20 characters (letters, numbers, underscore)";
+    }
+
+    return "";
+}
+
+function validatePassword($Password)
+{
+    if($Password == "")
+    {
+        return "Password Is Required";
+    }
+
+    if(strlen($Password) < 8)
+    {
+        return "Password Must be at least 8 characters";
+    }
+
+    if(!preg_match("/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$/", $Password))
+    {
+        return "Password must contain an uppercase letter, lowercase letter, number and special character";
+    }
+
+    return "";
+}
+
+
+$UserName = $Password = "";
+
+
+$UserNameError =$PasswordError = "";
+
+
+if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
+{
+    $UserName = trim($_POST["username"] ?? "");
+    $Password = $_POST["password"] ?? "";
+
+    $UserNameError = validateUserName($UserName);
+    $PasswordError = validatePassword($Password);
+
+
+    if($UserNameError == "" && $PasswordError == "")
+    {
+        header("Location: Home.php");
+        exit();
+    }
+}
+
+?>
