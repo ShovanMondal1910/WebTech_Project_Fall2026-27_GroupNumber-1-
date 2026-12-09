@@ -54,7 +54,7 @@ include"../../controllers/RegistrationController.php";
 
                     <span class="error">
                         <?php echo $GenderError; ?>
-                     </span>
+                    </span>
 
 
                      <p id="GenderError" class="Errors"></p>
@@ -63,7 +63,11 @@ include"../../controllers/RegistrationController.php";
 
                 <tr>
                     <td> <label for="CustomerPhone"> Contact : </label></td>
-                    <td> <input type="phone" name="CustomerPhone" id="CustomerPhone" for="CustomerPhone" placeholder="Enter Your Phone Number">
+                    <td> <input type="phone" name="CustomerPhone" id="CustomerPhone" for="CustomerPhone" placeholder="Enter Your Phone Number" value="<?php echo htmlspecialchars($Phone); ?>">
+
+                     <span class="error">
+                        <?php echo $PhoneError; ?>
+                     </span>
 
                      <p id="CustomerPhoneError" class="Errors"></p>
                      </td>
@@ -72,7 +76,11 @@ include"../../controllers/RegistrationController.php";
                 <tr> 
                     <td> <label for="Address"> Address : </label></td>
                     <td> 
-                        <textarea id="Address" for="Address" cols="20" rows="5" style="resize: none;"></textarea>
+                        <textarea id="Address" for="Address" cols="20" rows="5" style="resize: none;"><?php echo htmlspecialchars($Address); ?></textarea>
+
+                        <span class="error">
+                           <?php echo $AddressError; ?>
+                        </span>
                         <p id="AddressError" class="Errors"></p>
                     </td>
                 </tr>
