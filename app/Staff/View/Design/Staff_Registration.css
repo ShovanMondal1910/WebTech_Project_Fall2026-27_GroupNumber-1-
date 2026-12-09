@@ -15,6 +15,7 @@ body {
 #logo {
     display: block;
     width: 320px;
+    max-width: 100%;
     height: auto;
     margin: 0 auto;
     border: 3px solid #1fb58a;
@@ -179,4 +180,22 @@ input[type="reset"]:hover {
     font-size: 14px;
     font-weight: normal;
     cursor: pointer;
+}
+
+.register-text {
+    text-align: center;
+    font-size: 15px;
+    margin-top: 25px;
+}
+
+.register-text a {
+    color: #0e5a63;
+    font-size: 15px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.register-text a:hover {
+    color: #1fb58a;
+    text-decoration: underline;
 }
