@@ -63,7 +63,7 @@ include"../../controllers/RegistrationController.php";
 
                 <tr>
                     <td> <label for="CustomerPhone"> Contact : </label></td>
-                    <td> <input type="phone" name="CustomerPhone" id="CustomerPhone" for="CustomerPhone" placeholder="Enter Your Phone Number" value="<?php echo htmlspecialchars($Phone); ?>">
+                    <td> <input type="phone" name="CustomerPhone" id="CustomerPhone" for="CustomerPhone" placeholder="Enter Your Phone Number" value="<?php echo htmlspecialchars($CustomerPhone); ?>">
 
                      <span class="error">
                         <?php echo $PhoneError; ?>
@@ -76,7 +76,7 @@ include"../../controllers/RegistrationController.php";
                 <tr> 
                     <td> <label for="Address"> Address : </label></td>
                     <td> 
-                        <textarea id="Address" for="Address" cols="20" rows="5" style="resize: none;"><?php echo htmlspecialchars($Address); ?></textarea>
+                        <textarea name="Address" id="Address" for="Address" cols="20" rows="5" style="resize: none;"><?php echo htmlspecialchars($Address); ?></textarea>
 
                         <span class="error">
                            <?php echo $AddressError; ?>
@@ -139,7 +139,7 @@ include"../../controllers/RegistrationController.php";
                 <table>
                     <tr>
                         <td> <label for="username"> Username: </label> </td>
-                        <td> <input type="text" id="username" for="username" placeholder="Enter username" value="<?php echo htmlspecialchars($UserName); ?>">
+                        <td> <input type="text" name="username" id="username" for="username" placeholder="Enter username" value="<?php echo htmlspecialchars($UserName); ?>">
 
                         <span class="error">
                             <?php echo $UserNameError; ?>
@@ -163,7 +163,7 @@ include"../../controllers/RegistrationController.php";
                     </tr>
                     <tr>
                         <td> <label for="password"> Password: </label></td>
-                        <td> <input type="password" id="password" for="password" placeholder="Enter user password">
+                        <td> <input type="password" name="password" id="password" for="password" placeholder="Enter user password">
 
                          <span class="error">
                             <?php echo $PasswordError; ?>
