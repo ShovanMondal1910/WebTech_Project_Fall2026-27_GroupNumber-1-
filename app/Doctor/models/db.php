@@ -40,8 +40,8 @@ class Database
 
     public function createDoctor($name, $dob, $gender, $phone, $email, $address,$licenseNo, $specialization, $degree, $designation,$visitingDays, $visitingHours, $consultationFee, $username, $password) {
         $hashPassword = password_hash($password, PASSWORD_DEFAULT);
-        $daysString   = implode(", ", $visitingDays);
-        $fee          = (int)$consultationFee;
+        $daysString= implode(", ",$visitingDays);
+        $fee = (int)$consultationFee;
         $this->conn->begin_transaction();
 
         
