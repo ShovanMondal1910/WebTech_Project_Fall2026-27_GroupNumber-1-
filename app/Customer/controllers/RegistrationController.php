@@ -35,3 +35,26 @@ function validateGender($Gender)
     
 }
 
+function validate($CustomerPhone)
+{
+    if($CustomerPhone == "")
+      {
+         return "Phone Number Required";
+      }
+
+    if(!preg_match("/^(?:\+88|88)?01[3-9]\d{8}$/", $CustomerPhone))
+      {
+          return "Enter a valid Bangladeshi number";
+      }
+
+    return "";
+}
+
+function validateAddress($Address)
+{
+    if($Address=="")
+        {
+            return "Address is Required";
+        }
+    return "";
+}
