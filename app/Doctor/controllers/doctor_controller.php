@@ -238,6 +238,11 @@ if (($_SERVER["REQUEST_METHOD"] ?? "") === "POST")
 
     if ($isValid)
     {
+        if (session_status() === PHP_SESSION_NONE)
+        {
+            session_start();
+        }
+        $_SESSION["flash_message"] = "Doctor registered successfully. Please login.";
         header("Location: login.php");
         exit();
     }
