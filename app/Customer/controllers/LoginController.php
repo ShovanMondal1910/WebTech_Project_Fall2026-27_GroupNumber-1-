@@ -58,6 +58,18 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
 
     if($UserNameError == "" && $PasswordError == "")
     {
+        session_regenerate_id(true);
+        $_SESSION["logged_in"]= true;
+        $_SESSION["username"]= $UserName;
+        $Message= "Logged In Successfully";
+
+        if($Remember)
+            {
+                setcookie("remember_user", $UserName, time() + 86400, "/");
+            }
+        else{
+            setcookie("remember_user", "", time() - 86400, "/");
+        }
         header("Location: Home.php");
         exit();
     }
