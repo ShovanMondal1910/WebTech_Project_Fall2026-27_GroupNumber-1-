@@ -208,7 +208,11 @@ if (($_SERVER["REQUEST_METHOD"] ?? "") === "POST")
     {
         $db = new Database();
 
-        if ($db->createDoctor($DoctorName, $DOB, $Gender, $Phone, $Email, $Address,$LicenseNo, $Specialization, $Qualification, $Designation,$VisitingDays, $VisitingHours, $ConsultationFee, $Username, $Password))
+        if ($db->usernameExist($Username))
+        {
+            $UsernameError = "Username already exists. Please choose a different one.";
+        }
+        else if ($db->createDoctor($DoctorName, $DOB, $Gender, $Phone, $Email, $Address,$LicenseNo, $Specialization, $Qualification, $Designation,$VisitingDays, $VisitingHours, $ConsultationFee, $Username, $Password))
         {
             if (session_status() === PHP_SESSION_NONE)
             {
@@ -220,7 +224,7 @@ if (($_SERVER["REQUEST_METHOD"] ?? "") === "POST")
         }
         else
         {
-            $UsernameError = "Registration failed. Username, email, or license number may already exist.";
+            $UsernameError = "Registration failed. Email or license number may already exist.";
         }
     }
 }

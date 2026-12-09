@@ -26,6 +26,18 @@ class Database
         }
     }
 
+    public function usernameExist($username)
+    {
+        $sql  = "SELECT userId FROM user WHERE username = ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("s", $username);
+        $stmt->execute();
+        $stmt->store_result();
+        $exist = $stmt->num_rows > 0;
+        $stmt->close();
+        return $exist;
+    }
+
     public function createDoctor($name, $dob, $gender, $phone, $email, $address,$licenseNo, $specialization, $degree, $designation,$visitingDays, $visitingHours, $consultationFee, $username, $password) {
         $hashPassword = password_hash($password, PASSWORD_DEFAULT);
         $daysString   = implode(", ", $visitingDays);
