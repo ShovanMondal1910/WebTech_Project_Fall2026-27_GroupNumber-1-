@@ -36,7 +36,6 @@ class Database{
         return $exist;
     }
 
-    // email already ache kina
     public function emailExist($email)
     {
         $sql = "SELECT id FROM users WHERE email = ?";
