@@ -267,7 +267,6 @@ if($Page == "login" && ($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
     $UserName = trim($_POST["username"] ?? "");
     $Password = $_POST["password"] ?? "";
 
-    // login e shudhu empty kina check (full rule check korle policy leak hoy)
     if($UserName == "")
     {
         $UserNameError = "Username Is Required";
