@@ -165,7 +165,7 @@ function validatePassword($Password)
     {
         return "Password Must be at least 8 characters";
     }
-    // Requires: 8+ chars, 1 uppercase, 1 lowercase, 1 number, 1 special char (Strong@S123)
+    
     if(!preg_match("/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$/", $Password))
     {
         return "Password must contain an uppercase letter, a lowercase letter, a number and a special character";
