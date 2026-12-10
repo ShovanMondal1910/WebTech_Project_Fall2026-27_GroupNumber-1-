@@ -23,7 +23,7 @@ class Database{
         }
     }
 
-    // username already ache kina
+
     public function usernameExist($username)
     {
         $sql = "SELECT id FROM users WHERE username = ?";
