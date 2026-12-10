@@ -187,7 +187,6 @@ function validateConfirmPassword($Password, $ConfirmPassword)
 }
 
 
-// view page theke $Page = "login" ba "register" set kora thake
 $Page = $Page ?? "";
 
 $Name = $Dob = $Gender = $Phone = "";
