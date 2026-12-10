@@ -1,5 +1,5 @@
 <?php
-include"../../controllers/RegistrationController.php";
+include "../../controllers/RegistrationController.php";
 ?>
 
 <!DOCTYPE html>

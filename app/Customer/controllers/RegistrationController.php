@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . "/../models/db.php";
+
 function validateName($CustomerName)
 {
     if($CustomerName=="")
@@ -31,8 +33,11 @@ function validateGender($Gender)
         {
             return "Gender is Required";
         }
+    if($Gender != "Male" && $Gender != "Female")
+        {
+            return "Select a Valid Gender";
+        }
     return"";
-    
 }
 
 function validateCustomerPhone($CustomerPhone)
@@ -155,6 +160,26 @@ function validatePassword($Password)
     return "";
 }
 
+// File ta uploads folder e save kore, path return kore
+function uploadFile()
+{
+    $UploadDir = __DIR__ . "/../uploads/";
+
+    if(!is_dir($UploadDir))
+      {
+          mkdir($UploadDir, 0777, true);
+      }
+
+    $FileName = time() . "_" . preg_replace("/[^a-zA-Z0-9._-]/", "_", basename($_FILES["file"]["name"]));
+
+    if(move_uploaded_file($_FILES["file"]["tmp_name"], $UploadDir . $FileName))
+      {
+          return "uploads/" . $FileName;
+      }
+
+    return "";
+}
+
 $CustomerName = $CustomerPhone = $Email = $UserName = $Password = "";
 $DOB = $Gender = $Address = $Citizen = "";
 
@@ -176,7 +201,6 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
     $Password = $_POST["password"] ?? "";
 
 
-    // Call Validation Functions
     $NameError = validateName($CustomerName);
     $DOBError = validateDOB($DOB);
     $GenderError = validateGender($Gender);
@@ -189,14 +213,38 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
     $PasswordError = validatePassword($Password);
 
 
-    // Check All Errors
     if($NameError == "" && $DOBError == "" && $GenderError == "" &&
        $PhoneError == "" && $AddressError == "" && $FileError == "" &&
        $CitizenError == "" && $UserNameError == "" &&
        $EmailError == "" && $PasswordError == "")
     {
-        header("Location: CustomerLogin.php");
-        exit();
+        $db = new Database();
+
+        if($db->userExist($UserName, $Email))
+            {
+                $UserNameError = "Username or Email Already Exist";
+            }
+        else
+            {
+                $FilePath = uploadFile();
+
+                if($FilePath == "")
+                    {
+                        $FileError = "File Upload Failed, try again";
+                    }
+                else if($db->createUser($CustomerName, $DOB, $Gender, $CustomerPhone, $Address,
+                                        $FilePath, $Citizen, $UserName, $Email, $Password))
+                    {
+                        header("Location: CustomerLogin.php");
+                        exit();
+                    }
+                else
+                    {
+                        // Database e save na hole upload kora file ta muche dao
+                        unlink(__DIR__ . "/../" . $FilePath);
+                        $UserNameError = "Registration Failed, try again";
+                    }
+            }
     }
 }
 

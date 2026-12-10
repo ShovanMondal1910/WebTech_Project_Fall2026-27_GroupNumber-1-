@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . "/../Model/db.php";
+require_once __DIR__ . "/../models/db.php";
 
 if(session_status() === PHP_SESSION_NONE)
     {
