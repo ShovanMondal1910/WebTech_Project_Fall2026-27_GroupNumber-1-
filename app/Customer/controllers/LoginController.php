@@ -1,6 +1,7 @@
 <?php
+require_once __DIR__ . "/../Model/db.php";
 
-if(session_status()===PHP_SESSION_NONE)
+if(session_status() === PHP_SESSION_NONE)
     {
         session_start();
     }
@@ -42,11 +43,12 @@ function validatePassword($Password)
 
 
 $UserName = $Password = "";
-$UserNameError =$PasswordError = "";
+$UserNameError = $PasswordError = "";
 
 $Message = "";
 $Remember = false;
 
+//check that remember selected or not
 if(isset($_COOKIE["remember_user"]))
 {
     $UserName = $_COOKIE["remember_user"];
@@ -66,20 +68,33 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
 
     if($UserNameError == "" && $PasswordError == "")
     {
-        session_regenerate_id(true);
-        $_SESSION["logged_in"]= true;
-        $_SESSION["username"]= $UserName;
-        $Message= "Logged In Successfully";
+        $db = new Database();
+        $User = $db->loginUser($UserName, $Password);
 
-        if($Remember)
-            {
-                setcookie("remember_user", $UserName, time() + 86400, "/");
+        if($User)
+        {
+            session_regenerate_id(true);
+            $_SESSION["logged_in"]   = true;
+            $_SESSION["customer_id"] = $User["id"];
+            $_SESSION["username"]    = $User["username"];
+            $_SESSION["name"]        = $User["customer_name"];
+            $Message = "Logged In Successfully";
+
+            if($Remember)
+                {
+                    setcookie("remember_user", $UserName, time() + 86400, "/");
+                }
+            else{
+                setcookie("remember_user", "", time() - 86400, "/");
             }
-        else{
-            setcookie("remember_user", "", time() - 86400, "/");
+
+            header("Location: Home.php");
+            exit();
         }
-        //header("Location: Home.php");
-        //exit();
+        else
+        {
+            $Message = "Invalid Username or Password";
+        }
     }
 }
 
