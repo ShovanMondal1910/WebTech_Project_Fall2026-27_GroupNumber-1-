@@ -200,7 +200,6 @@ $UserNameError = $EmailError = $PasswordError = $ConfirmPasswordError = "";
 $LoginError = "";
 
 
-// ---------- Registration ----------
 if($Page == "register" && ($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
 {
     $Name = trim($_POST["name"] ?? "");
