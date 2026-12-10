@@ -3,7 +3,7 @@ require_once __DIR__ . "/../Model/Staff_Model.php";
 
 session_start();
 
-// ---------- allowed list ----------
+
 $DesignationList = array("Receptionist", "Nurse", "Guard", "Cleaner", "Technician", "Assistant", "Pharmacist", "Security Guard");
 $ShiftList = array("Morning", "Afternoon", "Evening", "Night");
 
