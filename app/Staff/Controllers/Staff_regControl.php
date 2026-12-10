@@ -262,8 +262,6 @@ if($Page == "register" && ($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
     }
 }
 
-
-// ---------- Login ----------
 if($Page == "login" && ($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
 {
     $UserName = trim($_POST["username"] ?? "");
