@@ -7,7 +7,7 @@ session_start();
 $DesignationList = array("Receptionist", "Nurse", "Guard", "Cleaner", "Technician", "Assistant", "Pharmacist", "Security Guard");
 $ShiftList = array("Morning", "Afternoon", "Evening", "Night");
 
-// ---------- validation functions ----------
+
 function validateName($Name)
 {
     if($Name == "")
