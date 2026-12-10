@@ -1,0 +1,69 @@
+<?php
+class Database{
+    private $host = "localhost";
+    private $user = "root";
+    private $pass = "";
+    private $dbname = "user_db";
+
+    private $conn;
+   public function __construct()
+   {
+   $this->conn = new mysqli($this->host, $this->user, $this->pass, $this->dbname, 3307);
+   if($this->conn->connect_error)
+    {
+        die("database connection failed" .$this->conn->connect_error);
+    }
+    $this->conn->set_charset("utf8mb4");
+    }
+    public function __destruct()
+    {
+        if($this->conn)
+            {
+                $this->conn->close();
+            }
+    }
+
+    public function userExist($UserName, $Email)
+    {
+        $sql = "SELECT id FROM customers WHERE username = ? OR email = ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("ss", $UserName, $Email);
+        $stmt->execute();
+        $stmt->store_result();
+        $exist = $stmt->num_rows() > 0;
+        $stmt->close();
+        return $exist;
+    }
+
+    public function createUser($CustomerName, $DOB, $Gender, $CustomerPhone, $Address, $FilePath, $Citizen, $UserName, $Email, $Password)
+    {
+        $hashpassword = password_hash($Password, PASSWORD_DEFAULT);
+        $sql = "INSERT INTO customers (customer_name, dob, gender, phone, address, medical_doc, citizenship, username, email, password) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("ssssssssss", $CustomerName, $DOB, $Gender, $CustomerPhone, $Address, $FilePath, $Citizen, $UserName, $Email, $hashpassword);
+        $success = $stmt->execute();
+        $stmt->close();
+        return $success;
+    }
+
+    public function loginUser($UserName, $Password)
+    {
+        $sql = "SELECT id, customer_name, username, password FROM customers WHERE username = ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("s", $UserName);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        $user = $result->fetch_assoc();
+        $stmt->close();
+        if($user && password_verify($Password, $user["password"]))
+            {
+                return $user;
+            }
+        return null;
+    }
+
+
+}
+
+
+?>
