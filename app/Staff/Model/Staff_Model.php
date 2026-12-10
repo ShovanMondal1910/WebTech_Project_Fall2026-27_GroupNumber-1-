@@ -94,7 +94,7 @@ class Database{
         return null;
     }
 
-    // user ta staff kina (stuff table e row ache kina)
+
     public function getStaff($userId)
     {
         $sql = "SELECT stuffId FROM stuff WHERE userId = ?";
