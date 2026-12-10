@@ -48,7 +48,6 @@ class Database{
         return $exist;
     }
 
-    // users table + stuff table, duto te ekshathe insert (ekta fail hole dutoi cancel)
     public function createStaff($name, $dob, $gender, $phone, $department, $designation, $shift, $salary, $email, $username, $password)
     {
         $hashpassword = password_hash($password, PASSWORD_DEFAULT);
