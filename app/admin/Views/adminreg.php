@@ -7,7 +7,8 @@ require_once(__DIR__ . "/../Controllers/AdminRegistrationController.php");
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Add Admin</title>
-     <link rel="stylesheet"href="design/common.css">
+    <link rel="stylesheet"href="design/common.css">
+    <script src="JS/checkUser.js"></script>
 </head>
 <body>
     <nav class="navbar" aria-label="Main navigation">
@@ -34,20 +35,19 @@ require_once(__DIR__ . "/../Controllers/AdminRegistrationController.php");
             <legend>Administrator Information</legend>
             <table>
                 <tr>
-                    <td><label for="FullName">Full Name :</label></td>
-                    <td>
-                        <input type="text" name="FullName" id="FullName"
-                         placeholder="Enter Your Full Name"
-                               value="<?php echo htmlspecialchars($FullName); ?>">
-                        <span class="error"><?php echo $FullNameError; ?></span>
-                    </td>
-                </tr>
+    <td><label for="FullName">Full Name :</label></td>
+    <td>
+        <input type="text" name="FullName" id="FullName"placeholder="Enter Your Full Name"onkeyup="checkName()"value="<?php echo htmlspecialchars($FullName); ?>">
+        <span id="nameresponse"></span>
+        <span class="error"><?php echo $FullNameError; ?></span>
+    </td>
+</tr>
 
                 <tr>
                     <td><label for="DOB">Date of Birth :</label></td>
                     <td>
                         <input type="date" name="DOB" id="DOB"
-                               value="<?php echo htmlspecialchars($DOB); ?>">
+                            value="<?php echo htmlspecialchars($DOB); ?>">
                         <span class="error"><?php echo $DOBError; ?></span>
                     </td>
                 </tr>
@@ -56,7 +56,7 @@ require_once(__DIR__ . "/../Controllers/AdminRegistrationController.php");
                     <td><label>Gender :</label></td>
                     <td>
                         <input type="radio" name="gender" id="Male" value="Male"
-                               <?php if ($Gender == "Male") echo "checked"; ?>>
+                            <?php if ($Gender == "Male") echo "checked"; ?>>
                         <label for="Male">Male</label>
 
                         <input type="radio" name="gender" id="Female" value="Female"
@@ -136,9 +136,9 @@ require_once(__DIR__ . "/../Controllers/AdminRegistrationController.php");
                 <tr>
                     <td><label for="username">User Name :</label></td>
                     <td>
-                        <input type="text" name="username" id="username"
-                               placeholder="Enter username"
-                               value="<?php echo htmlspecialchars($UserName); ?>">
+                        <input type="text" name="username" id="username"placeholder="Enter username"
+                        onkeyup="checkUser()"
+                        value="<?php echo htmlspecialchars($UserName); ?>"><span id="userresponse"></span>
                         <span class="error"><?php echo $UserNameError; ?></span>
                     </td>
                 </tr>
@@ -147,9 +147,9 @@ require_once(__DIR__ . "/../Controllers/AdminRegistrationController.php");
                     <td><label for="email">Email :</label></td>
                     <td>
                         <input type="email" name="email" id="email"
-                               placeholder="Enter Your Email"
-                               value="<?php echo htmlspecialchars($Email); ?>">
-                        <span class="error"><?php echo $EmailError; ?></span>
+                        placeholder="Enter Your Email"onkeyup="checkEmail()"value="<?php echo htmlspecialchars($Email); ?>">
+<span id="emailresponse"></span>
+<span class="error"><?php echo $EmailError; ?></span>
                     </td>
                 </tr>
 

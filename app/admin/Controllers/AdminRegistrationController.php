@@ -152,6 +152,43 @@ $FullNameError = $DOBError = $GenderError = $PhoneError = $AddressError = "";
 $DesignationError = $ManageError = "";
 $UserNameError = $EmailError = $PasswordError = "";
 $Success = "";
+if(isset($_POST["checkName"]))
+    {
+        $FullName = trim($_POST["FullName"] ?? "");
+        $FullNameError = validateFullName($FullName);
+        echo $FullNameError == "" ? "<span class='ok'>Name Alredy Exit</span>" : "<span class='error'>" . $FullNameError . "</span>";
+        exit();
+    }
+if(isset($_POST["checkUser"]))
+    {
+        $UserName = trim($_POST["username"] ?? "");
+        $UserNameError = validateUserName($UserName);
+        if($UserNameError == "")
+            {
+                $db = new AdminDatabase();
+                if($db->adminExist($UserName, ""))
+                    {
+                        $UserNameError = "UserName Exist";
+                    }
+            }
+        echo $UserNameError == "" ? "<span class='ok'>User Name Available</span>" : " <span class='error'>" . $UserNameError . "</span>";
+        exit();
+    }
+if(isset($_POST["checkEmail"]))
+    {
+        $Email = trim($_POST["email"] ?? "");
+        $EmailError = validateEmail($Email);
+        if($EmailError == "")
+            {
+                $db = new AdminDatabase();
+                if($db->adminExist("", $Email))
+                    {
+                        $EmailError = "Email Exist";
+                    }
+            }
+        echo $EmailError == "" ? "<span class='ok'>Email Available</span>" : "<span class='error'>" . $EmailError . "</span>";
+        exit();
+    }
 
 
 if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
@@ -185,7 +222,7 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
                     {
                         $UserNameError = "UserName or Email Already Exist";
                     }
-                  else if($db->createAdmin($FullName, $DOB, $Gender, $Phone, $Address, $Designation, implode(", ", $Manage), $UserName, $Email, $Password))                    {
+                else if($db->createAdmin($FullName, $DOB, $Gender, $Phone, $Address, $Designation, implode(", ", $Manage), $UserName, $Email, $Password))                    {
                         header("Location: adminlogin.php");
                         exit();
                     }
