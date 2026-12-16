@@ -10,6 +10,7 @@ include __DIR__ . "/../../Controllers/Staff_regControl.php";
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Staff Registration</title>
     <link rel="stylesheet" href="../Design/Staff_Registration.css">
+    <script src="../JS/checkUser.js"></script>
 </head>
 
 <body>
@@ -30,7 +31,8 @@ include __DIR__ . "/../../Controllers/Staff_regControl.php";
                 <tr>
                     <td><label for="name"> Staff Name : </label></td>
                     <td>
-                        <input type="text" name="name" id="name" placeholder="Enter Staff Name" value="<?php echo htmlspecialchars($Name); ?>">
+                        <input type="text" name="name" id="name" placeholder="Enter Staff Name" onkeyup="checkName()" value="<?php echo htmlspecialchars($Name); ?>">
+                        <span id="nameresponse"></span>
                         <p id="NameError"><?php echo $NameError; ?></p>
                     </td>
                 </tr>
@@ -114,14 +116,16 @@ include __DIR__ . "/../../Controllers/Staff_regControl.php";
                 <tr>
                     <td><label for="username"> User Name : </label></td>
                     <td>
-                        <input type="text" name="username" id="username" placeholder="Enter username" value="<?php echo htmlspecialchars($UserName); ?>">
+                        <input type="text" name="username" id="username" placeholder="Enter username" onkeyup="checkUser()" value="<?php echo htmlspecialchars($UserName); ?>">
+                        <span id="userresponse"></span>
                         <p id="UsernameError"><?php echo $UserNameError; ?></p>
                     </td>
                 </tr>
                 <tr>
                     <td><label for="email"> Email : </label></td>
                     <td>
-                        <input type="email" name="email" id="email" placeholder="Enter Your Email" value="<?php echo htmlspecialchars($Email); ?>">
+                        <input type="email" name="email" id="email" placeholder="Enter Your Email" onkeyup="checkEmail()" value="<?php echo htmlspecialchars($Email); ?>">
+                        <span id="emailresponse"></span>
                         <p id="EmailError"><?php echo $EmailError; ?></p>
                     </td>
                 </tr>
