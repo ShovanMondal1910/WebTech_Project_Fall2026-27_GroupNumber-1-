@@ -23,7 +23,7 @@
             <div class="user-card admin">
                 <h2>Admin</h2>
                 <p>Manages doctors, staff, customers, and system records.</p>
-                <a href="admin/Views/adminlogin.php">
+                <a href="admin/Views/adminreg.php">
                     <button type="button" class="user-btn" onclick="goToRegistration('admin')">Admin Registration</button>
                 </a>
             </div>
@@ -39,7 +39,7 @@
             <div class="user-card staff">
                 <h2>Staff</h2>
                 <p>Registers with department, role, shift, and qualifications.</p>
-                <a href="Staff\View\Page\Staff_Login.php">
+                <a href="Staff/View/Page/Staff_Login.php">
                     <button type="button" class="user-btn" onclick="goToRegistration('staff')">Staff Registration</button>
                 </a>
             </div>
@@ -47,8 +47,8 @@
             <div class="user-card customer">
                 <h2>Customer</h2>
                 <p>Registers with personal details, contact, and medical profile.</p>
-                <a href="Customer/views/pages/CustomerLogin.php">
-                    <button type="button" class="user-btn" onclick="goToRegistration('customer')">Customer Registration</button>
+                <a href="Customer/views/Pages/CustomerLogin.php">
+                    <button type="button" class="user-btn" onclick="goToRegistration('customer')">Customer Login</button>
                 </a>
             </div>
 

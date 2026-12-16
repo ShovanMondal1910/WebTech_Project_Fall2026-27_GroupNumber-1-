@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Add Admin</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="stylesheet" href="../design/common.css">
+    <link rel="stylesheet"href="design/common.css">
             <script src="..\JS\updateadmin.js"> </script>
 
 

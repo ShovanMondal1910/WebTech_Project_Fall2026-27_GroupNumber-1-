@@ -12,7 +12,7 @@
 
 </head>
 <body>
-       <nav class="navbar" aria-label="Main navigation">
+    <nav class="navbar" aria-label="Main navigation">
         <button type="button" class="nav-toggle" id="navToggle"
                 aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">☰</button>
 
