@@ -102,7 +102,7 @@ include __DIR__ . "/../../Controllers/Staff_regControl.php";
                 <tr>
                     <td><label for="salary"> Salary : </label></td>
                     <td>
-                        <input type="number" name="salary" id="salary" placeholder="Enter Salary" value="<?php echo htmlspecialchars($Salary); ?>">
+                        <input type="number" name="salary" id="salary" placeholder="Enter Salary" onwheel="this.blur()" value="<?php echo htmlspecialchars($Salary); ?>">
                         <p id="SalaryError"><?php echo $SalaryError; ?></p>
                     </td>
                 </tr>
