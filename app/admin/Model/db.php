@@ -3,7 +3,7 @@ class AdminDatabase{
     private $host = "localhost";
     private $user = "root";
     private $pass = "";
-    private $dbname = "admin_bd";
+    private $dbname = "pharmacy_db";
 
     private $conn;
     public function __construct()
