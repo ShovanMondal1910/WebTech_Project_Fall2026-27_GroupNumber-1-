@@ -58,24 +58,6 @@ $VisitingDays = (isset($VisitingDays) && is_array($VisitingDays)) ? $VisitingDay
                 </tr>
 
                 <tr>
-                    <td><label for="dob">Date of Birth :</label></td>
-                    <td>
-                        <input type="date" name="dob" id="dob" value="<?php echo htmlspecialchars($DOB); ?>">
-                        <p id="DobError" class="Errors"><?php echo htmlspecialchars($DOBError); ?></p>
-                    </td>
-                </tr>
-
-                <tr>
-                    <td><label>Gender :</label></td>
-                    <td>
-                        <input type="radio" name="gender" id="Male" value="Male" <?php echo ($Gender === "Male") ? "checked" : ""; ?>> Male
-                        <input type="radio" name="gender" id="Female" value="Female" <?php echo ($Gender === "Female") ? "checked" : ""; ?>> Female
-                        <input type="radio" name="gender" id="Other" value="Other" <?php echo ($Gender === "Other") ? "checked" : ""; ?>> Other
-                        <p id="GenderError" class="Errors"><?php echo htmlspecialchars($GenderError); ?></p>
-                    </td>
-                </tr>
-
-                <tr>
                     <td><label for="phone">Phone :</label></td>
                     <td>
                         <input type="text" name="phone" id="phone"
@@ -110,38 +92,6 @@ $VisitingDays = (isset($VisitingDays) && is_array($VisitingDays)) ? $VisitingDay
         <fieldset>
             <legend>Professional Details</legend>
             <table>
-                <tr>
-                    <td><label for="licenseNo">License No :</label></td>
-                    <td>
-                        <input type="text" name="licenseNo" id="licenseNo"
-                            value="<?php echo htmlspecialchars($LicenseNo); ?>"
-                            placeholder="Enter Medical Registration / License No">
-                        <p id="LicenseError" class="Errors"><?php echo htmlspecialchars($LicenseError); ?></p>
-                    </td>
-                </tr>
-
-                <tr>
-                    <td><label for="specialization">Specialization :</label></td>
-                    <td>
-                        <select name="specialization" id="specialization">
-                            <option value="">Select Specialization</option>
-                            <option value="General Physician" <?php echo ($Specialization === "General Physician") ? "selected" : ""; ?>>General Physician / Medicine</option>
-                            <option value="Cardiology" <?php echo ($Specialization === "Cardiology") ? "selected" : ""; ?>>Cardiology</option>
-                            <option value="Dermatology" <?php echo ($Specialization === "Dermatology") ? "selected" : ""; ?>>Dermatology</option>
-                            <option value="Pediatrics" <?php echo ($Specialization === "Pediatrics") ? "selected" : ""; ?>>Pediatrics (Child Specialist)</option>
-                            <option value="Orthopedics" <?php echo ($Specialization === "Orthopedics") ? "selected" : ""; ?>>Orthopedics</option>
-                            <option value="Neurology" <?php echo ($Specialization === "Neurology") ? "selected" : ""; ?>>Neurology</option>
-                            <option value="Gynecology & Obstetrics" <?php echo ($Specialization === "Gynecology & Obstetrics") ? "selected" : ""; ?>>Gynecology & Obstetrics</option>
-                            <option value="ENT" <?php echo ($Specialization === "ENT") ? "selected" : ""; ?>>ENT (Ear, Nose & Throat)</option>
-                            <option value="Ophthalmology" <?php echo ($Specialization === "Ophthalmology") ? "selected" : ""; ?>>Ophthalmology (Eye)</option>
-                            <option value="Psychiatry" <?php echo ($Specialization === "Psychiatry") ? "selected" : ""; ?>>Psychiatry</option>
-                            <option value="Gastroenterology" <?php echo ($Specialization === "Gastroenterology") ? "selected" : ""; ?>>Gastroenterology</option>
-                            <option value="Dentistry" <?php echo ($Specialization === "Dentistry") ? "selected" : ""; ?>>Dentistry</option>
-                        </select>
-                        <p id="SpecializationError" class="Errors"><?php echo htmlspecialchars($SpecializationError); ?></p>
-                    </td>
-                </tr>
-
                 <tr>
                     <td><label for="qualification">Degrees :</label></td>
                     <td>

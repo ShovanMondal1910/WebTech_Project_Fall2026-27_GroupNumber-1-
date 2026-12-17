@@ -88,7 +88,7 @@ class Database
 
     public function getDoctorByPhone($phone)
     {
-        $sql  = "SELECT name, dob, gender, phone, email, address, licenseNo, specialization, degree, designation, visitingDays, visitingHours, consultationFee FROM doctor WHERE phone = ? LIMIT 1";
+        $sql  = "SELECT name, phone, email, address, degree, designation, visitingDays, visitingHours, consultationFee FROM doctor WHERE phone = ? LIMIT 1";
         $stmt = $this->conn->prepare($sql);
         $stmt->bind_param("s", $phone);
         $stmt->execute();
@@ -140,35 +140,14 @@ class Database
         return $exist;
     }
 
-    public function licenseExists($licenseNo, $excludePhone = null)
-    {
-        if ($excludePhone !== null)
-        {
-            $sql  = "SELECT doctorId FROM doctor WHERE licenseNo = ? AND phone != ? LIMIT 1";
-            $stmt = $this->conn->prepare($sql);
-            $stmt->bind_param("ss", $licenseNo, $excludePhone);
-        }
-        else
-        {
-            $sql  = "SELECT doctorId FROM doctor WHERE licenseNo = ? LIMIT 1";
-            $stmt = $this->conn->prepare($sql);
-            $stmt->bind_param("s", $licenseNo);
-        }
-        $stmt->execute();
-        $stmt->store_result();
-        $exist = $stmt->num_rows > 0;
-        $stmt->close();
-        return $exist;
-    }
-
-    public function updateDoctor($searchPhone, $name, $dob, $gender, $phone, $email, $address, $licenseNo, $specialization, $degree, $designation, $visitingDays, $visitingHours, $consultationFee)
+    public function updateDoctor($searchPhone, $name, $phone, $email, $address, $degree, $designation, $visitingDays, $visitingHours, $consultationFee)
     {
         $daysString = implode(", ", $visitingDays);
         $fee        = (int)$consultationFee;
 
-        $sql  = "UPDATE doctor SET name = ?, dob = ?, gender = ?, phone = ?, email = ?, address = ?, licenseNo = ?, specialization = ?, degree = ?, designation = ?, visitingDays = ?, visitingHours = ?, consultationFee = ? WHERE phone = ?";
+        $sql  = "UPDATE doctor SET name = ?, phone = ?, email = ?, address = ?, degree = ?, designation = ?, visitingDays = ?, visitingHours = ?, consultationFee = ? WHERE phone = ?";
         $stmt = $this->conn->prepare($sql);
-        $stmt->bind_param("ssssssssssssis", $name, $dob, $gender, $phone, $email, $address, $licenseNo, $specialization, $degree, $designation, $daysString, $visitingHours, $fee, $searchPhone);
+        $stmt->bind_param("ssssssssis", $name, $phone, $email, $address, $degree, $designation, $daysString, $visitingHours, $fee, $searchPhone);
 
         try
         {

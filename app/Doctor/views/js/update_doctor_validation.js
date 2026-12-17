@@ -1,27 +1,22 @@
-const PHONE_PATTERN   = /^01[3-9]\d{8}$/;
-const NAME_PATTERN    = /^[a-zA-Z][a-zA-Z .]{2,49}$/;
-const EMAIL_PATTERN   = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-const LICENSE_PATTERN = /^[A-Za-z0-9\-\/]{3,30}$/;
+const PHONE_PATTERN = /^01[3-9]\d{8}$/;
+const NAME_PATTERN  = /^[a-zA-Z][a-zA-Z .]{2,49}$/;
+const EMAIL_PATTERN = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 
 function collect_doctor_data() {
-    let validSearchPhone    = validateSearchPhone();
-    let validName           = validateDoctorName();
-    let validDOB            = validateDOB();
-    let validGender         = validateGender();
-    let validPhone          = validatePhone();
-    let validEmail          = validateEmail();
-    let validAddress        = validateAddress();
-    let validLicense        = validateLicense();
-    let validSpecialization = validateSpecialization();
-    let validQualification  = validateQualification();
-    let validDesignation    = validateDesignation();
-    let validDays           = validateVisitingDays();
-    let validHours          = validateVisitingHours();
-    let validFee            = validateFee();
+    let validSearchPhone   = validateSearchPhone();
+    let validName          = validateDoctorName();
+    let validPhone         = validatePhone();
+    let validEmail         = validateEmail();
+    let validAddress       = validateAddress();
+    let validQualification = validateQualification();
+    let validDesignation   = validateDesignation();
+    let validDays          = validateVisitingDays();
+    let validHours         = validateVisitingHours();
+    let validFee           = validateFee();
 
-    return validSearchPhone && validName && validDOB && validGender && validPhone &&
-           validEmail && validAddress && validLicense && validSpecialization &&
-           validQualification && validDesignation && validDays && validHours && validFee;
+    return validSearchPhone && validName && validPhone && validEmail &&
+           validAddress && validQualification && validDesignation &&
+           validDays && validHours && validFee;
 }
 
 function validateDoctorName() {
@@ -38,75 +33,6 @@ function validateDoctorName() {
     }
     Error.innerHTML = "";
     return true;
-}
-
-function validateDOB() {
-    let dob   = document.getElementById("dob").value.trim();
-    let Error = document.getElementById("DobError");
-
-    if (dob === "") {
-        Error.innerHTML = "Select date of birth";
-        return false;
-    }
-
-    let parts = dob.split("-");
-    if (parts.length !== 3) {
-        Error.innerHTML = "Invalid date format.";
-        return false;
-    }
-
-    let year    = Number(parts[0]);
-    let month   = Number(parts[1]) - 1;
-    let day     = Number(parts[2]);
-    let dobDate = new Date(year, month, day);
-
-    if (
-        isNaN(dobDate.getTime()) ||
-        dobDate.getFullYear() !== year ||
-        dobDate.getMonth() !== month ||
-        dobDate.getDate() !== day
-    ) {
-        Error.innerHTML = "Invalid date format.";
-        return false;
-    }
-
-    let today = new Date();
-    today.setHours(0, 0, 0, 0);
-
-    if (dobDate > today) {
-        Error.innerHTML = "Date of birth cannot be in the future.";
-        return false;
-    }
-
-    let age       = today.getFullYear() - dobDate.getFullYear();
-    let monthDiff = today.getMonth() - dobDate.getMonth();
-
-    if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < dobDate.getDate())) {
-        age--;
-    }
-
-    if (age <= 25) {
-        Error.innerHTML = "Doctor must be older than 25 years.";
-        return false;
-    }
-
-    Error.innerHTML = "";
-    return true;
-}
-
-function validateGender() {
-    let genders = document.querySelectorAll('input[name="gender"]');
-    let Error   = document.getElementById("GenderError");
-
-    for (let i = 0; i < genders.length; i++) {
-        if (genders[i].checked) {
-            Error.innerHTML = "";
-            return true;
-        }
-    }
-
-    Error.innerHTML = "Please Select Gender";
-    return false;
 }
 
 function validatePhone() {
@@ -151,34 +77,6 @@ function validateAddress() {
     }
     if (address.length < 5) {
         Error.innerHTML = "Address must be at least 5 characters.";
-        return false;
-    }
-    Error.innerHTML = "";
-    return true;
-}
-
-function validateLicense() {
-    let license = document.getElementById("licenseNo").value.trim();
-    let Error   = document.getElementById("LicenseError");
-
-    if (license === "") {
-        Error.innerHTML = "Enter license number";
-        return false;
-    }
-    if (!LICENSE_PATTERN.test(license)) {
-        Error.innerHTML = "License number must be 3-30 alphanumeric characters.";
-        return false;
-    }
-    Error.innerHTML = "";
-    return true;
-}
-
-function validateSpecialization() {
-    let specialization = document.getElementById("specialization").value.trim();
-    let Error          = document.getElementById("SpecializationError");
-
-    if (specialization === "") {
-        Error.innerHTML = "Please select specialization";
         return false;
     }
     Error.innerHTML = "";
@@ -277,24 +175,17 @@ function validateSearchPhone() {
 }
 
 function populateDoctorForm(parts) {
-    document.getElementById("searchPhone").value     = parts[4] || "";
+    document.getElementById("searchPhone").value     = parts[2] || "";
     document.getElementById("doctorName").value      = parts[1] || "";
-    document.getElementById("dob").value             = parts[2] || "";
-    document.getElementById("phone").value           = parts[4] || "";
-    document.getElementById("email").value           = parts[5] || "";
-    document.getElementById("address").value         = parts[6] || "";
-    document.getElementById("licenseNo").value       = parts[7] || "";
-    document.getElementById("specialization").value  = parts[8] || "";
-    document.getElementById("qualification").value   = parts[9] || "";
-    document.getElementById("designation").value     = parts[10] || "";
-    document.getElementById("visitingHours").value   = parts[12] || "";
-    document.getElementById("consultationFee").value = parts[13] || "";
+    document.getElementById("phone").value           = parts[2] || "";
+    document.getElementById("email").value           = parts[3] || "";
+    document.getElementById("address").value         = parts[4] || "";
+    document.getElementById("qualification").value   = parts[5] || "";
+    document.getElementById("designation").value     = parts[6] || "";
+    document.getElementById("visitingHours").value   = parts[8] || "";
+    document.getElementById("consultationFee").value = parts[9] || "";
 
-    document.querySelectorAll('input[name="gender"]').forEach(radio => {
-        radio.checked = radio.value === parts[3];
-    });
-
-    let selectedDays = (parts[11] || "")
+    let selectedDays = (parts[7] || "")
         .split(",")
         .map(day => day.trim())
         .filter(Boolean);

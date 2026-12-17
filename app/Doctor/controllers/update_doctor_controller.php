@@ -4,11 +4,11 @@ require_once __DIR__ . "/../models/db.php";
 require_once __DIR__ . "/doctor_validation.php";
 
 $SearchPhone = "";
-$DoctorName  = $DOB = $Gender = $Phone = $Email = $Address = $LicenseNo = $Specialization = $Qualification = $Designation = $VisitingHours = $ConsultationFee = "";
+$DoctorName  = $Phone = $Email = $Address = $Qualification = $Designation = $VisitingHours = $ConsultationFee = "";
 $VisitingDays = [];
 
 $SearchPhoneError = "";
-$DoctorNameError  = $DOBError = $GenderError = $PhoneError = $EmailError = $AddressError = $LicenseError = $SpecializationError = $QualificationError = $DesignationError = $VisitingDaysError = $VisitingHoursError = $FeeError = "";
+$DoctorNameError  = $PhoneError = $EmailError = $AddressError = $QualificationError = $DesignationError = $VisitingDaysError = $VisitingHoursError = $FeeError = "";
 $SuccessMessage   = "";
 $GeneralError     = "";
 
@@ -33,13 +33,9 @@ if (($_SERVER["REQUEST_METHOD"] ?? "") === "POST" && isset($_POST["searchDoctor"
 
     echo "OK|"
         . $doctor["name"] . "|"
-        . $doctor["dob"] . "|"
-        . $doctor["gender"] . "|"
         . $doctor["phone"] . "|"
         . $doctor["email"] . "|"
         . str_replace(["|", "\r", "\n"], [" ", " ", " "], $doctor["address"]) . "|"
-        . $doctor["licenseNo"] . "|"
-        . $doctor["specialization"] . "|"
         . $doctor["degree"] . "|"
         . $doctor["designation"] . "|"
         . $doctor["visitingDays"] . "|"
@@ -50,41 +46,33 @@ if (($_SERVER["REQUEST_METHOD"] ?? "") === "POST" && isset($_POST["searchDoctor"
 
 if (($_SERVER["REQUEST_METHOD"] ?? "") === "POST")
 {
-    $SearchPhone = trim($_POST["searchPhone"] ?? "");
+    $SearchPhone     = trim($_POST["searchPhone"]     ?? "");
+    $DoctorName      = trim($_POST["doctorName"]      ?? "");
+    $Phone           = trim($_POST["phone"]           ?? "");
+    $Email           = trim($_POST["email"]           ?? "");
+    $Address         = trim($_POST["address"]         ?? "");
+    $Qualification   = trim($_POST["qualification"]   ?? "");
+    $Designation     = trim($_POST["designation"]     ?? "");
+    $VisitingDays    = (isset($_POST["visitingDays"]) && is_array($_POST["visitingDays"])) ? $_POST["visitingDays"] : [];
+    $VisitingHours   = trim($_POST["visitingHours"]   ?? "");
+    $ConsultationFee = trim($_POST["consultationFee"] ?? "");
 
-    $input           = extractDoctorProfileInput($_POST);
-    $DoctorName      = $input["doctorName"];
-    $DOB             = $input["dob"];
-    $Gender          = $input["gender"];
-    $Phone           = $input["phone"];
-    $Email           = $input["email"];
-    $Address         = $input["address"];
-    $LicenseNo       = $input["licenseNo"];
-    $Specialization  = $input["specialization"];
-    $Qualification   = $input["qualification"];
-    $Designation     = $input["designation"];
-    $VisitingDays    = $input["visitingDays"];
-    $VisitingHours   = $input["visitingHours"];
-    $ConsultationFee = $input["consultationFee"];
+    $SearchPhoneError   = validatePhone($SearchPhone);
+    $DoctorNameError    = validateDoctorName($DoctorName);
+    $PhoneError         = validatePhone($Phone);
+    $EmailError         = validateEmail($Email);
+    $AddressError       = validateAddress($Address);
+    $QualificationError = validateQualification($Qualification);
+    $DesignationError   = validateDesignation($Designation);
+    $VisitingDaysError  = validateVisitingDays($VisitingDays);
+    $VisitingHoursError = validateVisitingHours($VisitingHours);
+    $FeeError           = validateConsultationFee($ConsultationFee);
 
-    $SearchPhoneError = validatePhone($SearchPhone);
+    $editableValid = $DoctorNameError === "" && $PhoneError === "" && $EmailError === "" &&
+                     $AddressError === "" && $QualificationError === "" && $DesignationError === "" &&
+                     $VisitingDaysError === "" && $VisitingHoursError === "" && $FeeError === "";
 
-    [$errors, $profileValid] = validateDoctorProfile($input);
-    $DoctorNameError      = $errors["doctorName"];
-    $DOBError             = $errors["dob"];
-    $GenderError          = $errors["gender"];
-    $PhoneError           = $errors["phone"];
-    $EmailError           = $errors["email"];
-    $AddressError         = $errors["address"];
-    $LicenseError         = $errors["licenseNo"];
-    $SpecializationError  = $errors["specialization"];
-    $QualificationError   = $errors["qualification"];
-    $DesignationError     = $errors["designation"];
-    $VisitingDaysError    = $errors["visitingDays"];
-    $VisitingHoursError   = $errors["visitingHours"];
-    $FeeError             = $errors["consultationFee"];
-
-    if ($SearchPhoneError === "" && $profileValid)
+    if ($SearchPhoneError === "" && $editableValid)
     {
         $db       = new Database();
         $existing = $db->getDoctorByPhone($SearchPhone);
@@ -101,20 +89,12 @@ if (($_SERVER["REQUEST_METHOD"] ?? "") === "POST")
         {
             $EmailError = "Email address already belongs to another doctor.";
         }
-        else if ($db->licenseExists($LicenseNo, $SearchPhone))
-        {
-            $LicenseError = "License number already belongs to another doctor.";
-        }
         else if ($db->updateDoctor(
             $SearchPhone,
             $DoctorName,
-            $DOB,
-            $Gender,
             $Phone,
             $Email,
             $Address,
-            $LicenseNo,
-            $Specialization,
             $Qualification,
             $Designation,
             $VisitingDays,
