@@ -133,6 +133,12 @@ input[type="button"]:hover {
     font-size: 14px;
 }
 
+.ok {
+    color: green;
+    text-align: center;
+    font-size: 14px;
+}
+
 .action-container {
     display: flex;
     gap: 24px;

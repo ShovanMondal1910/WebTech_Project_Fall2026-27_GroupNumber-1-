@@ -168,6 +168,31 @@ $VisitingDays       = [];
 $DoctorNameError = $DOBError = $GenderError = $PhoneError = $EmailError = $AddressError = $LicenseError = $SpecializationError = $QualificationError = $DesignationError = $VisitingDaysError = $VisitingHoursError = $FeeError = $UsernameError = $PasswordError = "";
 
 
+if (($_SERVER["REQUEST_METHOD"] ?? "") === "POST" && isset($_POST["checkUser"]))
+{
+    $Username = trim($_POST["username"] ?? "");
+    if ($Username === "")
+    {
+        echo "";
+        exit();
+    }
+
+    $UsernameError = validateUsername($Username);
+    if ($UsernameError === "")
+    {
+        $db = new Database();
+        if ($db->usernameExist($Username))
+        {
+            $UsernameError = "Username already exists. Please choose a different one.";
+        }
+    }
+
+    echo $UsernameError === ""
+        ? "<span class='ok'>Username available</span>"
+        : "<span class='Errors'>" . htmlspecialchars($UsernameError) . "</span>";
+    exit();
+}
+
 if (($_SERVER["REQUEST_METHOD"] ?? "") === "POST")
 {
     $DoctorName      = trim($_POST["doctorName"]       ?? "");

@@ -11,6 +11,7 @@ $VisitingDays = (isset($VisitingDays) && is_array($VisitingDays)) ? $VisitingDay
     <title>Add Doctor</title>
     <link rel="stylesheet" href="../views/css/doctor.css">
     <script src="../views/js/add_doctor_validation.js?v=3" defer></script>
+    <script src="../views/js/checkUser.js" defer></script>
 </head>
 
 <body>
@@ -180,7 +181,8 @@ $VisitingDays = (isset($VisitingDays) && is_array($VisitingDays)) ? $VisitingDay
                 <tr>
                     <td><label for="username">Username :</label></td>
                     <td>
-                        <input type="text" name="username" id="username" value="<?php echo htmlspecialchars($Username); ?>" placeholder="Choose a username">
+                        <input type="text" name="username" id="username" onkeyup="checkUser()" value="<?php echo htmlspecialchars($Username); ?>" placeholder="Choose a username">
+                        <p id="userresponse"></p>
                         <p id="UsernameError" class="Errors"><?php echo htmlspecialchars($UsernameError); ?></p>
                     </td>
                 </tr>
