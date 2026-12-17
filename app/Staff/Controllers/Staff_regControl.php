@@ -200,6 +200,48 @@ $UserNameError = $EmailError = $PasswordError = $ConfirmPasswordError = "";
 $LoginError = "";
 
 
+// ---------- AJAX Check (Name, Username, Email) ----------
+if(isset($_POST["checkName"]))
+{
+    $Name = trim($_POST["name"] ?? "");
+    $NameError = validateName($Name);
+    echo $NameError == "" ? "<span class='ok'>Name Valid</span>" : "<span class='error'>" . $NameError . "</span>";
+    exit();
+}
+
+if(isset($_POST["checkUser"]))
+{
+    $UserName = trim($_POST["username"] ?? "");
+    $UserNameError = validateUserName($UserName);
+    if($UserNameError == "")
+    {
+        $db = new Database();
+        if($db->usernameExist($UserName))
+        {
+            $UserNameError = "UserName Exist";
+        }
+    }
+    echo $UserNameError == "" ? "<span class='ok'>User Name Available</span>" : "<span class='error'>" . $UserNameError . "</span>";
+    exit();
+}
+
+if(isset($_POST["checkEmail"]))
+{
+    $Email = trim($_POST["email"] ?? "");
+    $EmailError = validateEmail($Email);
+    if($EmailError == "")
+    {
+        $db = new Database();
+        if($db->emailExist($Email))
+        {
+            $EmailError = "Email Exist";
+        }
+    }
+    echo $EmailError == "" ? "<span class='ok'>Email Available</span>" : "<span class='error'>" . $EmailError . "</span>";
+    exit();
+}
+
+
 if($Page == "register" && ($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
 {
     $Name = trim($_POST["name"] ?? "");

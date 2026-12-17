@@ -3,7 +3,7 @@ class Database{
     private $host = "localhost";
     private $user = "root";
     private $pass = "";
-    private $dbname = "Stuff_db";
+    private $dbname = "pharmacy_db";
 
     private $conn;
     public function __construct()
@@ -62,7 +62,7 @@ class Database{
 
             $userId = $this->conn->insert_id;
 
-            $sql2 = "INSERT INTO stuff (userId, name, dob, gender, phone, department, designation, shift, salary) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
+            $sql2 = "INSERT INTO staff (userId, name, dob, gender, phone, department, designation, shift, salary) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
             $stmt = $this->conn->prepare($sql2);
             $stmt->bind_param("isssssssd", $userId, $name, $dob, $gender, $phone, $department, $designation, $shift, $salary);
             $stmt->execute();
@@ -97,7 +97,7 @@ class Database{
 
     public function getStaff($userId)
     {
-        $sql = "SELECT stuffId FROM stuff WHERE userId = ?";
+        $sql = "SELECT stuffId FROM staff WHERE userId = ?";
         $stmt = $this->conn->prepare($sql);
         $stmt->bind_param("i", $userId);
         $stmt->execute();

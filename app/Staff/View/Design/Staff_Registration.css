@@ -199,3 +199,19 @@ input[type="reset"]:hover {
     color: #1fb58a;
     text-decoration: underline;
 }
+
+.ok {
+    color: #0f7b4c;
+    font-size: 14px;
+    font-weight: bold;
+    display: block;
+    margin-top: 4px;
+}
+
+.error {
+    color: #c62828;
+    font-size: 14px;
+    font-weight: bold;
+    display: block;
+    margin-top: 4px;
+}
