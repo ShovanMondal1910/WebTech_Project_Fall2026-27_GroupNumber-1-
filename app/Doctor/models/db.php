@@ -85,5 +85,103 @@ class Database
         }
         return null;
     }
+
+    public function getDoctorByPhone($phone)
+    {
+        $sql  = "SELECT name, dob, gender, phone, email, address, licenseNo, specialization, degree, designation, visitingDays, visitingHours, consultationFee FROM doctor WHERE phone = ? LIMIT 1";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("s", $phone);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        $doctor = $result->fetch_assoc();
+        $stmt->close();
+        return $doctor ?: null;
+    }
+
+    public function phoneExists($phone, $excludePhone = null)
+    {
+        if ($excludePhone !== null)
+        {
+            $sql  = "SELECT doctorId FROM doctor WHERE phone = ? AND phone != ? LIMIT 1";
+            $stmt = $this->conn->prepare($sql);
+            $stmt->bind_param("ss", $phone, $excludePhone);
+        }
+        else
+        {
+            $sql  = "SELECT doctorId FROM doctor WHERE phone = ? LIMIT 1";
+            $stmt = $this->conn->prepare($sql);
+            $stmt->bind_param("s", $phone);
+        }
+        $stmt->execute();
+        $stmt->store_result();
+        $exist = $stmt->num_rows > 0;
+        $stmt->close();
+        return $exist;
+    }
+
+    public function emailExists($email, $excludePhone = null)
+    {
+        if ($excludePhone !== null)
+        {
+            $sql  = "SELECT doctorId FROM doctor WHERE email = ? AND phone != ? LIMIT 1";
+            $stmt = $this->conn->prepare($sql);
+            $stmt->bind_param("ss", $email, $excludePhone);
+        }
+        else
+        {
+            $sql  = "SELECT doctorId FROM doctor WHERE email = ? LIMIT 1";
+            $stmt = $this->conn->prepare($sql);
+            $stmt->bind_param("s", $email);
+        }
+        $stmt->execute();
+        $stmt->store_result();
+        $exist = $stmt->num_rows > 0;
+        $stmt->close();
+        return $exist;
+    }
+
+    public function licenseExists($licenseNo, $excludePhone = null)
+    {
+        if ($excludePhone !== null)
+        {
+            $sql  = "SELECT doctorId FROM doctor WHERE licenseNo = ? AND phone != ? LIMIT 1";
+            $stmt = $this->conn->prepare($sql);
+            $stmt->bind_param("ss", $licenseNo, $excludePhone);
+        }
+        else
+        {
+            $sql  = "SELECT doctorId FROM doctor WHERE licenseNo = ? LIMIT 1";
+            $stmt = $this->conn->prepare($sql);
+            $stmt->bind_param("s", $licenseNo);
+        }
+        $stmt->execute();
+        $stmt->store_result();
+        $exist = $stmt->num_rows > 0;
+        $stmt->close();
+        return $exist;
+    }
+
+    public function updateDoctor($searchPhone, $name, $dob, $gender, $phone, $email, $address, $licenseNo, $specialization, $degree, $designation, $visitingDays, $visitingHours, $consultationFee)
+    {
+        $daysString = implode(", ", $visitingDays);
+        $fee        = (int)$consultationFee;
+
+        $sql  = "UPDATE doctor SET name = ?, dob = ?, gender = ?, phone = ?, email = ?, address = ?, licenseNo = ?, specialization = ?, degree = ?, designation = ?, visitingDays = ?, visitingHours = ?, consultationFee = ? WHERE phone = ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("ssssssssssssis", $name, $dob, $gender, $phone, $email, $address, $licenseNo, $specialization, $degree, $designation, $daysString, $visitingHours, $fee, $searchPhone);
+
+        try
+        {
+            $success = $stmt->execute();
+        }
+        catch (mysqli_sql_exception $e)
+        {
+            $stmt->close();
+            return false;
+        }
+
+        $stmt->close();
+        return $success;
+    }
 }
 ?>
