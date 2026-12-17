@@ -14,13 +14,11 @@ $GeneralError     = "";
 
 if (($_SERVER["REQUEST_METHOD"] ?? "") === "POST" && isset($_POST["searchDoctor"]))
 {
-    header("Content-Type: application/json; charset=UTF-8");
-
     $SearchPhone = trim($_POST["phone"] ?? "");
     $phoneErr    = validatePhone($SearchPhone);
     if ($phoneErr !== "")
     {
-        echo json_encode(["success" => false, "message" => $phoneErr]);
+        echo "ERROR|" . $phoneErr;
         exit();
     }
 
@@ -29,11 +27,24 @@ if (($_SERVER["REQUEST_METHOD"] ?? "") === "POST" && isset($_POST["searchDoctor"
 
     if (!$doctor)
     {
-        echo json_encode(["success" => false, "message" => "No doctor found with this phone number."]);
+        echo "ERROR|No doctor found with this phone number.";
         exit();
     }
 
-    echo json_encode(["success" => true, "doctor" => $doctor]);
+    echo "OK|"
+        . $doctor["name"] . "|"
+        . $doctor["dob"] . "|"
+        . $doctor["gender"] . "|"
+        . $doctor["phone"] . "|"
+        . $doctor["email"] . "|"
+        . str_replace(["|", "\r", "\n"], [" ", " ", " "], $doctor["address"]) . "|"
+        . $doctor["licenseNo"] . "|"
+        . $doctor["specialization"] . "|"
+        . $doctor["degree"] . "|"
+        . $doctor["designation"] . "|"
+        . $doctor["visitingDays"] . "|"
+        . $doctor["visitingHours"] . "|"
+        . $doctor["consultationFee"];
     exit();
 }
 

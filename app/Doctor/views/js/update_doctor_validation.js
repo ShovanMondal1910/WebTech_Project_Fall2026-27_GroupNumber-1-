@@ -280,25 +280,25 @@ function validateSearchPhone() {
     return true;
 }
 
-function populateDoctorForm(doctor) {
-    document.getElementById("searchPhone").value     = doctor.phone || "";
-    document.getElementById("doctorName").value      = doctor.name || "";
-    document.getElementById("dob").value             = doctor.dob || "";
-    document.getElementById("phone").value           = doctor.phone || "";
-    document.getElementById("email").value           = doctor.email || "";
-    document.getElementById("address").value         = doctor.address || "";
-    document.getElementById("licenseNo").value       = doctor.licenseNo || "";
-    document.getElementById("specialization").value  = doctor.specialization || "";
-    document.getElementById("qualification").value   = doctor.degree || "";
-    document.getElementById("designation").value     = doctor.designation || "";
-    document.getElementById("visitingHours").value   = doctor.visitingHours || "";
-    document.getElementById("consultationFee").value = doctor.consultationFee !== undefined ? doctor.consultationFee : "";
+function populateDoctorForm(parts) {
+    document.getElementById("searchPhone").value     = parts[4] || "";
+    document.getElementById("doctorName").value      = parts[1] || "";
+    document.getElementById("dob").value             = parts[2] || "";
+    document.getElementById("phone").value           = parts[4] || "";
+    document.getElementById("email").value           = parts[5] || "";
+    document.getElementById("address").value         = parts[6] || "";
+    document.getElementById("licenseNo").value       = parts[7] || "";
+    document.getElementById("specialization").value  = parts[8] || "";
+    document.getElementById("qualification").value   = parts[9] || "";
+    document.getElementById("designation").value     = parts[10] || "";
+    document.getElementById("visitingHours").value   = parts[12] || "";
+    document.getElementById("consultationFee").value = parts[13] || "";
 
     document.querySelectorAll('input[name="gender"]').forEach(radio => {
-        radio.checked = radio.value === doctor.gender;
+        radio.checked = radio.value === parts[3];
     });
 
-    let selectedDays = (doctor.visitingDays || "")
+    let selectedDays = (parts[11] || "")
         .split(",")
         .map(day => day.trim())
         .filter(Boolean);
@@ -325,24 +325,16 @@ function search_doctor() {
     let xhttp = new XMLHttpRequest();
 
     xhttp.onreadystatechange = function() {
-        if (this.readyState !== 4) {
-            return;
-        }
-
-        if (this.status === 200) {
-            try {
-                let data = JSON.parse(this.responseText);
-                if (data.success && data.doctor) {
-                    populateDoctorForm(data.doctor);
-                    status.innerHTML = "Doctor found. You can edit the details below.";
-                } else {
-                    error.innerHTML = data.message || "Doctor not found.";
-                }
-            } catch (e) {
-                error.innerHTML = "Unexpected server response.";
+        if (this.readyState == 4 && this.status == 200) {
+            let parts = this.responseText.split("|");
+            if (parts[0] === "OK") {
+                populateDoctorForm(parts);
+                status.innerHTML = "Doctor found. You can edit the details below.";
+            } else {
+                error.innerHTML = parts[1] || "Doctor not found.";
             }
-        } else {
-            error.innerHTML = "Search failed (HTTP " + this.status + ").";
+        } else if (this.readyState == 4) {
+            error.innerHTML = "Error: " + this.status;
         }
     };
 

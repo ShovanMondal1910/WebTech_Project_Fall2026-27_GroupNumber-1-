@@ -183,5 +183,77 @@ class Database
         $stmt->close();
         return $success;
     }
+
+    public function getAllDoctors($search = "")
+    {
+        $baseSql = "SELECT doctorId, name, dob, gender, phone, email, address, licenseNo, specialization, degree, designation, visitingDays, visitingHours, consultationFee FROM doctor";
+
+        if ($search !== "")
+        {
+            $like = "%" . $search . "%";
+            $sql  = $baseSql . " WHERE name LIKE ? OR phone LIKE ? OR email LIKE ? OR licenseNo LIKE ? OR specialization LIKE ? OR designation LIKE ? ORDER BY doctorId DESC";
+            $stmt = $this->conn->prepare($sql);
+            $stmt->bind_param("ssssss", $like, $like, $like, $like, $like, $like);
+        }
+        else
+        {
+            $sql  = $baseSql . " ORDER BY doctorId DESC";
+            $stmt = $this->conn->prepare($sql);
+        }
+
+        $stmt->execute();
+        $result  = $stmt->get_result();
+        $doctors = $result ? $result->fetch_all(MYSQLI_ASSOC) : [];
+        $stmt->close();
+        return $doctors;
+    }
+
+    public function deleteDoctorByPhone($phone)
+    {
+        $findSql  = "SELECT doctorId, userId FROM doctor WHERE phone = ? LIMIT 1";
+        $findStmt = $this->conn->prepare($findSql);
+        $findStmt->bind_param("s", $phone);
+        $findStmt->execute();
+        $result = $findStmt->get_result();
+        $row    = $result ? $result->fetch_assoc() : null;
+        $findStmt->close();
+
+        if (!$row)
+        {
+            return false;
+        }
+
+        $doctorId = (int)$row["doctorId"];
+        $userId   = (int)$row["userId"];
+
+        $this->conn->begin_transaction();
+
+        try
+        {
+            $docStmt = $this->conn->prepare("DELETE FROM doctor WHERE doctorId = ?");
+            $docStmt->bind_param("i", $doctorId);
+            $docOk = $docStmt->execute();
+            $docStmt->close();
+
+            $userStmt = $this->conn->prepare("DELETE FROM user WHERE userId = ?");
+            $userStmt->bind_param("i", $userId);
+            $userOk = $userStmt->execute();
+            $userStmt->close();
+
+            if ($docOk && $userOk)
+            {
+                $this->conn->commit();
+                return true;
+            }
+        }
+        catch (mysqli_sql_exception $e)
+        {
+            $this->conn->rollback();
+            return false;
+        }
+
+        $this->conn->rollback();
+        return false;
+    }
 }
 ?>

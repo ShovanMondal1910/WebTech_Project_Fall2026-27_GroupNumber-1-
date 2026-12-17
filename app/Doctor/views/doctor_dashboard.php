@@ -37,10 +37,10 @@ include __DIR__ . "/../controllers/auth_check.php";
             </div>
 
             <div class="action-card">
-                <h3>View Doctors</h3>
-                <p>Browse, search, and view all doctors with their details.</p>
-                <a href="view_doctors.php">
-                    <button type="button" class="action-btn">View Doctors</button>
+                <h3>Delete Doctors</h3>
+                <p>Search, and delete doctor with their details.</p>
+                <a href="delete_doctor.php">
+                    <button type="button" class="action-btn">Delete Doctor</button>
                 </a>
             </div>
 
