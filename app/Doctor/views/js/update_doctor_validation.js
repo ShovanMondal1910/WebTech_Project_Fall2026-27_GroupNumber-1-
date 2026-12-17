@@ -24,10 +24,6 @@ function collect_doctor_data() {
            validQualification && validDesignation && validDays && validHours && validFee;
 }
 
-function validateDoctorForm() {
-    return collect_doctor_data();
-}
-
 function validateDoctorName() {
     let name  = document.getElementById("doctorName").value.trim();
     let Error = document.getElementById("DoctorNameError");

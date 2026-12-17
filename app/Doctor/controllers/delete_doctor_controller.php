@@ -2,10 +2,10 @@
 require_once __DIR__ . "/auth_check.php";
 require_once __DIR__ . "/../models/db.php";
 
-$SearchPhone    = "";
+$SearchPhone   = "";
 $SuccessMessage = "";
-$GeneralError   = "";
-$Doctor         = null;
+$GeneralError  = "";
+
 
 if (($_SERVER["REQUEST_METHOD"] ?? "") === "POST" && isset($_POST["searchDoctor"]))
 {
@@ -27,9 +27,8 @@ if (($_SERVER["REQUEST_METHOD"] ?? "") === "POST")
 {
     $SearchPhone = trim($_POST["searchPhone"] ?? "");
     $db          = new Database();
-    $Doctor      = $db->getDoctorByPhone($SearchPhone);
 
-    if (!$Doctor)
+    if (!$db->getDoctorByPhone($SearchPhone))
     {
         $GeneralError = "No doctor found with this phone number.";
     }
@@ -37,7 +36,6 @@ if (($_SERVER["REQUEST_METHOD"] ?? "") === "POST")
     {
         $SuccessMessage = "Doctor deleted successfully.";
         $SearchPhone    = "";
-        $Doctor         = null;
     }
     else
     {

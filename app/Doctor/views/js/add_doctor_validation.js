@@ -14,14 +14,11 @@ function collect_doctor_data() {
     let validFee = validateFee();
     let validUsername = validateUsername();
     let validPassword = validatePassword();
+    
     return validName && validDOB && validGender && validPhone && validEmail &&
            validAddress && validLicense && validSpecialization && validQualification &&
            validDesignation && validDays && validHours && validFee &&
            validUsername && validPassword;
-}
-
-function validateDoctorForm() {
-    return collect_doctor_data();
 }
 
 function validateDoctorName() {
