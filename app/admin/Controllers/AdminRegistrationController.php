@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . "/../Model/admindb.php";
+require_once __DIR__ . "/../Model/db.php";
 
 function validateFullName($FullName)
 {
