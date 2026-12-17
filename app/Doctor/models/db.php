@@ -140,14 +140,13 @@ class Database
         return $exist;
     }
 
-    public function updateDoctor($searchPhone, $name, $phone, $email, $address, $degree, $designation, $visitingDays, $visitingHours, $consultationFee)
+    public function updateDoctor($searchPhone, $phone, $email, $consultationFee)
     {
-        $daysString = implode(", ", $visitingDays);
-        $fee        = (int)$consultationFee;
+        $fee  = (int)$consultationFee;
 
-        $sql  = "UPDATE doctor SET name = ?, phone = ?, email = ?, address = ?, degree = ?, designation = ?, visitingDays = ?, visitingHours = ?, consultationFee = ? WHERE phone = ?";
+        $sql  = "UPDATE doctor SET phone = ?, email = ?, consultationFee = ? WHERE phone = ?";
         $stmt = $this->conn->prepare($sql);
-        $stmt->bind_param("ssssssssis", $name, $phone, $email, $address, $degree, $designation, $daysString, $visitingHours, $fee, $searchPhone);
+        $stmt->bind_param("ssis", $phone, $email, $fee, $searchPhone);
 
         try
         {

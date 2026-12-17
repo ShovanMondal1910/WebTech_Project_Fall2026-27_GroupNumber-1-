@@ -1,6 +1,5 @@
 <?php
 include __DIR__ . "/../controllers/update_doctor_controller.php";
-$VisitingDays = (isset($VisitingDays) && is_array($VisitingDays)) ? $VisitingDays : [];
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -10,7 +9,7 @@ $VisitingDays = (isset($VisitingDays) && is_array($VisitingDays)) ? $VisitingDay
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Update Doctor</title>
     <link rel="stylesheet" href="../views/css/doctor.css">
-    <script src="../views/js/update_doctor_validation.js?v=2" defer></script>
+    <script src="../views/js/update_doctor_validation.js?v=3" defer></script>
 </head>
 
 <body>
@@ -45,18 +44,8 @@ $VisitingDays = (isset($VisitingDays) && is_array($VisitingDays)) ? $VisitingDay
         <br>
 
         <fieldset>
-            <legend>Doctor Personal Information</legend>
+            <legend>Update Information</legend>
             <table>
-                <tr>
-                    <td><label for="doctorName">Doctor Name :</label></td>
-                    <td>
-                        <input type="text" name="doctorName" id="doctorName"
-                            value="<?php echo htmlspecialchars($DoctorName); ?>"
-                            placeholder="Enter Doctor Full Name">
-                        <p id="DoctorNameError" class="Errors"><?php echo htmlspecialchars($DoctorNameError); ?></p>
-                    </td>
-                </tr>
-
                 <tr>
                     <td><label for="phone">Phone :</label></td>
                     <td>
@@ -74,72 +63,6 @@ $VisitingDays = (isset($VisitingDays) && is_array($VisitingDays)) ? $VisitingDay
                             value="<?php echo htmlspecialchars($Email); ?>"
                             placeholder="Enter Email Address">
                         <p id="EmailError" class="Errors"><?php echo htmlspecialchars($EmailError); ?></p>
-                    </td>
-                </tr>
-
-                <tr>
-                    <td><label for="address">Address :</label></td>
-                    <td>
-                        <textarea name="address" id="address" rows="4"
-                            placeholder="Enter Chamber or Residential Address"><?php echo htmlspecialchars($Address); ?></textarea>
-                        <p id="AddressError" class="Errors"><?php echo htmlspecialchars($AddressError); ?></p>
-                    </td>
-                </tr>
-            </table>
-        </fieldset>
-        <br>
-
-        <fieldset>
-            <legend>Professional Details</legend>
-            <table>
-                <tr>
-                    <td><label for="qualification">Degrees :</label></td>
-                    <td>
-                        <input type="text" name="qualification" id="qualification"
-                            value="<?php echo htmlspecialchars($Qualification); ?>"
-                            placeholder="e.g., MBBS, FCPS, MD, MS">
-                        <p id="QualificationError" class="Errors"><?php echo htmlspecialchars($QualificationError); ?></p>
-                    </td>
-                </tr>
-
-                <tr>
-                    <td><label for="designation">Designation :</label></td>
-                    <td>
-                        <select name="designation" id="designation">
-                            <option value="">Select Designation</option>
-                            <option value="Medical Officer" <?php echo ($Designation === "Medical Officer") ? "selected" : ""; ?>>Medical Officer</option>
-                            <option value="Resident Physician" <?php echo ($Designation === "Resident Physician") ? "selected" : ""; ?>>Resident Physician</option>
-                            <option value="Consultant" <?php echo ($Designation === "Consultant") ? "selected" : ""; ?>>Consultant</option>
-                            <option value="Senior Consultant" <?php echo ($Designation === "Senior Consultant") ? "selected" : ""; ?>>Senior Consultant</option>
-                            <option value="Assistant Professor" <?php echo ($Designation === "Assistant Professor") ? "selected" : ""; ?>>Assistant Professor</option>
-                            <option value="Associate Professor" <?php echo ($Designation === "Associate Professor") ? "selected" : ""; ?>>Associate Professor</option>
-                            <option value="Professor" <?php echo ($Designation === "Professor") ? "selected" : ""; ?>>Professor</option>
-                        </select>
-                        <p id="DesignationError" class="Errors"><?php echo htmlspecialchars($DesignationError); ?></p>
-                    </td>
-                </tr>
-
-                <tr>
-                    <td><label>Visiting Days :</label></td>
-                    <td>
-                        <input type="checkbox" name="visitingDays[]" id="sat" value="Saturday" <?php echo in_array("Saturday", $VisitingDays) ? "checked" : ""; ?>> Sat
-                        <input type="checkbox" name="visitingDays[]" id="sun" value="Sunday" <?php echo in_array("Sunday", $VisitingDays) ? "checked" : ""; ?>> Sun
-                        <input type="checkbox" name="visitingDays[]" id="mon" value="Monday" <?php echo in_array("Monday", $VisitingDays) ? "checked" : ""; ?>> Mon
-                        <input type="checkbox" name="visitingDays[]" id="tue" value="Tuesday" <?php echo in_array("Tuesday", $VisitingDays) ? "checked" : ""; ?>> Tue
-                        <input type="checkbox" name="visitingDays[]" id="wed" value="Wednesday" <?php echo in_array("Wednesday", $VisitingDays) ? "checked" : ""; ?>> Wed
-                        <input type="checkbox" name="visitingDays[]" id="thu" value="Thursday" <?php echo in_array("Thursday", $VisitingDays) ? "checked" : ""; ?>> Thu
-                        <input type="checkbox" name="visitingDays[]" id="fri" value="Friday" <?php echo in_array("Friday", $VisitingDays) ? "checked" : ""; ?>> Fri
-                        <p id="VisitingDaysError" class="Errors"><?php echo htmlspecialchars($VisitingDaysError); ?></p>
-                    </td>
-                </tr>
-
-                <tr>
-                    <td><label for="visitingHours">Visiting Hours :</label></td>
-                    <td>
-                        <input type="text" name="visitingHours" id="visitingHours"
-                            value="<?php echo htmlspecialchars($VisitingHours); ?>"
-                            placeholder="e.g., 05:00 PM - 09:00 PM">
-                        <p id="VisitingHoursError" class="Errors"><?php echo htmlspecialchars($VisitingHoursError); ?></p>
                     </td>
                 </tr>
 
