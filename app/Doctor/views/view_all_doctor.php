@@ -12,7 +12,7 @@
     <h1>View All Doctor</h1>
     <form action="">
         <fieldset>
-            <legend></legend>
+            <legend>Doctor's Table</legend>
         </fieldset>
     </form>
 </body>
