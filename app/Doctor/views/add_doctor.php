@@ -1,5 +1,5 @@
 <?php
-include __DIR__ . "/../controllers/doctor_controller.php";
+include __DIR__ . "/../controllers/add_doctor_controller.php";
 $VisitingDays = (isset($VisitingDays) && is_array($VisitingDays)) ? $VisitingDays : [];
 ?>
 <!DOCTYPE html>

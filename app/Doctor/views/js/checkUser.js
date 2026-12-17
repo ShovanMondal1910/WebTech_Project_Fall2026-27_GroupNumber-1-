@@ -21,7 +21,7 @@ function checkUser()
             response.innerHTML = "Error: " + this.status;
         }
     };
-    xhttp.open("POST", "../controllers/doctor_controller.php", true);
+    xhttp.open("POST", "../controllers/add_doctor_controller.php", true);
     xhttp.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
     xhttp.send("checkUser=1&username=" + encodeURIComponent(username));
 }
