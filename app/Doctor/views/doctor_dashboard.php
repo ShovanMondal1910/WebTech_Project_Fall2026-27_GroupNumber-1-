@@ -37,6 +37,14 @@ include __DIR__ . "/../controllers/auth_check.php";
             </div>
 
             <div class="action-card">
+                <h3>View Doctors</h3>
+                <p>Browse, search, and view all doctors with their details.</p>
+                <a href="view_doctors.php">
+                    <button type="button" class="action-btn">View Doctors</button>
+                </a>
+            </div>
+
+            <div class="action-card">
                 <h3>View Appointments</h3>
                 <p>Browse upcoming and past appointments, check patient details, and mark visits as completed or cancelled.</p>
                 <a href="view_appointments.php">

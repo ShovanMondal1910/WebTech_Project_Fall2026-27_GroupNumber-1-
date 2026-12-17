@@ -199,3 +199,33 @@ input[type="button"]:hover {
     background-color: rgb(225, 166, 93);
     color: black;
 }
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.doctor-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    font-size: 15px;
+}
+
+.doctor-table th,
+.doctor-table td {
+    border: 1px solid #ccc;
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.doctor-table th {
+    background-color: rgb(111, 40, 173);
+    color: white;
+    white-space: nowrap;
+}
+
+.doctor-table tbody tr:nth-child(even) {
+    background-color: #f4f8fc;
+}

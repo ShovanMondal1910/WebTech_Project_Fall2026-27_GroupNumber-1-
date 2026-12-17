@@ -183,5 +183,29 @@ class Database
         $stmt->close();
         return $success;
     }
+
+    public function getAllDoctors($search = "")
+    {
+        $baseSql = "SELECT doctorId, name, dob, gender, phone, email, address, licenseNo, specialization, degree, designation, visitingDays, visitingHours, consultationFee FROM doctor";
+
+        if ($search !== "")
+        {
+            $like = "%" . $search . "%";
+            $sql  = $baseSql . " WHERE name LIKE ? OR phone LIKE ? OR email LIKE ? OR licenseNo LIKE ? OR specialization LIKE ? OR designation LIKE ? ORDER BY doctorId DESC";
+            $stmt = $this->conn->prepare($sql);
+            $stmt->bind_param("ssssss", $like, $like, $like, $like, $like, $like);
+        }
+        else
+        {
+            $sql  = $baseSql . " ORDER BY doctorId DESC";
+            $stmt = $this->conn->prepare($sql);
+        }
+
+        $stmt->execute();
+        $result  = $stmt->get_result();
+        $doctors = $result ? $result->fetch_all(MYSQLI_ASSOC) : [];
+        $stmt->close();
+        return $doctors;
+    }
 }
 ?>
