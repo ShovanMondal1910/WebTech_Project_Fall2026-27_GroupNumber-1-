@@ -9,6 +9,11 @@
     <title>Document</title>
 </head>
 <body>
-    
+    <h1>View All Doctor</h1>
+    <form action="">
+        <fieldset>
+            <legend></legend>
+        </fieldset>
+    </form>
 </body>
 </html>
