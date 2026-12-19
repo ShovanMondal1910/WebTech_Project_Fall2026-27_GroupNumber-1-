@@ -1,7 +1,33 @@
 <?php
 require_once __DIR__ . "/auth_check.php";
 require_once __DIR__ . "/../models/db.php";
-require_once __DIR__ . "/doctor_validation.php";
+
+function validatePhone($Phone)
+{
+    if (!preg_match("/^01[3-9]\d{8}$/", $Phone))
+    {
+        return "Enter a valid Bangladeshi phone number (e.g., 017xxxxxxxx).";
+    }
+    return "";
+}
+
+function validateEmail($Email)
+{
+    if (!filter_var($Email, FILTER_VALIDATE_EMAIL))
+    {
+        return "Enter a valid email address (e.g., name@example.com).";
+    }
+    return "";
+}
+
+function validateConsultationFee($ConsultationFee)
+{
+    if (!preg_match("/^\d+$/", (string)$ConsultationFee))
+    {
+        return "Consultation fee must be a non-negative whole number.";
+    }
+    return "";
+}
 
 $SearchPhone = $Phone = $Email = $ConsultationFee = "";
 $SearchPhoneError = $PhoneError = $EmailError = $FeeError = "";

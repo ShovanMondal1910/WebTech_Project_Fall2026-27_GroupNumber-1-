@@ -241,6 +241,7 @@ function validatePassword() {
     }
 }
 
+/*
 function reset_doctor_form() {
     let form = document.getElementById("doctorForm");
 
@@ -256,4 +257,4 @@ function reset_doctor_form() {
 
     return false;
 }
-
+*/
