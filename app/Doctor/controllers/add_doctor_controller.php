@@ -13,11 +13,13 @@ function validateDoctorName($DoctorName)
 function validateDOB($DOB)
 {
     $dobDate = DateTime::createFromFormat("Y-m-d", $DOB);
+
     if (!$dobDate || $dobDate->format("Y-m-d") !== $DOB)
     {
         return "Invalid date format.";
     }
     $today = new DateTime("today");
+    
     if ($dobDate > $today)
     {
         return "Date of birth cannot be in the future.";
