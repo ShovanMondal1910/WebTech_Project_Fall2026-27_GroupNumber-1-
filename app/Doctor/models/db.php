@@ -38,9 +38,8 @@ class Database
         return $exist;
     }
 
-    public function createDoctor($name, $dob, $gender, $phone, $email, $address,$licenseNo, $specialization, $degree, $designation,$visitingDays, $visitingHours, $consultationFee, $username, $password) {
+    public function createDoctor($name, $dob, $gender, $phone, $email, $address,$licenseNo, $specialization, $degree, $designation, $visitingHours, $consultationFee, $username, $password) {
         $hashPassword = password_hash($password, PASSWORD_DEFAULT);
-        $daysString= implode(", ",$visitingDays);
         $fee = (int)$consultationFee;
         $this->conn->begin_transaction();
 
@@ -53,9 +52,9 @@ class Database
         $userStmt->close();
 
         
-        $docSql  = "INSERT INTO doctor (userId, name, dob, gender, phone, email, address,licenseNo, specialization, degree, designation,visitingDays, visitingHours, consultationFee) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        $docSql  = "INSERT INTO doctor (userId, name, dob, gender, phone, email, address,licenseNo, specialization, degree, designation, visitingHours, consultationFee) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
         $docStmt = $this->conn->prepare($docSql);
-        $docStmt->bind_param("issssssssssssi",$newUserId,$name, $dob, $gender, $phone, $email, $address,$licenseNo, $specialization, $degree, $designation,$daysString, $visitingHours, $fee);
+        $docStmt->bind_param("isssssssssssi",$newUserId,$name, $dob, $gender, $phone, $email, $address,$licenseNo, $specialization, $degree, $designation, $visitingHours, $fee);
         $success = $docStmt->execute();
         $docStmt->close();
 
@@ -88,7 +87,7 @@ class Database
 
     public function getDoctorByPhone($phone)
     {
-        $sql  = "SELECT name, phone, email, address, degree, designation, visitingDays, visitingHours, consultationFee FROM doctor WHERE phone = ? LIMIT 1";
+        $sql  = "SELECT name, phone, email, address, degree, designation, visitingHours, consultationFee FROM doctor WHERE phone = ? LIMIT 1";
         $stmt = $this->conn->prepare($sql);
         $stmt->bind_param("s", $phone);
         $stmt->execute();

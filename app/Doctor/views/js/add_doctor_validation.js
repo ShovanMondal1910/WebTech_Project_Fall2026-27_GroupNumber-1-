@@ -9,7 +9,6 @@ function collect_doctor_data() {
     let validSpecialization = validateSpecialization();
     let validQualification = validateQualification();
     let validDesignation = validateDesignation();
-    let validDays = validateVisitingDays();
     let validHours = validateVisitingHours();
     let validFee = validateFee();
     let validUsername = validateUsername();
@@ -17,7 +16,7 @@ function collect_doctor_data() {
     
     return validName && validDOB && validGender && validPhone && validEmail &&
            validAddress && validLicense && validSpecialization && validQualification &&
-           validDesignation && validDays && validHours && validFee &&
+           validDesignation && validHours && validFee &&
            validUsername && validPassword;
 }
 
@@ -170,28 +169,6 @@ function validateDesignation() {
 
     if (designation == "" || designation == "Select Designation") {
         Error.innerHTML = "Please select designation";
-        return false;
-    }
-    else {
-        Error.innerHTML = "";
-        return true;
-    }
-}
-
-function validateVisitingDays() {
-    let days = document.querySelectorAll('input[name="visitingDays[]"]');
-    let Error = document.getElementById("VisitingDaysError");
-    let hasDay = false;
-
-    for (let i = 0; i < days.length; i++) {
-        if (days[i].checked) {
-            hasDay = true;
-            break;
-        }
-    }
-
-    if (!hasDay) {
-        Error.innerHTML = "Please select visiting days";
         return false;
     }
     else {

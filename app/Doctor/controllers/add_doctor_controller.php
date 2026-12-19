@@ -3,8 +3,7 @@ require_once __DIR__ . "/../models/db.php";
 require_once __DIR__ . "/doctor_validation.php";
 
 $DoctorName = $DOB = $Gender = $Phone = $Email = $Address = $LicenseNo = $Specialization = $Qualification = $Designation = $VisitingHours = $ConsultationFee = $Username = $Password = "";
-$VisitingDays       = [];
-$DoctorNameError = $DOBError = $GenderError = $PhoneError = $EmailError = $AddressError = $LicenseError = $SpecializationError = $QualificationError = $DesignationError = $VisitingDaysError = $VisitingHoursError = $FeeError = $UsernameError = $PasswordError = "";
+$DoctorNameError = $DOBError = $GenderError = $PhoneError = $EmailError = $AddressError = $LicenseError = $SpecializationError = $QualificationError = $DesignationError = $VisitingHoursError = $FeeError = $UsernameError = $PasswordError = "";
 
 
 if (($_SERVER["REQUEST_METHOD"] ?? "") === "POST" && isset($_POST["checkUser"]))
@@ -45,7 +44,6 @@ if (($_SERVER["REQUEST_METHOD"] ?? "") === "POST")
     $Specialization  = $input["specialization"];
     $Qualification   = $input["qualification"];
     $Designation     = $input["designation"];
-    $VisitingDays    = $input["visitingDays"];
     $VisitingHours   = $input["visitingHours"];
     $ConsultationFee = $input["consultationFee"];
     $Username        = trim($_POST["username"] ?? "");
@@ -62,7 +60,6 @@ if (($_SERVER["REQUEST_METHOD"] ?? "") === "POST")
     $SpecializationError  = $errors["specialization"];
     $QualificationError   = $errors["qualification"];
     $DesignationError     = $errors["designation"];
-    $VisitingDaysError    = $errors["visitingDays"];
     $VisitingHoursError   = $errors["visitingHours"];
     $FeeError             = $errors["consultationFee"];
     $UsernameError        = validateUsername($Username);
@@ -78,7 +75,7 @@ if (($_SERVER["REQUEST_METHOD"] ?? "") === "POST")
         {
             $UsernameError = "Username already exists. Please choose a different one.";
         }
-        else if ($db->createDoctor($DoctorName, $DOB, $Gender, $Phone, $Email, $Address,$LicenseNo, $Specialization, $Qualification, $Designation,$VisitingDays, $VisitingHours, $ConsultationFee, $Username, $Password))
+        else if ($db->createDoctor($DoctorName, $DOB, $Gender, $Phone, $Email, $Address,$LicenseNo, $Specialization, $Qualification, $Designation, $VisitingHours, $ConsultationFee, $Username, $Password))
         {
             if (session_status() === PHP_SESSION_NONE)
             {

@@ -18,7 +18,6 @@ CREATE TABLE doctor (
     specialization VARCHAR(100) NOT NULL,
     degree VARCHAR(150) NOT NULL,
     designation VARCHAR(100) NOT NULL,
-    visitingDays VARCHAR(150) NOT NULL,
     visitingHours VARCHAR(100) NOT NULL,
     consultationFee INT NOT NULL,
     FOREIGN KEY (userId) REFERENCES user(userId) ON DELETE CASCADE

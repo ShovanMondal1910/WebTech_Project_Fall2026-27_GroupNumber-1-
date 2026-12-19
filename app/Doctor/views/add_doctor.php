@@ -1,6 +1,5 @@
 <?php
 include __DIR__ . "/../controllers/add_doctor_controller.php";
-$VisitingDays = (isset($VisitingDays) && is_array($VisitingDays)) ? $VisitingDays : [];
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -10,7 +9,7 @@ $VisitingDays = (isset($VisitingDays) && is_array($VisitingDays)) ? $VisitingDay
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Add Doctor</title>
     <link rel="stylesheet" href="../views/css/doctor.css">
-    <script src="../views/js/add_doctor_validation.js?v=3" defer></script>
+    <script src="../views/js/add_doctor_validation.js?v=4" defer></script>
     <script src="../views/js/checkUser.js" defer></script>
 </head>
 
@@ -135,20 +134,6 @@ $VisitingDays = (isset($VisitingDays) && is_array($VisitingDays)) ? $VisitingDay
                             <option value="Professor" <?php echo ($Designation === "Professor") ? "selected" : ""; ?>>Professor</option>
                         </select>
                         <p id="DesignationError" class="Errors"><?php echo htmlspecialchars($DesignationError); ?></p>
-                    </td>
-                </tr>
-
-                <tr>
-                    <td><label>Visiting Days :</label></td>
-                    <td>
-                        <input type="checkbox" name="visitingDays[]" id="sat" value="Saturday" <?php echo in_array("Saturday", $VisitingDays) ? "checked" : ""; ?>> Sat
-                        <input type="checkbox" name="visitingDays[]" id="sun" value="Sunday" <?php echo in_array("Sunday", $VisitingDays) ? "checked" : ""; ?>> Sun
-                        <input type="checkbox" name="visitingDays[]" id="mon" value="Monday" <?php echo in_array("Monday", $VisitingDays) ? "checked" : ""; ?>> Mon
-                        <input type="checkbox" name="visitingDays[]" id="tue" value="Tuesday" <?php echo in_array("Tuesday", $VisitingDays) ? "checked" : ""; ?>> Tue
-                        <input type="checkbox" name="visitingDays[]" id="wed" value="Wednesday" <?php echo in_array("Wednesday", $VisitingDays) ? "checked" : ""; ?>> Wed
-                        <input type="checkbox" name="visitingDays[]" id="thu" value="Thursday" <?php echo in_array("Thursday", $VisitingDays) ? "checked" : ""; ?>> Thu
-                        <input type="checkbox" name="visitingDays[]" id="fri" value="Friday" <?php echo in_array("Friday", $VisitingDays) ? "checked" : ""; ?>> Fri
-                        <p id="VisitingDaysError" class="Errors"><?php echo htmlspecialchars($VisitingDaysError); ?></p>
                     </td>
                 </tr>
 

@@ -110,23 +110,6 @@ function validateDesignation($Designation)
     return "";
 }
 
-function validateVisitingDays($VisitingDays)
-{
-    $allowed = ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
-    if (empty($VisitingDays))
-    {
-        return "Please select at least one visiting day.";
-    }
-    foreach ($VisitingDays as $day)
-    {
-        if (!in_array($day, $allowed, true))
-        {
-            return "Invalid visiting day selected.";
-        }
-    }
-    return "";
-}
-
 function validateVisitingHours($VisitingHours)
 {
     if (strlen($VisitingHours) < 3)
@@ -176,7 +159,6 @@ function extractDoctorProfileInput($source)
         "specialization"  => trim($source["specialization"]  ?? ""),
         "qualification"   => trim($source["qualification"]   ?? ""),
         "designation"     => trim($source["designation"]     ?? ""),
-        "visitingDays"    => (isset($source["visitingDays"]) && is_array($source["visitingDays"])) ? $source["visitingDays"] : [],
         "visitingHours"   => trim($source["visitingHours"]   ?? ""),
         "consultationFee" => trim($source["consultationFee"] ?? "")
     ];
@@ -195,7 +177,6 @@ function validateDoctorProfile($data)
         "specialization"  => validateSpecialization($data["specialization"]),
         "qualification"   => validateQualification($data["qualification"]),
         "designation"     => validateDesignation($data["designation"]),
-        "visitingDays"    => validateVisitingDays($data["visitingDays"]),
         "visitingHours"   => validateVisitingHours($data["visitingHours"]),
         "consultationFee" => validateConsultationFee($data["consultationFee"])
     ];
