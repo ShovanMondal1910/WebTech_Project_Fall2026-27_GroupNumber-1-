@@ -156,22 +156,22 @@ if(isset($_POST["checkName"]))
     {
         $FullName = trim($_POST["FullName"] ?? "");
         $FullNameError = validateFullName($FullName);
-        echo $FullNameError == "" ? "<span class='ok'>Name Alredy Exit</span>" : "<span class='error'>" . $FullNameError . "</span>";
+        echo $FullNameError == "" ? "<span class='ok'>Valid Name</span>" : "<span class='error'>" . htmlspecialchars($FullNameError) . "</span>";
         exit();
     }
-if(isset($_POST["checkUser"]))
+if(isset($_POST["checkName"]))
     {
-        $UserName = trim($_POST["username"] ?? "");
-        $UserNameError = validateUserName($UserName);
-        if($UserNameError == "")
+        $FullName = trim($_POST["FullName"] ?? "");
+        $FullNameError = validateFullName($FullName);
+        if($FullNameError == "")
             {
                 $db = new AdminDatabase();
                 if($db->adminExist($UserName, ""))
                     {
-                        $UserNameError = "UserName Exist";
+                        $FullNameError = "Name Already Exist";
                     }
             }
-        echo $UserNameError == "" ? "<span class='ok'>User Name Available</span>" : " <span class='error'>" . $UserNameError . "</span>";
+        echo $FullNameError == "" ? "<span class='ok'>Name Available</span>" : "<span class='error'>" . htmlspecialchars($FullNameError) . "</span>";
         exit();
     }
 if(isset($_POST["checkEmail"]))
