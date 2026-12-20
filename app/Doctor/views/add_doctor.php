@@ -48,9 +48,7 @@ include __DIR__ . "/../controllers/add_doctor_controller.php";
                 <tr>
                     <td><label for="phone">Phone :</label></td>
                     <td>
-                        <input type="text" name="phone" id="phone"
-                            value="<?php echo htmlspecialchars($Phone); ?>"
-                            placeholder="Enter Contact Number (e.g., 017xxxxxxxx)">
+                        <input type="text" name="phone" id="phone" value="<?php echo htmlspecialchars($Phone); ?>" placeholder="Enter Contact Number (e.g., 017xxxxxxxx)">
                         <p id="PhoneError" class="Errors"><?php echo htmlspecialchars($PhoneError); ?></p>
                     </td>
                 </tr>
@@ -66,8 +64,7 @@ include __DIR__ . "/../controllers/add_doctor_controller.php";
                 <tr>
                     <td><label for="address">Address :</label></td>
                     <td>
-                        <textarea name="address" id="address" rows="4"
-                            placeholder="Enter Chamber or Residential Address"><?php echo htmlspecialchars($Address); ?></textarea>
+                        <textarea name="address" id="address" rows="4" placeholder="Enter Chamber or Residential Address"><?php echo htmlspecialchars($Address); ?></textarea>
                         <p id="AddressError" class="Errors"><?php echo htmlspecialchars($AddressError); ?></p>
                     </td>
                 </tr>
@@ -81,9 +78,7 @@ include __DIR__ . "/../controllers/add_doctor_controller.php";
                 <tr>
                     <td><label for="licenseNo">License No :</label></td>
                     <td>
-                        <input type="text" name="licenseNo" id="licenseNo"
-                            value="<?php echo htmlspecialchars($LicenseNo); ?>"
-                            placeholder="Enter Medical Registration / License No">
+                        <input type="text" name="licenseNo" id="licenseNo" value="<?php echo htmlspecialchars($LicenseNo); ?>" placeholder="Enter Medical Registration / License No">
                         <p id="LicenseError" class="Errors"><?php echo htmlspecialchars($LicenseError); ?></p>
                     </td>
                 </tr>
@@ -113,9 +108,7 @@ include __DIR__ . "/../controllers/add_doctor_controller.php";
                 <tr>
                     <td><label for="qualification">Degrees :</label></td>
                     <td>
-                        <input type="text" name="qualification" id="qualification"
-                            value="<?php echo htmlspecialchars($Qualification); ?>"
-                            placeholder="e.g., MBBS, FCPS, MD, MS">
+                        <input type="text" name="qualification" id="qualification" value="<?php echo htmlspecialchars($Qualification); ?>" placeholder="e.g., MBBS, FCPS, MD, MS">
                         <p id="QualificationError" class="Errors"><?php echo htmlspecialchars($QualificationError); ?></p>
                     </td>
                 </tr>
@@ -140,9 +133,7 @@ include __DIR__ . "/../controllers/add_doctor_controller.php";
                 <tr>
                     <td><label for="visitingHours">Visiting Hours :</label></td>
                     <td>
-                        <input type="text" name="visitingHours" id="visitingHours"
-                            value="<?php echo htmlspecialchars($VisitingHours); ?>"
-                            placeholder="e.g., 05:00 PM - 09:00 PM">
+                        <input type="text" name="visitingHours" id="visitingHours" value="<?php echo htmlspecialchars($VisitingHours); ?>" placeholder="e.g., 05:00 PM - 09:00 PM">
                         <p id="VisitingHoursError" class="Errors"><?php echo htmlspecialchars($VisitingHoursError); ?></p>
                     </td>
                 </tr>
@@ -150,9 +141,7 @@ include __DIR__ . "/../controllers/add_doctor_controller.php";
                 <tr>
                     <td><label for="consultationFee">Consultation Fee (Tk) :</label></td>
                     <td>
-                        <input type="number" name="consultationFee" id="consultationFee"
-                            value="<?php echo htmlspecialchars($ConsultationFee); ?>"
-                            placeholder="Enter Consultation Fee (e.g., 800)" min="0">
+                        <input type="number" name="consultationFee" id="consultationFee" value="<?php echo htmlspecialchars($ConsultationFee); ?>" placeholder="Enter Consultation Fee (e.g., 800)" min="0">
                         <p id="FeeError" class="Errors"><?php echo htmlspecialchars($FeeError); ?></p>
                     </td>
                 </tr>
@@ -166,7 +155,7 @@ include __DIR__ . "/../controllers/add_doctor_controller.php";
                 <tr>
                     <td><label for="username">Username :</label></td>
                     <td>
-                        <input type="text" name="username" id="username" onkeyup="checkUser()" value="<?php echo htmlspecialchars($Username); ?>" placeholder="Choose a username">
+                        <input type="text" name="username" id="username" oninput="checkUser()" value="<?php echo htmlspecialchars($Username); ?>" placeholder="Choose a username">
                         <p id="userresponse"></p>
                         <p id="UsernameError" class="Errors"><?php echo htmlspecialchars($UsernameError); ?></p>
                     </td>
@@ -187,15 +176,9 @@ include __DIR__ . "/../controllers/add_doctor_controller.php";
 
         <div class="button-group">
             <input type="submit" id="submit" value="Add Doctor">
-            <input type="reset" id="reset" value="Reset" onclick="return reset_doctor_form()">
+            <input type="reset" id="reset" value="Reset">
         </div>
 
     </form>
-
-    <div style="text-align: center; margin-top: 16px;">
-        <span>Already have an account? <a href="login.php">Login</a></span>
-    </div>
-
 </body>
-
 </html>

@@ -1,24 +1,42 @@
 <?php
 require_once __DIR__ . "/auth_check.php";
 require_once __DIR__ . "/../models/db.php";
-require_once __DIR__ . "/doctor_validation.php";
 
-$SearchPhone = $Phone = $Email = $ConsultationFee = "";
-$SearchPhoneError = $PhoneError = $EmailError = $FeeError = "";
-$SuccessMessage = $GeneralError = "";
-
-if (($_SERVER["REQUEST_METHOD"] ?? "") !== "POST")
+function validatePhone($Phone)
 {
-    return;
+    if (!preg_match("/^01[3-9]\d{8}$/", $Phone))
+    {
+        return "Enter a valid Bangladeshi phone number (e.g., 017xxxxxxxx).";
+    }
+    return "";
 }
 
-$db = new Database();
-
-// Handle AJAX doctor lookup by phone number
-if (isset($_POST["searchDoctor"]))
+function validateEmail($Email)
 {
-    $SearchPhone = trim($_POST["phone"] ?? "");
-    $phoneErr    = validatePhone($SearchPhone);
+    if (!filter_var($Email, FILTER_VALIDATE_EMAIL))
+    {
+        return "Enter a valid email address (e.g., name@example.com).";
+    }
+    return "";
+}
+
+function validateConsultationFee($ConsultationFee)
+{
+    if (!preg_match("/^\d+$/", (string)$ConsultationFee))
+    {
+        return "Consultation fee must be a non-negative whole number.";
+    }
+    return "";
+}
+
+$SearchPhone      = "";
+$SearchPhoneError = $PhoneError = $EmailError = $FeeError = "";
+$SuccessMessage   = "";
+
+if (($_SERVER["REQUEST_METHOD"] ?? "") == "POST" && isset($_POST["searchDoctor"]))
+{
+    $phone    = trim($_POST["phone"] ?? "");
+    $phoneErr = validatePhone($phone);
 
     if ($phoneErr !== "")
     {
@@ -26,62 +44,56 @@ if (isset($_POST["searchDoctor"]))
         exit();
     }
 
-    $doctor = $db->getDoctorByPhone($SearchPhone);
+    $db     = new Database();
+    $doctor = $db->getDoctorByPhone($phone);
+
     if (!$doctor)
     {
         echo "ERROR|No doctor found with this phone number.";
         exit();
     }
 
-    echo "OK|" . implode("|", [
-        $doctor["phone"],
-        $doctor["email"],
-        $doctor["consultationFee"]
-    ]);
+    echo "OK|" . implode("|", [$doctor["phone"],$doctor["email"],$doctor["consultationFee"]]);
     exit();
 }
 
-// Handle doctor update form submission
-$SearchPhone     = trim($_POST["searchPhone"]     ?? "");
-$Phone           = trim($_POST["phone"]           ?? "");
-$Email           = trim($_POST["email"]           ?? "");
-$ConsultationFee = trim($_POST["consultationFee"] ?? "");
-
-$SearchPhoneError = validatePhone($SearchPhone);
-$PhoneError       = validatePhone($Phone);
-$EmailError       = validateEmail($Email);
-$FeeError         = validateConsultationFee($ConsultationFee);
-
-if (array_filter([$SearchPhoneError, $PhoneError, $EmailError, $FeeError]))
+if (($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
 {
-    return;
-}
+    $SearchPhone     = trim($_POST["searchPhone"]     ?? "");
+    $Phone           = trim($_POST["phone"]           ?? "");
+    $Email           = trim($_POST["email"]           ?? "");
+    $ConsultationFee = trim($_POST["consultationFee"] ?? "");
 
-if (!$db->getDoctorByPhone($SearchPhone))
-{
-    $SearchPhoneError = "No doctor found with this phone number.";
-    return;
-}
+    $SearchPhoneError = validatePhone($SearchPhone);
+    $PhoneError       = validatePhone($Phone);
+    $EmailError       = validateEmail($Email);
+    $FeeError         = validateConsultationFee($ConsultationFee);
 
-if ($db->phoneExists($Phone, $SearchPhone))
-{
-    $PhoneError = "Phone number already belongs to another doctor.";
-    return;
-}
+    if ($SearchPhoneError == "" && $PhoneError == "" && $EmailError == "" && $FeeError == "")
+    {
+        $db = new Database();
 
-if ($db->emailExists($Email, $SearchPhone))
-{
-    $EmailError = "Email address already belongs to another doctor.";
-    return;
-}
-
-if ($db->updateDoctor($SearchPhone, $Phone, $Email, $ConsultationFee))
-{
-    $SuccessMessage = "Doctor information updated successfully.";
-    $SearchPhone    = $Phone;
-}
-else
-{
-    $GeneralError = "Update failed. Please try again.";
+        if (!$db->getDoctorByPhone($SearchPhone))
+        {
+            $SearchPhoneError = "No doctor found with this phone number.";
+        }
+        else if ($db->phoneExists($Phone, $SearchPhone))
+        {
+            $PhoneError = "Phone number already belongs to another doctor.";
+        }
+        else if ($db->emailExists($Email, $SearchPhone))
+        {
+            $EmailError = "Email address already belongs to another doctor.";
+        }
+        else if ($db->updateDoctor($SearchPhone, $Phone, $Email, $ConsultationFee))
+        {
+            $SuccessMessage = "Doctor information updated successfully.";
+            $SearchPhone    = $Phone;
+        }
+        else
+        {
+            $SearchPhoneError = "Update failed. Please try again.";
+        }
+    }
 }
 ?>

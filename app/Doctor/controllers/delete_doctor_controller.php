@@ -2,16 +2,32 @@
 require_once __DIR__ . "/auth_check.php";
 require_once __DIR__ . "/../models/db.php";
 
-$SearchPhone   = "";
-$SuccessMessage = "";
-$GeneralError  = "";
-
-
-if (($_SERVER["REQUEST_METHOD"] ?? "") === "POST" && isset($_POST["searchDoctor"]))
+function validatePhone($Phone)
 {
-    $SearchPhone = trim($_POST["phone"] ?? "");
-    $db          = new Database();
-    $doctor      = $db->getDoctorByPhone($SearchPhone);
+    if (!preg_match("/^01[3-9]\d{8}$/", $Phone))
+    {
+        return "Enter a valid Bangladeshi phone number (e.g., 017xxxxxxxx).";
+    }
+    return "";
+}
+
+$SearchPhone      = "";
+$SearchPhoneError = "";
+$SuccessMessage   = "";
+
+if (($_SERVER["REQUEST_METHOD"] ?? "") == "POST" && isset($_POST["searchDoctor"]))
+{
+    $phone    = trim($_POST["phone"] ?? "");
+    $phoneErr = validatePhone($phone);
+
+    if ($phoneErr !== "")
+    {
+        echo "<span class='Errors'>" . htmlspecialchars($phoneErr) . "</span>";
+        exit();
+    }
+
+    $db     = new Database();
+    $doctor = $db->getDoctorByPhone($phone);
 
     if (!$doctor)
     {
@@ -23,23 +39,28 @@ if (($_SERVER["REQUEST_METHOD"] ?? "") === "POST" && isset($_POST["searchDoctor"
     exit();
 }
 
-if (($_SERVER["REQUEST_METHOD"] ?? "") === "POST")
+if (($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
 {
-    $SearchPhone = trim($_POST["searchPhone"] ?? "");
-    $db          = new Database();
+    $SearchPhone      = trim($_POST["searchPhone"] ?? "");
+    $SearchPhoneError = validatePhone($SearchPhone);
 
-    if (!$db->getDoctorByPhone($SearchPhone))
+    if ($SearchPhoneError == "")
     {
-        $GeneralError = "No doctor found with this phone number.";
-    }
-    else if ($db->deleteDoctorByPhone($SearchPhone))
-    {
-        $SuccessMessage = "Doctor deleted successfully.";
-        $SearchPhone    = "";
-    }
-    else
-    {
-        $GeneralError = "Failed to delete doctor.";
+        $db = new Database();
+
+        if (!$db->getDoctorByPhone($SearchPhone))
+        {
+            $SearchPhoneError = "No doctor found with this phone number.";
+        }
+        else if ($db->deleteDoctorByPhone($SearchPhone))
+        {
+            $SuccessMessage = "Doctor deleted successfully.";
+            $SearchPhone    = "";
+        }
+        else
+        {
+            $SearchPhoneError = "Failed to delete doctor.";
+        }
     }
 }
 ?>
