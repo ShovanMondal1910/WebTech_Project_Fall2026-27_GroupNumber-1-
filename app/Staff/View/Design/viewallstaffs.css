@@ -164,3 +164,34 @@ p {
     background-color: #27ae60;
     font-weight: bold;
 }
+
+.updateBtn {
+    display: inline-block;
+    padding: 10px 20px;
+    font-size: 18px;
+    color: #ffffff;
+    background-color: #1fb58a;
+    border: none;
+    border-radius: 5px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.updateBtn:hover {
+    background-color: #148f6c;
+}
+
+input[type="submit"].deleteBtn {
+    padding: 10px 20px;
+    font-size: 18px;
+    color: #ffffff;
+    background-color: #d00000;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+input[type="submit"].deleteBtn:hover {
+    color: #ffffff;
+    background-color: #9e0000;
+}
