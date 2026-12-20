@@ -1,7 +1,4 @@
 <?php
-ini_set("display_errors", 1);
-error_reporting(E_ALL);
-
 require_once(__DIR__ . "/../Controllers/AdminDashbordController.php");
 ?>
 <!DOCTYPE html>
@@ -11,7 +8,7 @@ require_once(__DIR__ . "/../Controllers/AdminDashbordController.php");
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Dashboard</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="stylesheet" href="design/common.css">
+    <link rel="stylesheet" href="design/common.css?v=3">
 </head>
 <body>
     <nav class="navbar" aria-label="Main navigation">
@@ -73,7 +70,7 @@ require_once(__DIR__ . "/../Controllers/AdminDashbordController.php");
                         <td><?php echo htmlspecialchars($Row["name"]); ?></td>
                         <td><?php echo htmlspecialchars($Row["designation"]); ?></td>
                         <td><?php echo htmlspecialchars($Row["status"]); ?></td>
-                        <td>
+                        <td class="action-cell">
                             <a class="action-link" href="updateadmin.php?id=<?php echo (int)$Row["adminId"]; ?>">Edit</a>
 
                             <?php if ($Row["adminId"] == $_SESSION["admin_id"]) { ?>

@@ -416,11 +416,30 @@ footer {
     border-top: 1px solid #555555;
 }
 /* ===== Dashboard Edit / Delete buttons (Reset button এর মতো look) ===== */
+/* ===== Dashboard table ===== */
+table[border="1"] th,
+table[border="1"] td {
+    text-align: center;
+    vertical-align: middle;
+}
+
+table[border="1"] td:first-child {
+    width: auto;
+    font-weight: normal;
+    white-space: normal;
+}
+
+table[border="1"] td.action-cell {
+    white-space: nowrap;
+}
+
+/* ===== Dashboard Edit / Delete buttons ===== */
 .action-link,
 .action-btn {
     display: inline-block;
     box-sizing: border-box;
     padding: 8px 16px;
+    margin: 2px 4px 2px 0;
     font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
     font-size: 0.9rem;
     font-weight: bold;
@@ -453,7 +472,9 @@ footer {
     outline-offset: 2px;
 }
 
-td:last-child .action-link,
-td:last-child .action-btn {
-    margin: 2px 4px 2px 0;
+.success {
+    display: block;
+    color: green;
+    font-size: 15px;
+    font-weight: bold;
 }
