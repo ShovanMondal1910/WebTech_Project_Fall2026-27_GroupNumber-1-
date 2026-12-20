@@ -231,15 +231,10 @@ function validate_salary() {
 function collect_data() {
     let a = validate_stuffid();
     let b = validate_name();
-    let c = validate_dob();
-    let d = validate_gender();
-    let e = validate_phone();
-    let f = validate_department();
-    let g = validate_designation();
-    let h = validate_shift();
-    let i = validate_salary();
+    let c = validate_phone();
+    let d = validate_shift();
 
-    return a && b && c && d && e && f && g && h && i;
+    return a && b && c && d;
 }
 
 document.addEventListener("DOMContentLoaded", function () {
