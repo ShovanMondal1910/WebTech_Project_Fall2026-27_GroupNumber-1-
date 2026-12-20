@@ -116,14 +116,3 @@ function search_doctor() {
     xhttp.send("searchDoctor=1&phone=" + encodeURIComponent(phone));
     return false;
 }
-
-function reset_update_form() {
-    let form = document.getElementById("doctorForm");
-
-    form.querySelectorAll("input:not([type='submit']):not([type='reset']):not([type='button'])")
-        .forEach(el => el.value = "");
-    form.querySelectorAll(".Errors").forEach(el => el.innerHTML = "");
-    document.getElementById("SearchStatus").innerHTML = "";
-
-    return false;
-}
