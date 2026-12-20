@@ -195,7 +195,7 @@ function validate_designation() {
 }
 
 function validate_shift() {
-    let shifts = document.querySelectorAll('input[name="shift"]');
+    let shifts = document.querySelectorAll('input[name="shift[]"]');
     let error = document.getElementById("ShiftError");
     let count = 0;
 
@@ -253,26 +253,14 @@ document.addEventListener("DOMContentLoaded", function () {
     let updateForm = document.getElementById("updateForm");
 
     searchForm.addEventListener("submit", function (event) {
-        event.preventDefault();
-
-        if (validate_search()) {
-            let stuff = find_stuff();
-
-            if (stuff === null) {
-                document.getElementById("SearchError").innerHTML = "No stuff found";
-            }
-            else {
-                fill_form(stuff);
-                clear_update_messages();
-            }
+        if (!validate_search()) {
+            event.preventDefault();
         }
     });
 
     updateForm.addEventListener("submit", function (event) {
-        event.preventDefault();
-
-        if (collect_data()) {
-            alert("Stuff update data is valid");
+        if (!collect_data()) {
+            event.preventDefault();
         }
     });
 
