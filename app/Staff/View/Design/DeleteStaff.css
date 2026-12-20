@@ -92,6 +92,16 @@ input[type="submit"]:hover {
     background-color: #04202e;
 }
 
+input[type="submit"].deleteBtn {
+    color: #ffffff;
+    background-color: #d00000;
+}
+
+input[type="submit"].deleteBtn:hover {
+    color: #ffffff;
+    background-color: #9e0000;
+}
+
 p {
     color: #d00000;
     font-weight: bold;
