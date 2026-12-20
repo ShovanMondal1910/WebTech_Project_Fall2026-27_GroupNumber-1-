@@ -1,3 +1,6 @@
+<?php
+require_once __DIR__ . "/../../Controllers/WelcomeControl.php";
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -56,7 +59,9 @@
         <a href="../../index.php" target="_top">
             <button type="button" id="home">Back to Home</button>
         </a>
-        <button type="button" id="logout">Logout</button>
+        <a href="../../Controllers/logout.php">
+            <button type="button" id="logout">Logout</button>
+        </a>
     </div>
 
 </body>
