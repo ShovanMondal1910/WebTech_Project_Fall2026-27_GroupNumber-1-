@@ -5,11 +5,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sell Medicine</title>
-    <link rel="stylesheet" href="../Design/SellMedicine.css">
+    <link rel="stylesheet" href="../Design/StaffDesign.css">
     <script src="../JS/SellMedicine.js" defer></script>
 </head>
 
-<body>
+<body class="staff-sell">
 
 <div class="topnav">
     <a href="Staff_Welcome.php">Staff Panel</a>
