@@ -162,7 +162,7 @@ class Database{
         return $staff;
     }
 
-    public function updateStaff($staffId, $name, $dob, $gender, $phone, $department, $designation, $shift, $salary, $email)
+    public function updateStaff($staffId, $name, $phone, $shift)
     {
         $this->conn->begin_transaction();
         try {
@@ -173,18 +173,15 @@ class Database{
             }
             $userId = $staff["userId"];
 
-            $sql1 = "UPDATE users SET name = ?, phone = ?, email = ? WHERE id = ?";
+            $sql1 = "UPDATE users SET name = ?, phone = ? WHERE id = ?";
             $stmt = $this->conn->prepare($sql1);
-            $stmt->bind_param("sssi", $name, $phone, $email, $userId);
+            $stmt->bind_param("ssi", $name, $phone, $userId);
             $stmt->execute();
             $stmt->close();
 
-            $sql2 = "UPDATE staff
-                     SET name = ?, dob = ?, gender = ?, phone = ?,
-                         department = ?, designation = ?, shift = ?, salary = ?
-                     WHERE stuffId = ?";
+            $sql2 = "UPDATE staff SET name = ?, phone = ?, shift = ? WHERE stuffId = ?";
             $stmt = $this->conn->prepare($sql2);
-            $stmt->bind_param("sssssssdi", $name, $dob, $gender, $phone, $department, $designation, $shift, $salary, $staffId);
+            $stmt->bind_param("sssi", $name, $phone, $shift, $staffId);
             $stmt->execute();
             $stmt->close();
 
