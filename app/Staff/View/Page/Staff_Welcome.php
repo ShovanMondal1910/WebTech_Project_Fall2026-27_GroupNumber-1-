@@ -48,7 +48,7 @@ require_once __DIR__ . "/../../Controllers/WelcomeControl.php";
     </div>
     
     <div class="bottom-buttons">
-        <a href="../../index.php" target="_top">
+        <a href="../../../index.php" target="_top">
             <button type="button" id="home">Back to Home</button>
         </a>
         <a href="../../Controllers/logout.php">
