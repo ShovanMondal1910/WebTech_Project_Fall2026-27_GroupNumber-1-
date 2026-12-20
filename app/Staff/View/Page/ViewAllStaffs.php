@@ -80,7 +80,7 @@ require_once __DIR__ . "/../../Controllers/ViewAllStaff_Control.php";
                     <td><?php echo htmlspecialchars($s["shift"]); ?></td>
                     <td><?php echo htmlspecialchars($s["salary"]); ?></td>
                     <td>
-                        <a href="UpdateStaff.php?edit=<?php echo (int) $s["stuffId"]; ?>">Edit</a>
+                        <a href="UpdateStaff.php?edit=<?php echo (int) $s["stuffId"]; ?>">Update</a>
                         <form method="post" style="display:inline;" onsubmit="return confirm('Are you sure you want to delete this staff?');">
                             <input type="hidden" name="delete_id" value="<?php echo (int) $s["stuffId"]; ?>">
                             <input type="submit" value="Delete">
