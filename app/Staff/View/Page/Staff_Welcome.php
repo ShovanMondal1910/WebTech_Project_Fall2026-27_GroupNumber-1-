@@ -8,11 +8,11 @@ require_once __DIR__ . "/../../Controllers/WelcomeControl.php";
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Staff Welcome</title>
-    <link rel="stylesheet" href="../Design/Staff_Welcome.css">
+    <link rel="stylesheet" href="../Design/StaffDesign.css">
     <script src="../JS/Staff_Welcome.js" defer></script>
 </head>
 
-<body>
+<body class="staff-welcome">
 
     <img src="../images/logo.png" id="logo" alt="Logo">
     <br>
