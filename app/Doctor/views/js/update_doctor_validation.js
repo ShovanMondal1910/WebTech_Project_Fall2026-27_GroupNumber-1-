@@ -67,17 +67,6 @@ function validateFee() {
     }
 }
 
-function populateDoctorForm(parts) {
-    document.getElementById("searchPhone").value     = parts[1] || "";
-    document.getElementById("phone").value           = parts[1] || "";
-    document.getElementById("email").value           = parts[2] || "";
-    document.getElementById("consultationFee").value = parts[3] || "";
-
-    document.getElementById("doctorForm").querySelectorAll(".Errors").forEach(el => {
-        el.innerHTML = "";
-    });
-}
-
 function search_doctor() {
     let status = document.getElementById("SearchStatus");
     let error  = document.getElementById("SearchPhoneError");
@@ -94,8 +83,7 @@ function search_doctor() {
         if (this.readyState == 4 && this.status == 200) {
             let parts = this.responseText.split("|");
             if (parts[0] == "OK") {
-                populateDoctorForm(parts);
-                status.innerHTML = "Doctor found. You can edit the details below.";
+                status.innerHTML = "Doctor found. Enter new details below.";
             }
             else {
                 error.innerHTML = parts[1] || "Doctor not found.";

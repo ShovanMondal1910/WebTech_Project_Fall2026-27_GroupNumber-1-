@@ -29,9 +29,9 @@ function validateConsultationFee($ConsultationFee)
     return "";
 }
 
-$SearchPhone = $Phone = $Email = $ConsultationFee = "";
+$SearchPhone      = "";
 $SearchPhoneError = $PhoneError = $EmailError = $FeeError = "";
-$SuccessMessage = "";
+$SuccessMessage   = "";
 
 if (($_SERVER["REQUEST_METHOD"] ?? "") == "POST" && isset($_POST["searchDoctor"]))
 {

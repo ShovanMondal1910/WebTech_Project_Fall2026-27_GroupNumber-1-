@@ -47,7 +47,7 @@ include __DIR__ . "/../controllers/update_doctor_controller.php";
                     <td><label for="phone">Phone :</label></td>
                     <td>
                         <input type="text" name="phone" id="phone"
-                            value="<?php echo htmlspecialchars($Phone); ?>"
+                            value=""
                             placeholder="Enter Contact Number (e.g., 017xxxxxxxx)">
                         <p id="PhoneError" class="Errors"><?php echo htmlspecialchars($PhoneError); ?></p>
                     </td>
@@ -57,7 +57,7 @@ include __DIR__ . "/../controllers/update_doctor_controller.php";
                     <td><label for="email">Email Address :</label></td>
                     <td>
                         <input type="email" name="email" id="email"
-                            value="<?php echo htmlspecialchars($Email); ?>"
+                            value=""
                             placeholder="Enter Email Address">
                         <p id="EmailError" class="Errors"><?php echo htmlspecialchars($EmailError); ?></p>
                     </td>
@@ -67,7 +67,7 @@ include __DIR__ . "/../controllers/update_doctor_controller.php";
                     <td><label for="consultationFee">Consultation Fee (Tk) :</label></td>
                     <td>
                         <input type="number" name="consultationFee" id="consultationFee"
-                            value="<?php echo htmlspecialchars($ConsultationFee); ?>"
+                            value=""
                             placeholder="Enter Consultation Fee (e.g., 800)" min="0">
                         <p id="FeeError" class="Errors"><?php echo htmlspecialchars($FeeError); ?></p>
                     </td>
