@@ -9,18 +9,12 @@ $staff = null;
 if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["update_staff"])) {
     $staffId     = (int) ($_POST["stuffId"] ?? 0);
     $name        = trim($_POST["name"] ?? "");
-    $dob         = trim($_POST["dob"] ?? "");
-    $gender      = trim($_POST["gender"] ?? "");
     $phone       = trim($_POST["phone"] ?? "");
-    $department  = trim($_POST["department"] ?? "");
-    $designation = trim($_POST["designation"] ?? "");
     $shiftValues = $_POST["shift"] ?? [];
     $shift       = is_array($shiftValues) ? implode(", ", $shiftValues) : trim($shiftValues);
-    $salary      = (float) ($_POST["salary"] ?? 0);
-    $email       = trim($_POST["email"] ?? "");
 
-    if ($staffId > 0 && $name !== "" && $phone !== "" && $email !== "" && $department !== "" && $designation !== "" && $designation !== "blank") {
-        if ($db->updateStaff($staffId, $name, $dob, $gender, $phone, $department, $designation, $shift, $salary, $email)) {
+    if ($staffId > 0 && $name !== "" && $phone !== "" && $shift !== "") {
+        if ($db->updateStaff($staffId, $name, $phone, $shift)) {
             header("Location: ViewAllStaffs.php"); // Post / Redirect / Get
             exit;
         } else {
