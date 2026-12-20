@@ -67,57 +67,10 @@ require_once __DIR__ . "/../../Controllers/Staff_updateControl.php";
                 </td>
             </tr>
             <tr>
-                <td><label for="email"> Email : </label></td>
-                <td>
-                    <input type="email" name="email" id="email" value="<?php echo $staff ? htmlspecialchars($staff["email"]) : ""; ?>" placeholder="Enter Email">
-                    <p id="EmailError"></p>
-                </td>
-            </tr>
-            <tr>
-                <td><label for="dob"> Date of Birth : </label></td>
-                <td>
-                    <input type="date" name="dob" id="dob" value="<?php echo $staff ? htmlspecialchars($staff["dob"]) : ""; ?>">
-                    <p id="DobError"></p>
-                </td>
-            </tr>
-            <tr>
-                <td><label for="male"> Gender : </label></td>
-                <td>
-                    <input type="radio" name="gender" id="male" value="Male" <?php echo ($staff && $staff["gender"] === "Male") ? "checked" : ""; ?>> Male
-                    <input type="radio" name="gender" id="female" value="Female" <?php echo ($staff && $staff["gender"] === "Female") ? "checked" : ""; ?>> Female
-                    <p id="GenderError"></p>
-                </td>
-            </tr>
-            <tr>
                 <td><label for="phone"> Phone : </label></td>
                 <td>
                     <input type="text" name="phone" id="phone" value="<?php echo $staff ? htmlspecialchars($staff["phone"]) : ""; ?>" placeholder="Enter Phone Number">
                     <p id="PhoneError"></p>
-                </td>
-            </tr>
-            <tr>
-                <td><label for="department"> Department : </label></td>
-                <td>
-                    <input type="text" name="department" id="department" value="<?php echo $staff ? htmlspecialchars($staff["department"]) : ""; ?>" placeholder="Enter Department">
-                    <p id="DeptError"></p>
-                </td>
-            </tr>
-            <tr>
-                <td><label for="designation"> Designation : </label></td>
-                <td>
-                    <?php $curDesig = $staff ? $staff["designation"] : ""; ?>
-                    <select name="designation" id="designation">
-                        <option value="blank">Select Designation</option>
-                        <option value="Receptionist" <?php echo $curDesig === "Receptionist" ? "selected" : ""; ?>>Receptionist</option>
-                        <option value="Nurse" <?php echo $curDesig === "Nurse" ? "selected" : ""; ?>>Nurse</option>
-                        <option value="Guard" <?php echo $curDesig === "Guard" ? "selected" : ""; ?>>Guard</option>
-                        <option value="Cleaner" <?php echo $curDesig === "Cleaner" ? "selected" : ""; ?>>Cleaner</option>
-                        <option value="Technician" <?php echo $curDesig === "Technician" ? "selected" : ""; ?>>Technician</option>
-                        <option value="Assistant" <?php echo $curDesig === "Assistant" ? "selected" : ""; ?>>Assistant</option>
-                        <option value="Pharmacist" <?php echo $curDesig === "Pharmacist" ? "selected" : ""; ?>>Pharmacist</option>
-                        <option value="Security Guard" <?php echo $curDesig === "Security Guard" ? "selected" : ""; ?>>Security Guard</option>
-                    </select>
-                    <p id="DesignationError"></p>
                 </td>
             </tr>
             <tr>
@@ -128,13 +81,6 @@ require_once __DIR__ . "/../../Controllers/Staff_updateControl.php";
                     <input type="checkbox" name="shift[]" id="evening" value="Evening" <?php echo in_array("Evening", $selectedShifts) ? "checked" : ""; ?>> Evening
                     <input type="checkbox" name="shift[]" id="night" value="Night" <?php echo in_array("Night", $selectedShifts) ? "checked" : ""; ?>> Night
                     <p id="ShiftError"></p>
-                </td>
-            </tr>
-            <tr>
-                <td><label for="salary"> Salary : </label></td>
-                <td>
-                    <input type="number" step="0.01" name="salary" id="salary" value="<?php echo $staff ? htmlspecialchars($staff["salary"]) : ""; ?>" placeholder="Enter Salary">
-                    <p id="SalaryError"></p>
                 </td>
             </tr>
         </table>
