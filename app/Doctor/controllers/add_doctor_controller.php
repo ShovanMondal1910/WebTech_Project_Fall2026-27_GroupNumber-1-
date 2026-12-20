@@ -80,11 +80,10 @@ function validateLicenseNo($LicenseNo)
 
 function validateSpecialization($Specialization)
 {
-    $allowed = [
-        "General Physician", "Cardiology", "Dermatology", "Pediatrics",
-        "Orthopedics", "Neurology", "Gynecology & Obstetrics", "ENT",
-        "Ophthalmology", "Psychiatry", "Gastroenterology", "Dentistry"
-    ];
+    $allowed = ["General Physician", "Cardiology", "Dermatology", "Pediatrics",
+    "Orthopedics", "Neurology", "Gynecology & Obstetrics", "ENT",
+    "Ophthalmology", "Psychiatry", "Gastroenterology", "Dentistry"];
+
     if (!in_array($Specialization, $allowed, true))
     {
         return "Invalid specialization selected.";
@@ -103,10 +102,9 @@ function validateQualification($Qualification)
 
 function validateDesignation($Designation)
 {
-    $allowed = [
-        "Medical Officer", "Resident Physician", "Consultant",
-        "Senior Consultant", "Assistant Professor", "Associate Professor", "Professor"
-    ];
+    $allowed = ["Medical Officer", "Resident Physician", "Consultant",
+        "Senior Consultant", "Assistant Professor", "Associate Professor", "Professor"];
+
     if (!in_array($Designation, $allowed, true))
     {
         return "Invalid designation selected.";
@@ -173,43 +171,41 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST" && isset($_POST["checkUser"]))
         }
     }
 
-    echo $UsernameError === ""
-        ? "<span class='ok'>Username available</span>"
-        : "<span class='Errors'>" . htmlspecialchars($UsernameError) . "</span>";
+    echo $UsernameError === "" ? "<span class='ok'>Username available</span>" : "<span class='Errors'>" . htmlspecialchars($UsernameError) . "</span>";
     exit();
 }
 
 if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
 {
-    $DoctorName      = trim($_POST["doctorName"]      ?? "");
-    $DOB             = trim($_POST["dob"]             ?? "");
-    $Gender          = trim($_POST["gender"]          ?? "");
-    $Phone           = trim($_POST["phone"]           ?? "");
-    $Email           = trim($_POST["email"]           ?? "");
-    $Address         = trim($_POST["address"]         ?? "");
-    $LicenseNo       = trim($_POST["licenseNo"]       ?? "");
-    $Specialization  = trim($_POST["specialization"]  ?? "");
-    $Qualification   = trim($_POST["qualification"]   ?? "");
-    $Designation     = trim($_POST["designation"]     ?? "");
-    $VisitingHours   = trim($_POST["visitingHours"]   ?? "");
+    $DoctorName = trim($_POST["doctorName"] ?? "");
+    $DOB = trim($_POST["dob"] ?? "");
+    $Gender = trim($_POST["gender"] ?? "");
+    $Phone = trim($_POST["phone"] ?? "");
+    $Email = trim($_POST["email"] ?? "");
+    $Address = trim($_POST["address"] ?? "");
+    $LicenseNo = trim($_POST["licenseNo"] ?? "");
+    $Specialization = trim($_POST["specialization"] ?? "");
+    $Qualification = trim($_POST["qualification"] ?? "");
+    $Designation = trim($_POST["designation"] ?? "");
+    $VisitingHours = trim($_POST["visitingHours"] ?? "");
     $ConsultationFee = trim($_POST["consultationFee"] ?? "");
-    $Username        = trim($_POST["username"]        ?? "");
-    $Password        = $_POST["password"]             ?? "";
+    $Username = trim($_POST["username"] ?? "");
+    $Password = $_POST["password"] ?? "";
 
-    $DoctorNameError     = validateDoctorName($DoctorName);
-    $DOBError            = validateDOB($DOB);
-    $GenderError         = validateGender($Gender);
-    $PhoneError          = validatePhone($Phone);
-    $EmailError          = validateEmail($Email);
-    $AddressError        = validateAddress($Address);
-    $LicenseError        = validateLicenseNo($LicenseNo);
+    $DoctorNameError = validateDoctorName($DoctorName);
+    $DOBError = validateDOB($DOB);
+    $GenderError = validateGender($Gender);
+    $PhoneError = validatePhone($Phone);
+    $EmailError = validateEmail($Email);
+    $AddressError = validateAddress($Address);
+    $LicenseError = validateLicenseNo($LicenseNo);
     $SpecializationError = validateSpecialization($Specialization);
-    $QualificationError  = validateQualification($Qualification);
-    $DesignationError    = validateDesignation($Designation);
-    $VisitingHoursError  = validateVisitingHours($VisitingHours);
-    $FeeError            = validateConsultationFee($ConsultationFee);
-    $UsernameError       = validateUsername($Username);
-    $PasswordError       = validatePassword($Password);
+    $QualificationError = validateQualification($Qualification);
+    $DesignationError = validateDesignation($Designation);
+    $VisitingHoursError = validateVisitingHours($VisitingHours);
+    $FeeError = validateConsultationFee($ConsultationFee);
+    $UsernameError = validateUsername($Username);
+    $PasswordError = validatePassword($Password);
 
     if($DoctorNameError == "" && $DOBError == "" && $GenderError == "" &&
        $PhoneError == "" && $EmailError == "" && $AddressError == "" &&
@@ -220,10 +216,9 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
             $db = new Database();
             if($db->usernameExist($Username))
                 {
-                    $UsernameError = "Username already exists. Please choose a different one.";
+                    $UsernameError = "Username already exist. Please choose a different one.";
                 }
-            else if($db->createDoctor($DoctorName, $DOB, $Gender, $Phone, $Email, $Address, $LicenseNo, $Specialization, $Qualification, $Designation, $VisitingHours, $ConsultationFee, $Username, $Password))
-                {
+            else if($db->createDoctor($DoctorName, $DOB, $Gender, $Phone, $Email, $Address, $LicenseNo, $Specialization, $Qualification, $Designation, $VisitingHours, $ConsultationFee, $Username, $Password)){
                     if(session_status() === PHP_SESSION_NONE)
                     {
                         session_start();
@@ -232,8 +227,7 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
                     header("Location: login.php");
                     exit();
                 }
-            else
-                {
+            else{
                     $UsernameError = "Registration failed. Email or license number may already exist.";
                 }
         }

@@ -14,10 +14,7 @@ function collect_doctor_data() {
     let validUsername = validateUsername();
     let validPassword = validatePassword();
     
-    return validName && validDOB && validGender && validPhone && validEmail &&
-           validAddress && validLicense && validSpecialization && validQualification &&
-           validDesignation && validHours && validFee &&
-           validUsername && validPassword;
+    return validName && validDOB && validGender && validPhone && validEmail && validAddress && validLicense && validSpecialization && validQualification && validDesignation && validHours && validFee && validUsername && validPassword;
 }
 
 function validateDoctorName() {
@@ -240,3 +237,4 @@ function validatePassword() {
         return true;
     }
 }
+
