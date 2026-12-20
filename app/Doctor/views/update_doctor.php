@@ -18,9 +18,6 @@ include __DIR__ . "/../controllers/update_doctor_controller.php";
     <?php if ($SuccessMessage !== ""): ?>
         <p class="ok" style="font-weight: bold;"><?php echo htmlspecialchars($SuccessMessage); ?></p>
     <?php endif; ?>
-    <?php if ($GeneralError !== ""): ?>
-        <p class="Errors" style="font-weight: bold;"><?php echo htmlspecialchars($GeneralError); ?></p>
-    <?php endif; ?>
 
     <form id="doctorForm" action="" method="post" onsubmit="return collect_doctor_data()" novalidate>
         <fieldset>

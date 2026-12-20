@@ -31,12 +31,12 @@ function validateConsultationFee($ConsultationFee)
 
 $SearchPhone = $Phone = $Email = $ConsultationFee = "";
 $SearchPhoneError = $PhoneError = $EmailError = $FeeError = "";
-$SuccessMessage = $GeneralError = "";
+$SuccessMessage = "";
 
 if (($_SERVER["REQUEST_METHOD"] ?? "") == "POST" && isset($_POST["searchDoctor"]))
 {
-    $SearchPhone = trim($_POST["phone"] ?? "");
-    $phoneErr    = validatePhone($SearchPhone);
+    $phone    = trim($_POST["phone"] ?? "");
+    $phoneErr = validatePhone($phone);
 
     if ($phoneErr !== "")
     {
@@ -45,7 +45,7 @@ if (($_SERVER["REQUEST_METHOD"] ?? "") == "POST" && isset($_POST["searchDoctor"]
     }
 
     $db     = new Database();
-    $doctor = $db->getDoctorByPhone($SearchPhone);
+    $doctor = $db->getDoctorByPhone($phone);
 
     if (!$doctor)
     {
@@ -92,7 +92,7 @@ if (($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
         }
         else
         {
-            $GeneralError = "Update failed. Please try again.";
+            $SearchPhoneError = "Update failed. Please try again.";
         }
     }
 }
