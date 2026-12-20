@@ -59,7 +59,7 @@ require_once __DIR__ . "/../../Controllers/Staff_deleteControl.php";
                     <td>
                         <form method="post" onsubmit="return confirm('Are you sure you want to delete this staff?');">
                             <input type="hidden" name="delete_id" value="<?php echo (int) $s["stuffId"]; ?>">
-                            <input type="submit" value="Delete">
+                            <input type="submit" class="deleteBtn" value="Delete">
                         </form>
                     </td>
                 </tr>
