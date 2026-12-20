@@ -176,15 +176,9 @@ include __DIR__ . "/../controllers/add_doctor_controller.php";
 
         <div class="button-group">
             <input type="submit" id="submit" value="Add Doctor">
-            <input type="reset" id="reset" value="Reset" onclick="return reset_doctor_form()">
+            <input type="reset" id="reset" value="Reset">
         </div>
 
     </form>
-
-    <div style="text-align: center; margin-top: 16px;">
-        <span>Already have an account? <a href="login.php">Login</a></span>
-    </div>
-
 </body>
-
 </html>

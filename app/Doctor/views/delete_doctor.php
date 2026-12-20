@@ -9,7 +9,7 @@ include __DIR__ . "/../controllers/delete_doctor_controller.php";
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Delete Doctor</title>
     <link rel="stylesheet" href="../views/css/doctor.css">
-    <script src="../views/js/delete_doctor_validation.js" defer></script>
+    <script src="../views/js/delete_doctor_validation.js?v=1" defer></script>
 </head>
 
 <body>
@@ -18,11 +18,8 @@ include __DIR__ . "/../controllers/delete_doctor_controller.php";
     <?php if ($SuccessMessage !== ""): ?>
         <p class="ok" style="font-weight: bold;"><?php echo htmlspecialchars($SuccessMessage); ?></p>
     <?php endif; ?>
-    <?php if ($GeneralError !== ""): ?>
-        <p class="Errors" style="font-weight: bold;"><?php echo htmlspecialchars($GeneralError); ?></p>
-    <?php endif; ?>
 
-    <form id="deleteDoctorForm" action="" method="post">
+    <form id="deleteDoctorForm" action="" method="post" onsubmit="return collect_doctor_data()" novalidate>
         <fieldset>
             <legend>Delete Doctor by Phone Number</legend>
             <table>
@@ -32,6 +29,7 @@ include __DIR__ . "/../controllers/delete_doctor_controller.php";
                         <input type="text" name="searchPhone" id="searchPhone"
                             value="<?php echo htmlspecialchars($SearchPhone); ?>"
                             placeholder="Enter Phone Number (e.g., 017xxxxxxxx)">
+                        <p id="SearchPhoneError" class="Errors"><?php echo htmlspecialchars($SearchPhoneError); ?></p>
                         <p id="SearchStatus"></p>
                     </td>
                     <td>
