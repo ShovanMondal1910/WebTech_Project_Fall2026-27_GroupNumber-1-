@@ -6,12 +6,12 @@ require_once __DIR__ . "/../../Controllers/Staff_updateControl.php";
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../Design/UpdateStaff.css">
+    <link rel="stylesheet" href="../Design/StaffDesign.css">
     <script src="../JS/UpdateStaff.js" defer></script>
     <title>Update Staff</title>
 </head>
 
-<body>
+<body class="staff-update">
 <div class="topnav">
     <a href="Staff_Welcome.php">Staff Panel</a>
     <a href="ViewAllStaffs.php">View All Staffs</a>
