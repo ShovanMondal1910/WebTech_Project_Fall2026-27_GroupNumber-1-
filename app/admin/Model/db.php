@@ -8,8 +8,10 @@ class AdminDatabase{
     private $conn;
     public function __construct()
     {
-$this->conn = new mysqli($this->host, $this->user, $this->pass, $this->dbname);
-if($this->conn->connect_error)
+        mysqli_report(MYSQLI_REPORT_OFF);
+
+        $this->conn = new mysqli($this->host, $this->user, $this->pass, $this->dbname);
+        if($this->conn->connect_error)
         {
             die("database connection failed" .$this->conn->connect_error);
         }
@@ -23,6 +25,30 @@ if($this->conn->connect_error)
             }
     }
 
+    public function emailExist($email)
+    {
+        $sql = "SELECT adminId FROM admins WHERE email = ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("s", $email);
+        $stmt->execute();
+        $stmt->store_result();
+        $exist = $stmt->num_rows > 0;
+        $stmt->close();
+        return $exist;
+    }
+
+    public function phoneExist($phone)
+    {
+        $sql = "SELECT adminId FROM admins WHERE phone = ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("s", $phone);
+        $stmt->execute();
+        $stmt->store_result();
+        $exist = $stmt->num_rows > 0;
+        $stmt->close();
+        return $exist;
+    }
+
     public function adminExist($username, $email)
     {
         $sql = "SELECT adminId FROM admins WHERE username = ? OR email = ?";
@@ -30,7 +56,7 @@ if($this->conn->connect_error)
         $stmt->bind_param("ss", $username, $email);
         $stmt->execute();
         $stmt->store_result();
-        $exist = $stmt->num_rows>0;
+        $exist = $stmt->num_rows > 0;
         $stmt->close();
         return $exist;
     }
@@ -61,7 +87,8 @@ if($this->conn->connect_error)
             }
         return null;
     }
-public function getAllAdmins($keyword = "")
+
+    public function getAllAdmins($keyword = "")
     {
         if ($keyword === "")
         {
@@ -84,6 +111,7 @@ public function getAllAdmins($keyword = "")
         $stmt->close();
         return $admins;
     }
+
     public function getAdminById($id)
     {
         $sql = "SELECT adminId, name FROM admins WHERE adminId = ?";
@@ -95,6 +123,7 @@ public function getAllAdmins($keyword = "")
         $stmt->close();
         return $admin;
     }
+
     public function updateAdminName($id, $name)
     {
         $sql = "UPDATE admins SET name = ? WHERE adminId = ?";
@@ -104,6 +133,7 @@ public function getAllAdmins($keyword = "")
         $stmt->close();
         return $success;
     }
+
     public function deleteAdmin($id)
     {
         $sql = "DELETE FROM admins WHERE adminId = ?";
@@ -116,6 +146,4 @@ public function getAllAdmins($keyword = "")
     }
 
 }
-
-
 ?>
