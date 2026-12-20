@@ -123,6 +123,28 @@ class Database{
         return $rows;
     }
 
+    public function searchStaff($keyword)
+    {
+        $like = "%" . $keyword . "%";
+        $sql = "SELECT s.stuffId, s.userId, s.name, s.dob, s.gender, s.phone,
+                       s.department, s.designation, s.shift, s.salary,
+                       u.email, u.username
+                FROM staff s
+                INNER JOIN users u ON s.userId = u.id
+                WHERE s.stuffId LIKE ? OR s.name LIKE ? OR u.username LIKE ? OR s.department LIKE ?
+                ORDER BY s.stuffId";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("ssss", $like, $like, $like, $like);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        $rows = [];
+        while ($row = $result->fetch_assoc()) {
+            $rows[] = $row;
+        }
+        $stmt->close();
+        return $rows;
+    }
+
     public function getStaffById($staffId)
     {
         $sql = "SELECT s.stuffId, s.userId, s.name, s.dob, s.gender, s.phone,
