@@ -9,7 +9,7 @@ include __DIR__ . "/../controllers/update_doctor_controller.php";
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Update Doctor</title>
     <link rel="stylesheet" href="../views/css/doctor.css">
-    <script src="../views/js/update_doctor_validation.js?v=3" defer></script>
+    <script src="../views/js/update_doctor_validation.js?v=4" defer></script>
 </head>
 
 <body>
@@ -67,7 +67,7 @@ include __DIR__ . "/../controllers/update_doctor_controller.php";
                 </tr>
 
                 <tr>
-                    <td><label for="consultationFee">Consultation Fee (Tk):</label></td>
+                    <td><label for="consultationFee">Consultation Fee (Tk) :</label></td>
                     <td>
                         <input type="number" name="consultationFee" id="consultationFee"
                             value="<?php echo htmlspecialchars($ConsultationFee); ?>"
