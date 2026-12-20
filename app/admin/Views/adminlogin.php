@@ -1,3 +1,4 @@
+
 <?php
 require_once(__DIR__ . "/../Controllers/AdminLoginController.php");
 ?>
@@ -65,6 +66,9 @@ require_once(__DIR__ . "/../Controllers/AdminLoginController.php");
         <div class="button-group">
             <input type="submit" id="submit" value="Login">
         </div>
+        <p style="text-align: center; margin-top: 15px;">
+            No account? <a href="adminreg.php">Register here</a>
+        </p>
     </form>
 
     <script>
@@ -81,3 +85,4 @@ require_once(__DIR__ . "/../Controllers/AdminLoginController.php");
     </script>
 </body>
 </html>
+

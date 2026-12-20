@@ -30,7 +30,7 @@ if($this->conn->connect_error)
         $stmt->bind_param("ss", $username, $email);
         $stmt->execute();
         $stmt->store_result();
-        $exist = $stmt->num_rows()>0;
+        $exist = $stmt->num_rows>0;
         $stmt->close();
         return $exist;
     }
@@ -61,7 +61,59 @@ if($this->conn->connect_error)
             }
         return null;
     }
+public function getAllAdmins($keyword = "")
+    {
+        if ($keyword === "")
+        {
+            $sql = "SELECT adminId, name, designation, status FROM admins ORDER BY adminId";
+            $stmt = $this->conn->prepare($sql);
+        }
+        else
+        {
+            $like = "%" . $keyword . "%";
+            $sql = "SELECT adminId, name, designation, status FROM admins
+                    WHERE name LIKE ? OR CAST(adminId AS CHAR) = ?
+                    ORDER BY adminId";
+            $stmt = $this->conn->prepare($sql);
+            $stmt->bind_param("ss", $like, $keyword);
+        }
 
+        $stmt->execute();
+        $result = $stmt->get_result();
+        $admins = $result->fetch_all(MYSQLI_ASSOC);
+        $stmt->close();
+        return $admins;
+    }
+    public function getAdminById($id)
+    {
+        $sql = "SELECT adminId, name FROM admins WHERE adminId = ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("i", $id);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        $admin = $result->fetch_assoc();
+        $stmt->close();
+        return $admin;
+    }
+    public function updateAdminName($id, $name)
+    {
+        $sql = "UPDATE admins SET name = ? WHERE adminId = ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("si", $name, $id);
+        $success = $stmt->execute();
+        $stmt->close();
+        return $success;
+    }
+    public function deleteAdmin($id)
+    {
+        $sql = "DELETE FROM admins WHERE adminId = ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("i", $id);
+        $stmt->execute();
+        $deleted = $stmt->affected_rows > 0;
+        $stmt->close();
+        return $deleted;
+    }
 
 }
 
