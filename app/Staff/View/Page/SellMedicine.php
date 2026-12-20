@@ -18,7 +18,7 @@
     <a href="SellMedicine.php" class="active">Sell Medicine</a>
 </div>
 
-    <img src="../../design/images/logo.png" id="logo" alt="Logo">
+    <img src="../images/logo.png" id="logo" alt="Logo">
     <br>
     <h1>Sell Medicine</h1>
 
