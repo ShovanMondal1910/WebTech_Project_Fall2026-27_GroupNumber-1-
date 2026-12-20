@@ -14,7 +14,7 @@ require_once __DIR__ . "/../../Controllers/WelcomeControl.php";
 
 <body>
 
-    <img src="../../design/images/logo.png" id="logo" alt="Logo">
+    <img src="../images/logo.png" id="logo" alt="Logo">
     <br>
     <h1>Welcome to Staff Panel</h1>
     <h2 id="greeting"></h2>
@@ -41,14 +41,6 @@ require_once __DIR__ . "/../../Controllers/WelcomeControl.php";
             <h3>View All Staffs</h3>
             <p>See and search all staffs</p>
             <a href="ViewAllStaffs.php">
-                <button type="button" class="card-btn">Open</button>
-            </a>
-        </div>
-
-        <div class="staff-card">
-            <h3>Update Staff</h3>
-            <p>Edit staff information</p>
-            <a href="UpdateStaff.php">
                 <button type="button" class="card-btn">Open</button>
             </a>
         </div>
