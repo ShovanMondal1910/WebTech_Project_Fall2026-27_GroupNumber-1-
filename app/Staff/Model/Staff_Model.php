@@ -223,5 +223,84 @@ class Database{
             return false;
         }
     }
+
+    public function getAllMedicines()
+    {
+        $sql = "SELECT id, name, price, stock FROM medicines ORDER BY id";
+        $result = $this->conn->query($sql);
+        $rows = [];
+        while ($row = $result->fetch_assoc()) {
+            $rows[] = $row;
+        }
+        return $rows;
+    }
+
+    public function getMedicineById($id)
+    {
+        $sql = "SELECT id, name, price, stock FROM medicines WHERE id = ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("i", $id);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        $med = $result->fetch_assoc();
+        $stmt->close();
+        return $med;
+    }
+
+    public function sellMedicine($medicineId, $quantity, $staffId)
+    {
+        $this->conn->begin_transaction();
+        try {
+            $med = $this->getMedicineById($medicineId);
+            if (!$med || $quantity <= 0 || $med["stock"] < $quantity) {
+                $this->conn->rollback();
+                return false;
+            }
+
+            $totalPrice = $med["price"] * $quantity;
+
+            $sql1 = "INSERT INTO sellmedicine (medicine_id, medicine_name, price, quantity, total_price, staff_id)
+                     VALUES (?, ?, ?, ?, ?, ?)";
+            $stmt = $this->conn->prepare($sql1);
+            $stmt->bind_param("isdidi", $med["id"], $med["name"], $med["price"], $quantity, $totalPrice, $staffId);
+            $stmt->execute();
+            $stmt->close();
+
+            $sql2 = "UPDATE medicines SET stock = stock - ? WHERE id = ?";
+            $stmt = $this->conn->prepare($sql2);
+            $stmt->bind_param("ii", $quantity, $medicineId);
+            $stmt->execute();
+            $stmt->close();
+
+            $this->conn->commit();
+            return true;
+        } catch (Exception $e) {
+            $this->conn->rollback();
+            return false;
+        }
+    }
+
+    public function getAllSales()
+    {
+        $sql = "SELECT id, medicine_id, medicine_name, price, quantity, total_price, staff_id, sold_at
+                FROM sellmedicine
+                ORDER BY id DESC";
+        $result = $this->conn->query($sql);
+        $rows = [];
+        while ($row = $result->fetch_assoc()) {
+            $rows[] = $row;
+        }
+        return $rows;
+    }
+
+    public function deleteSale($saleId)
+    {
+        $sql = "DELETE FROM sellmedicine WHERE id = ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("i", $saleId);
+        $ok = $stmt->execute();
+        $stmt->close();
+        return $ok;
+    }
 }
 ?>
