@@ -139,15 +139,13 @@ include "../../controllers/RegistrationController.php";
                 <table>
                     <tr>
                         <td> <label for="username"> Username: </label> </td>
-                        <td> <input type="text" name="username" id="username" for="username" placeholder="Enter username" value="<?php echo htmlspecialchars($UserName); ?>">
+                        <td> <input type="text" name="username"id="username"placeholder="Enter username"value="<?php echo htmlspecialchars($UserName); ?>"oninput="checkUser()">
 
                         <span class="error">
-                            <?php echo $UserNameError; ?>
+                           <?php echo $UserNameError; ?>
                         </span>
 
-
-                        
-                         <p id="usernameError" class="Errors"></p>
+                        <span id="userresponse" class="error"></span>
                         </td>
                     </tr>
                     <tr>
