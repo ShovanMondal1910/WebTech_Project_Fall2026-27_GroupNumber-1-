@@ -32,8 +32,6 @@ function validatePassword($Password)
         }
     return "";
 }
-
-// ---------------- LOGIN ----------------
 if(($Page ?? "") == "login")
     {
         $UserName = "";
