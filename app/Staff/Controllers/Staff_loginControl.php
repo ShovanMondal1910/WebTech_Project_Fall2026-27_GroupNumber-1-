@@ -101,8 +101,4 @@ if(($Page ?? "") == "login")
                     }
             }
     }
-
-// ---------------- REGISTRATION ----------------
-// Staff_Registration.php e $Page = "registration"; dile ekhane
-// if(($Page ?? "") == "registration") { ... } block likhte hobe
 ?>
