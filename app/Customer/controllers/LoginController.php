@@ -48,7 +48,6 @@ $UserNameError = $PasswordError = "";
 $Message = "";
 $Remember = false;
 
-//check that remember selected or not
 if(isset($_COOKIE["remember_user"]))
 {
     $UserName = $_COOKIE["remember_user"];
