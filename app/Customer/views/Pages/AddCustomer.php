@@ -16,7 +16,7 @@ include "../../controllers/RegistrationController.php";
         <br>
 
         <h1>Customer Registration Page </h1>
-        <form method="post" action="" enctype="multipart/form-data">
+        <form method="post" action="" >
         
 
             <fieldset>
@@ -90,9 +90,7 @@ include "../../controllers/RegistrationController.php";
                     <td> <label for="PatientDoc"> Medical History : </label></td>
                     <td> <input type ="file" name ="file" id="medicaldoc" for="medicaldoc"accept=".pdf,.jpg,.jpeg,.png"> 
 
-                    <span class="error">
-                        <?php echo $FileError; ?>
-                    </span>
+                   
 
                     
                     <p id="fileError" class="Errors"></p>
