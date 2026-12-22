@@ -60,9 +60,7 @@ include __DIR__ . "/../controllers/update_doctor_controller.php";
                 <tr>
                     <td><label for="consultationFee">Consultation Fee (Tk) :</label></td>
                     <td>
-                        <input type="number" name="consultationFee" id="consultationFee"
-                            value=""
-                            placeholder="Enter Consultation Fee (e.g., 800)" min="0">
+                        <input type="number" name="consultationFee" id="consultationFee" value="" placeholder="Enter Consultation Fee (e.g., 800)" min="0">
                         <p id="FeeError" class="Errors"><?php echo htmlspecialchars($FeeError); ?></p>
                     </td>
                 </tr>
