@@ -41,6 +41,16 @@ if(($Page ?? "") == "login")
         $LoginError = "";
         $Remember = false;
 
+        $ShowForgotForm = false;
+        $ForgotUserName = "";
+        $ForgotEmail = "";
+        $ForgotUserNameError = "";
+        $ForgotEmailError = "";
+        $NewPasswordError = "";
+        $ConfirmPasswordError = "";
+        $ForgotFormError = "";
+        $ForgotSuccessMessage = "";
+
         if(isset($_COOKIE["remember_user"]))
             {
                 $UserName = $_COOKIE["remember_user"];
@@ -49,6 +59,53 @@ if(($Page ?? "") == "login")
 
         if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
             {
+                if(($_POST["action"] ?? "") === "forgot_password")
+                    {
+                        $ShowForgotForm = true;
+                        $ForgotUserName = trim($_POST["forgot_username"] ?? "");
+                        $ForgotEmail = trim($_POST["forgot_email"] ?? "");
+                        $NewPassword = $_POST["new_password"] ?? "";
+                        $ConfirmPassword = $_POST["confirm_password"] ?? "";
+
+                        $ForgotUserNameError = validateUserName($ForgotUserName);
+
+                        if($ForgotEmail === "")
+                            {
+                                $ForgotEmailError = "Email Is Required";
+                            }
+                        elseif(!filter_var($ForgotEmail, FILTER_VALIDATE_EMAIL))
+                            {
+                                $ForgotEmailError = "Invalid Email Format";
+                            }
+
+                        $NewPasswordError = validatePassword($NewPassword);
+
+                        if($ConfirmPassword === "")
+                            {
+                                $ConfirmPasswordError = "Please confirm your password";
+                            }
+                        elseif($NewPassword !== $ConfirmPassword)
+                            {
+                                $ConfirmPasswordError = "Passwords do not match";
+                            }
+
+                        if($ForgotUserNameError === "" && $ForgotEmailError === "" && $NewPasswordError === "" && $ConfirmPasswordError === "")
+                            {
+                                $db = new Database();
+                                if($db->resetStaffPassword($ForgotUserName, $ForgotEmail, $NewPassword))
+                                    {
+                                        $ForgotSuccessMessage = "Password reset successful! You can now login with your new password.";
+                                        $ForgotUserName = "";
+                                        $ForgotEmail = "";
+                                    }
+                                else
+                                    {
+                                        $ForgotFormError = "No staff account found with that username and email";
+                                    }
+                            }
+                    }
+                else
+                    {
                 $UserName = trim($_POST["username"] ?? "");
                 $Password = $_POST["password"] ?? "";
                 $Remember = isset($_POST["remember"]);
@@ -96,6 +153,7 @@ if(($Page ?? "") == "login")
                             {
                                 $LoginError = "Invalid Username or Password";
                             }
+                    }
                     }
             }
     }
