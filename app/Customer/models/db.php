@@ -114,21 +114,25 @@ class Database{
         }
         $stmt->close();
         return $success;
-
-
-
+        
     }
-       
 
-   
-
-
-
-
-
-
-
+    public function deleteCustomerByPhone($phone)
+    {
+        $sql = "DELETE FROM customers WHERE phone = ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("s", $phone);
+        try
+        {
+            $success = $stmt->execute();
+        }
+        catch (mysqli_sql_exception $e)
+        {
+            $stmt->close();
+            return false;
+        }
+        $stmt->close();
+        return $success;
+    }
 }
-
-
 ?>
