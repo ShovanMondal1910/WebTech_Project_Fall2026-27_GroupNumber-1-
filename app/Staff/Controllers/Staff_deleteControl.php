@@ -11,7 +11,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $db->deleteStaff($deleteId);
         }
     }
-    header("Location: Delete_Staff.php"); // Post / Redirect / Get
+    header("Location: Delete_Staff.php"); 
     exit;
 }
 
