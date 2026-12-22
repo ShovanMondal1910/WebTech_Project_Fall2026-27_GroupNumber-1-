@@ -160,7 +160,7 @@ function validatePassword($Password)
     return "";
 }
 
-// File ta uploads folder e save kore, path return kore
+
 function uploadFile()
 {
     $UploadDir = __DIR__ . "/../uploads/";
@@ -187,9 +187,33 @@ $DOB = $Gender = $Address = $Citizen = "";
 $NameError = $PhoneError = $EmailError = $UserNameError = $PasswordError = "";
 $DOBError = $GenderError = $AddressError = $CitizenError = $FileError = "";
 
+if(isset($_POST["checkUser"]))
+{
+    $UserName = trim($_POST["username"] ?? "");
+
+    $UserNameError = validateUserName($UserName);
+
+    if($UserNameError == "")
+    {
+        $db = new Database();
+
+        if($db->userExist($UserName, ""))
+        {
+            $UserNameError = "Username Exist";
+        }
+    }
+
+    echo $UserNameError == ""
+        ? "<span class='success'>Username Available</span>"
+        : $UserNameError;
+
+    exit();
+}
+
+
 if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
 {
-    // Collect Form Data
+    
     $CustomerName = trim($_POST["CustomerName"] ?? "");
     $DOB = trim($_POST["DOB"] ?? "");
     $Gender = $_POST["gender"] ?? "";
@@ -240,7 +264,7 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
                     }
                 else
                     {
-                        // Database e save na hole upload kora file ta muche dao
+                        
                         unlink(__DIR__ . "/../" . $FilePath);
                         $UserNameError = "Registration Failed, try again";
                     }
