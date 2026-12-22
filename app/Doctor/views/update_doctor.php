@@ -52,9 +52,7 @@ include __DIR__ . "/../controllers/update_doctor_controller.php";
                 <tr>
                     <td><label for="email">Email Address :</label></td>
                     <td>
-                        <input type="email" name="email" id="email"
-                            value=""
-                            placeholder="Enter Email Address">
+                        <input type="email" name="email" id="email" value="" placeholder="Enter Email Address">
                         <p id="EmailError" class="Errors"><?php echo htmlspecialchars($EmailError); ?></p>
                     </td>
                 </tr>
