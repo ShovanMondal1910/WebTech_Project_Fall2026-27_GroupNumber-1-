@@ -74,6 +74,20 @@ class Database{
         return $customer ?: null;
     }
 
+    public function phoneexists($phone)
+    {
+       $sql="SELECT id FROM customers WHERE phone = ? LIMIT 1";
+       $stmt=$this->conn->prepare($sql);
+       $stmt->bind_param("s",$phone);
+       $stmt->execute();
+       $stmt->store_result();
+       $exist=$stmt->num_rows.0;
+       $stmt->close();
+       return $exist;
+    }
+
+    
+
 
 }
 
