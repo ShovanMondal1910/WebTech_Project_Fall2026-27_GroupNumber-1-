@@ -26,15 +26,12 @@ function validatePassword($Password)
         {
             return "Password Must be at least 8 characters";
         }
-    // Requires: 8+ chars, 1 uppercase, 1 lowercase, 1 number, 1 special char
     if(!preg_match("/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$/", $Password))
         {
             return "Password must contain an uppercase letter, a lowercase letter, a number and a special character";
         }
     return "";
 }
-
-// ---------------- LOGIN ----------------
 if(($Page ?? "") == "login")
     {
         $UserName = "";
@@ -63,12 +60,10 @@ if(($Page ?? "") == "login")
                     {
                         $db = new Database();
 
-                        // 1) users table e username + password milche kina
                         $User = $db->loginUser($UserName, $Password);
 
                         if($User)
                             {
-                                // 2) user ta staff kina (stuff table e row ache kina)
                                 $Staff = $db->getStaff($User["id"]);
 
                                 if($Staff)
@@ -104,8 +99,4 @@ if(($Page ?? "") == "login")
                     }
             }
     }
-
-// ---------------- REGISTRATION ----------------
-// Staff_Registration.php e $Page = "registration"; dile ekhane
-// if(($Page ?? "") == "registration") { ... } block likhte hobe
 ?>

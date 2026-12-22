@@ -1,31 +1,17 @@
-let medicineList = [
-    { id: "1", name: "Napa 500mg", price: 2, stock: 200 },
-    { id: "2", name: "Seclo 20mg", price: 7, stock: 120 },
-    { id: "3", name: "Fexo 120mg", price: 8, stock: 90 },
-    { id: "4", name: "Ace Plus", price: 3, stock: 150 },
-    { id: "5", name: "Maxpro 20mg", price: 8, stock: 60 },
-    { id: "6", name: "Ciprocin 500mg", price: 15, stock: 40 }
-];
-
 let totalCounted = false;
 
 function find_medicine(id) {
-    for (let i = 0; i < medicineList.length; i++) {
-        if (medicineList[i].id === id) {
-            return medicineList[i];
-        }
-    }
-    return null;
-}
-function fill_medicine_list() {
     let select = document.getElementById("medicine");
-
-    for (let i = 0; i < medicineList.length; i++) {
-        let option = document.createElement("option");
-        option.value = medicineList[i].id;
-        option.text = medicineList[i].name;
-        select.appendChild(option);
+    let opt = select.options[select.selectedIndex];
+    if (!opt || opt.value === "blank") {
+        return null;
     }
+    return {
+        id: opt.value,
+        name: opt.text,
+        price: Number(opt.getAttribute("data-price")),
+        stock: Number(opt.getAttribute("data-stock"))
+    };
 }
 
 function show_medicine_details() {
@@ -145,8 +131,6 @@ function print_bill() {
 document.addEventListener("DOMContentLoaded", function () {
     let form = document.getElementById("sellForm");
 
-    fill_medicine_list();
-
     document.getElementById("medicine").addEventListener("change", function () {
         show_medicine_details();
         clear_total();
@@ -163,8 +147,14 @@ document.addEventListener("DOMContentLoaded", function () {
     document.getElementById("countTotal").addEventListener("click", count_total);
 
     form.addEventListener("submit", function (event) {
-        event.preventDefault();
-        print_bill();
+        let message = document.getElementById("BillMessage");
+        let medicine = find_medicine(document.getElementById("medicine").value);
+
+        if (medicine === null || totalCounted === false) {
+            event.preventDefault();
+            message.className = "";
+            message.innerHTML = "Select medicine and count total for print bill";
+        }
     });
 
     form.addEventListener("reset", function () {

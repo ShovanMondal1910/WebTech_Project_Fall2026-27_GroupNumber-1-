@@ -21,7 +21,7 @@
                 <a href="cart.html">My Cart</a>
                 <a href="orders.html">My Orders</a>
                 <a href="profile.html">MyProfile</a>
-                <a href="logout.html">Logout</a>
+                <a href="../../controllers/LogoutController.php">Logout</a>
             </nav>
         </header>
 

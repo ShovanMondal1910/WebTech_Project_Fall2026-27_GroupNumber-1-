@@ -9,11 +9,11 @@ include __DIR__ . "/../../Controllers/Staff_regControl.php";
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Staff Registration</title>
-    <link rel="stylesheet" href="../Design/Staff_Registration.css">
+    <link rel="stylesheet" href="../Design/StaffDesign.css">
     <script src="../JS/checkUser.js"></script>
 </head>
 
-<body>
+<body class="staff-register">
 
     <a href="../../../index.php" target="_top">
         <button type="button" id="back">Home</button>

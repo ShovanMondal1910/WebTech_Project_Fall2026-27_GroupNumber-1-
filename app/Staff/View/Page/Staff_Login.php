@@ -9,10 +9,10 @@ include __DIR__ . "/../../Controllers/Staff_loginControl.php";
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Staff Login</title>
-    <link rel="stylesheet" href="../Design/Staff_Login.css">
+    <link rel="stylesheet" href="../Design/StaffDesign.css">
 </head>
 
-<body>
+<body class="staff-login">
 
     <a href="../../../index.php" target="_top">
         <button type="button" id="back">Home</button>
