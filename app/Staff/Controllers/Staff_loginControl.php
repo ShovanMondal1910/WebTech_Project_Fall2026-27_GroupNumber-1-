@@ -60,12 +60,10 @@ if(($Page ?? "") == "login")
                     {
                         $db = new Database();
 
-                        // 1) users table e username + password milche kina
                         $User = $db->loginUser($UserName, $Password);
 
                         if($User)
                             {
-                                // 2) user ta staff kina (stuff table e row ache kina)
                                 $Staff = $db->getStaff($User["id"]);
 
                                 if($Staff)
