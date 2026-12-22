@@ -130,50 +130,18 @@ class Database{
     }
 
     
-public function deleteCustomerById($id)
+public function deleteCustomerByUsername($UserName)
 {
-    $findSql = "SELECT id FROM customers WHERE id = ? LIMIT 1";
-    $findStmt = $this->conn->prepare($findSql);
-    $findStmt->bind_param("i", $id);
-    $findStmt->execute();
+    $sql = "DELETE FROM customers WHERE username = ?";
 
-    $result = $findStmt->get_result();
-    $row = $result ? $result->fetch_assoc() : null;
-    $findStmt->close();
+    $stmt = $this->conn->prepare($sql);
+    $stmt->bind_param("s", $UserName);
 
-    if (!$row)
-    {
-        return false;
-    }
+    $success = $stmt->execute();
 
-    $customerId = (int)$row["id"];
+    $stmt->close();
 
-    $this->conn->begin_transaction();
-
-    try
-    {
-        $customerStmt = $this->conn->prepare(
-            "DELETE FROM customers WHERE id = ?"
-        );
-
-        $customerStmt->bind_param("i", $customerId);
-        $success = $customerStmt->execute();
-        $customerStmt->close();
-
-        if ($success)
-        {
-            $this->conn->commit();
-            return true;
-        }
-    }
-    catch (mysqli_sql_exception $e)
-    {
-        $this->conn->rollback();
-        return false;
-    }
-
-    $this->conn->rollback();
-    return false;
+    return $success;
 }
 
 }
