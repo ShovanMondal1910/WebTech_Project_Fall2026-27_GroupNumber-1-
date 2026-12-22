@@ -107,6 +107,29 @@ class Database{
         return $staff;
     }
 
+    public function resetStaffPassword($username, $email, $newPassword)
+    {
+        $sql = "SELECT u.id FROM users u INNER JOIN staff s ON s.userId = u.id WHERE u.username = ? AND u.email = ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("ss", $username, $email);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        $user = $result->fetch_assoc();
+        $stmt->close();
+
+        if (!$user) {
+            return false;
+        }
+
+        $hashedPassword = password_hash($newPassword, PASSWORD_DEFAULT);
+        $updateSql = "UPDATE users SET password = ? WHERE id = ?";
+        $updateStmt = $this->conn->prepare($updateSql);
+        $updateStmt->bind_param("si", $hashedPassword, $user["id"]);
+        $ok = $updateStmt->execute();
+        $updateStmt->close();
+        return $ok;
+    }
+
     public function getAllStaff()
     {
         $sql = "SELECT s.stuffId, s.userId, s.name, s.dob, s.gender, s.phone,
