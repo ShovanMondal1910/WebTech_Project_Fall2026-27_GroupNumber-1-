@@ -184,5 +184,5 @@ include "../../controllers/RegistrationController.php";
             </div>
         </form>
     </body>
-    <script src="../js/CustomerValidation.js"></script>
+    <script src="../js/CheckUser.js"></script>
 </html>
