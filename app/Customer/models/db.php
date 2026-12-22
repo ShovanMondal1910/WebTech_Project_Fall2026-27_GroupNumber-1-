@@ -62,6 +62,18 @@ class Database{
         return null;
     }
 
+    public function getCustomerByPhone($phone)
+    {
+        $sql = "SELECT customer_name, dob, gender, phone,email, address, medical_doc, citizenship FROM customers WHERE phone = ? LIMIT 1";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("s",$phone);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        $customer = $result->fetch_assoc();
+        $stmt->close();
+        return $customer ?: null;
+    }
+
 
 }
 
