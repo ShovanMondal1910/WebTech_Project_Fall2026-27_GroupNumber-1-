@@ -9,7 +9,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["delete_id"])) {
     if ($deleteId > 0) {
         $db->deleteStaff($deleteId);
     }
-    header("Location: ViewAllStaffs.php"); // Post / Redirect / Get
+    header("Location: ViewAllStaffs.php"); 
     exit;
 }
 

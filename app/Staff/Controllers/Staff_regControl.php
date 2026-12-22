@@ -200,7 +200,6 @@ $UserNameError = $EmailError = $PasswordError = $ConfirmPasswordError = "";
 $LoginError = "";
 
 
-// ---------- AJAX Check (Name, Username, Email) ----------
 if(isset($_POST["checkName"]))
 {
     $Name = trim($_POST["name"] ?? "");
