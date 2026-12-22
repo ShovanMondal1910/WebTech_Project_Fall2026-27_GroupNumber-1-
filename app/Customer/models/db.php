@@ -74,6 +74,18 @@ class Database{
         return $customer ?: null;
     }
 
+    public function getCustomerByUsername($UserName)
+    {
+        $sql = "SELECT id, customer_name, dob, gender, phone, email, address, medical_doc, citizenship, username FROM customers WHERE username = ? LIMIT 1";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("s", $UserName);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        $customer = $result->fetch_assoc();
+        $stmt->close();
+        return $customer ?: null;
+    }
+
     public function phoneExists($phone)
     {
        $sql="SELECT id FROM customers WHERE phone = ? LIMIT 1";
