@@ -415,3 +415,66 @@ footer {
     color: #aaaaaa;
     border-top: 1px solid #555555;
 }
+/* ===== Dashboard Edit / Delete buttons (Reset button এর মতো look) ===== */
+/* ===== Dashboard table ===== */
+table[border="1"] th,
+table[border="1"] td {
+    text-align: center;
+    vertical-align: middle;
+}
+
+table[border="1"] td:first-child {
+    width: auto;
+    font-weight: normal;
+    white-space: normal;
+}
+
+table[border="1"] td.action-cell {
+    white-space: nowrap;
+}
+
+/* ===== Dashboard Edit / Delete buttons ===== */
+.action-link,
+.action-btn {
+    display: inline-block;
+    box-sizing: border-box;
+    padding: 8px 16px;
+    margin: 2px 4px 2px 0;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    font-size: 0.9rem;
+    font-weight: bold;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    color: #ffffff;
+    background: #111111;
+    border: 2px solid #111111;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, transform 0.1s, box-shadow 0.2s;
+}
+
+.action-link:hover,
+.action-btn:hover {
+    background: skyblue;
+    color: #111111;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+}
+
+.action-link:active,
+.action-btn:active {
+    transform: translateY(1px);
+}
+
+.action-link:focus-visible,
+.action-btn:focus-visible {
+    outline: 3px solid blue;
+    outline-offset: 2px;
+}
+
+.success {
+    display: block;
+    color: green;
+    font-size: 15px;
+    font-weight: bold;
+}

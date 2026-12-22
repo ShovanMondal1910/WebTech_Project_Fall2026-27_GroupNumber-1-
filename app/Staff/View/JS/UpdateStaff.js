@@ -1,9 +1,3 @@
-let stuffList = [
-    { id: "1", name: "Rahim Uddin", dob: "1998-04-12", gender: "Male", phone: "01700000000", department: "Pharmacy", designation: "Pharmacist", shift: ["Morning"], salary: "30000" },
-    { id: "2", name: "Karim Hossain", dob: "2000-08-25", gender: "Male", phone: "01800000000", department: "Sales", designation: "Assistant", shift: ["Evening", "Night"], salary: "18000" },
-    { id: "3", name: "Nusrat Jahan", dob: "1999-01-30", gender: "Female", phone: "01900000000", department: "Inventory", designation: "Technician", shift: ["Morning", "Afternoon"], salary: "22000" }
-];
-
 function validate_search() {
     let search = document.getElementById("search").value.trim();
     let error = document.getElementById("SearchError");
@@ -195,7 +189,7 @@ function validate_designation() {
 }
 
 function validate_shift() {
-    let shifts = document.querySelectorAll('input[name="shift"]');
+    let shifts = document.querySelectorAll('input[name="shift[]"]');
     let error = document.getElementById("ShiftError");
     let count = 0;
 
@@ -237,15 +231,10 @@ function validate_salary() {
 function collect_data() {
     let a = validate_stuffid();
     let b = validate_name();
-    let c = validate_dob();
-    let d = validate_gender();
-    let e = validate_phone();
-    let f = validate_department();
-    let g = validate_designation();
-    let h = validate_shift();
-    let i = validate_salary();
+    let c = validate_phone();
+    let d = validate_shift();
 
-    return a && b && c && d && e && f && g && h && i;
+    return a && b && c && d;
 }
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -253,26 +242,14 @@ document.addEventListener("DOMContentLoaded", function () {
     let updateForm = document.getElementById("updateForm");
 
     searchForm.addEventListener("submit", function (event) {
-        event.preventDefault();
-
-        if (validate_search()) {
-            let stuff = find_stuff();
-
-            if (stuff === null) {
-                document.getElementById("SearchError").innerHTML = "No stuff found";
-            }
-            else {
-                fill_form(stuff);
-                clear_update_messages();
-            }
+        if (!validate_search()) {
+            event.preventDefault();
         }
     });
 
     updateForm.addEventListener("submit", function (event) {
-        event.preventDefault();
-
-        if (collect_data()) {
-            alert("Stuff update data is valid");
+        if (!collect_data()) {
+            event.preventDefault();
         }
     });
 

@@ -9,19 +9,12 @@ function collect_doctor_data() {
     let validSpecialization = validateSpecialization();
     let validQualification = validateQualification();
     let validDesignation = validateDesignation();
-    let validDays = validateVisitingDays();
     let validHours = validateVisitingHours();
     let validFee = validateFee();
     let validUsername = validateUsername();
     let validPassword = validatePassword();
-    return validName && validDOB && validGender && validPhone && validEmail &&
-           validAddress && validLicense && validSpecialization && validQualification &&
-           validDesignation && validDays && validHours && validFee &&
-           validUsername && validPassword;
-}
-
-function validateDoctorForm() {
-    return collect_doctor_data();
+    
+    return validName && validDOB && validGender && validPhone && validEmail && validAddress && validLicense && validSpecialization && validQualification && validDesignation && validHours && validFee && validUsername && validPassword;
 }
 
 function validateDoctorName() {
@@ -181,28 +174,6 @@ function validateDesignation() {
     }
 }
 
-function validateVisitingDays() {
-    let days = document.querySelectorAll('input[name="visitingDays[]"]');
-    let Error = document.getElementById("VisitingDaysError");
-    let hasDay = false;
-
-    for (let i = 0; i < days.length; i++) {
-        if (days[i].checked) {
-            hasDay = true;
-            break;
-        }
-    }
-
-    if (!hasDay) {
-        Error.innerHTML = "Please select visiting days";
-        return false;
-    }
-    else {
-        Error.innerHTML = "";
-        return true;
-    }
-}
-
 function validateVisitingHours() {
     let hours = document.getElementById("visitingHours").value;
     let Error = document.getElementById("VisitingHoursError");
@@ -265,21 +236,5 @@ function validatePassword() {
         Error.innerHTML = "";
         return true;
     }
-}
-
-function reset_doctor_form() {
-    let form = document.getElementById("doctorForm");
-
-    form.querySelectorAll("input:not([type='submit']):not([type='reset']):not([type='radio']):not([type='checkbox']), textarea")
-        .forEach(el => el.value = "");
-
-    form.querySelectorAll("select").forEach(el => el.selectedIndex = 0);
-
-    form.querySelectorAll("input[type='radio'], input[type='checkbox']")
-        .forEach(el => el.checked = false);
-
-    form.querySelectorAll(".Errors").forEach(el => el.innerHTML = "");
-
-    return false;
 }
 

@@ -1,3 +1,6 @@
+<?php
+require_once __DIR__ . "/../../Controllers/WelcomeControl.php";
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -5,13 +8,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Staff Welcome</title>
-    <link rel="stylesheet" href="../Design/Staff_Welcome.css">
+    <link rel="stylesheet" href="../Design/StaffDesign.css">
     <script src="../JS/Staff_Welcome.js" defer></script>
 </head>
 
-<body>
+<body class="staff-welcome">
 
-    <img src="../../design/images/logo.png" id="logo" alt="Logo">
+    <img src="../images/logo.png" id="logo" alt="Logo">
     <br>
     <h1>Welcome to Staff Panel</h1>
     <h2 id="greeting"></h2>
@@ -42,21 +45,15 @@
             </a>
         </div>
 
-        <div class="staff-card">
-            <h3>Update Staff</h3>
-            <p>Edit staff information</p>
-            <a href="UpdateStaff.php">
-                <button type="button" class="card-btn">Open</button>
-            </a>
-        </div>
-
     </div>
     
     <div class="bottom-buttons">
-        <a href="../../index.php" target="_top">
+        <a href="../../../index.php" target="_top">
             <button type="button" id="home">Back to Home</button>
         </a>
-        <button type="button" id="logout">Logout</button>
+        <a href="../../Controllers/logout.php">
+            <button type="button" id="logout">Logout</button>
+        </a>
     </div>
 
 </body>

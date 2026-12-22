@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . "/../Model/admindb.php";
+require_once __DIR__ . "/../Model/db.php";
 
 function validateFullName($FullName)
 {
@@ -153,6 +153,46 @@ $DesignationError = $ManageError = "";
 $UserNameError = $EmailError = $PasswordError = "";
 $Success = "";
 
+if(isset($_POST["checkName"]))
+    {
+        $FullName = trim($_POST["FullName"] ?? "");
+        $FullNameError = validateFullName($FullName);
+        echo $FullNameError == "" ? "<span class='ok'>Valid Name</span>" : "<span class='error'>" . htmlspecialchars($FullNameError) . "</span>";
+        exit();
+    }
+
+if(isset($_POST["checkUser"]))
+    {
+        $UserName = trim($_POST["username"] ?? "");
+        $UserNameError = validateUserName($UserName);
+        if($UserNameError == "")
+            {
+                $db = new AdminDatabase();
+                if($db->adminExist($UserName, ""))
+                    {
+                        $UserNameError = "UserName Exist";
+                    }
+            }
+        echo $UserNameError == "" ? "<span class='ok'>User Name Available</span>" : "<span class='error'>" . htmlspecialchars($UserNameError) . "</span>";
+        exit();
+    }
+
+if(isset($_POST["checkEmail"]))
+    {
+        $Email = trim($_POST["email"] ?? "");
+        $EmailError = validateEmail($Email);
+        if($EmailError == "")
+            {
+                $db = new AdminDatabase();
+                if($db->emailExist($Email))
+                    {
+                        $EmailError = "Email Already Exist";
+                    }
+            }
+        echo $EmailError == "" ? "<span class='ok'>Email Available</span>" : "<span class='error'>" . htmlspecialchars($EmailError) . "</span>";
+        exit();
+    }
+
 
 if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
     {
@@ -180,12 +220,20 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
 
         if($FullNameError == "" && $DOBError == "" && $GenderError == "" && $PhoneError == "" && $AddressError == "" && $DesignationError == "" && $ManageError == "" && $UserNameError == "" && $EmailError == "" && $PasswordError == "")
             {
+                $Phone = preg_replace("/^(\+88|88)/", "", $Phone);
+
                 $db = new AdminDatabase();
+
                 if($db->adminExist($UserName, $Email))
                     {
                         $UserNameError = "UserName or Email Already Exist";
                     }
-                  else if($db->createAdmin($FullName, $DOB, $Gender, $Phone, $Address, $Designation, implode(", ", $Manage), $UserName, $Email, $Password))                    {
+                else if($db->phoneExist($Phone))
+                    {
+                        $PhoneError = "This phone number is already registered";
+                    }
+                else if($db->createAdmin($FullName, $DOB, $Gender, $Phone, $Address, $Designation, implode(", ", $Manage), $UserName, $Email, $Password))
+                    {
                         header("Location: adminlogin.php");
                         exit();
                     }

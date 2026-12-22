@@ -3,11 +3,11 @@ require_once __DIR__ . "/../Model/Staff_Model.php";
 
 session_start();
 
-// ---------- allowed list ----------
+
 $DesignationList = array("Receptionist", "Nurse", "Guard", "Cleaner", "Technician", "Assistant", "Pharmacist", "Security Guard");
 $ShiftList = array("Morning", "Afternoon", "Evening", "Night");
 
-// ---------- validation functions ----------
+
 function validateName($Name)
 {
     if($Name == "")
@@ -165,7 +165,7 @@ function validatePassword($Password)
     {
         return "Password Must be at least 8 characters";
     }
-    // Requires: 8+ chars, 1 uppercase, 1 lowercase, 1 number, 1 special char (Strong@S123)
+    
     if(!preg_match("/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$/", $Password))
     {
         return "Password must contain an uppercase letter, a lowercase letter, a number and a special character";
@@ -186,8 +186,7 @@ function validateConfirmPassword($Password, $ConfirmPassword)
     return "";
 }
 
-// ---------- variables (duto page ei eksathe use kore) ----------
-// view page theke $Page = "login" ba "register" set kora thake
+
 $Page = $Page ?? "";
 
 $Name = $Dob = $Gender = $Phone = "";
@@ -201,7 +200,47 @@ $UserNameError = $EmailError = $PasswordError = $ConfirmPasswordError = "";
 $LoginError = "";
 
 
-// ---------- Registration ----------
+if(isset($_POST["checkName"]))
+{
+    $Name = trim($_POST["name"] ?? "");
+    $NameError = validateName($Name);
+    echo $NameError == "" ? "<span class='ok'>Name Valid</span>" : "<span class='error'>" . $NameError . "</span>";
+    exit();
+}
+
+if(isset($_POST["checkUser"]))
+{
+    $UserName = trim($_POST["username"] ?? "");
+    $UserNameError = validateUserName($UserName);
+    if($UserNameError == "")
+    {
+        $db = new Database();
+        if($db->usernameExist($UserName))
+        {
+            $UserNameError = "UserName Exist";
+        }
+    }
+    echo $UserNameError == "" ? "<span class='ok'>User Name Available</span>" : "<span class='error'>" . $UserNameError . "</span>";
+    exit();
+}
+
+if(isset($_POST["checkEmail"]))
+{
+    $Email = trim($_POST["email"] ?? "");
+    $EmailError = validateEmail($Email);
+    if($EmailError == "")
+    {
+        $db = new Database();
+        if($db->emailExist($Email))
+        {
+            $EmailError = "Email Exist";
+        }
+    }
+    echo $EmailError == "" ? "<span class='ok'>Email Available</span>" : "<span class='error'>" . $EmailError . "</span>";
+    exit();
+}
+
+
 if($Page == "register" && ($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
 {
     $Name = trim($_POST["name"] ?? "");
@@ -264,14 +303,11 @@ if($Page == "register" && ($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
     }
 }
 
-
-// ---------- Login ----------
 if($Page == "login" && ($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
 {
     $UserName = trim($_POST["username"] ?? "");
     $Password = $_POST["password"] ?? "";
 
-    // login e shudhu empty kina check (full rule check korle policy leak hoy)
     if($UserName == "")
     {
         $UserNameError = "Username Is Required";
@@ -292,7 +328,7 @@ if($Page == "login" && ($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
             if($Staff)
             {
                 session_regenerate_id(true);
-                $_SESSION["loged_in"] = true;
+                $_SESSION["staff_logged_in"] = true;
                 $_SESSION["user_id"] = $User["id"];
                 $_SESSION["stuff_id"] = $Staff["stuffId"];
                 $_SESSION["username"] = $User["username"];

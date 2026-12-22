@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . "/../Model/admindb.php";
+require_once __DIR__ . "/../Model/db.php";
 
 session_start();
 
@@ -64,6 +64,7 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
                     {
                         session_regenerate_id(true);
                         $_SESSION["admin_logged_in"] = true;
+                        $_SESSION["admin_id"]        = $Admin["adminId"];
                         $_SESSION["admin_username"]  = $Admin["username"];
                         $_SESSION["admin_name"]      = $Admin["name"];
                         $_SESSION["admin_role"]      = $Admin["designation"];

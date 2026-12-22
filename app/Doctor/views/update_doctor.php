@@ -1,5 +1,5 @@
 <?php
-include __DIR__ . "/../controllers/auth_check.php";
+include __DIR__ . "/../controllers/update_doctor_controller.php";
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -9,22 +9,28 @@ include __DIR__ . "/../controllers/auth_check.php";
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Update Doctor</title>
     <link rel="stylesheet" href="../views/css/doctor.css">
-    <script src="../views/js/update_doctor_validation.js" defer></script>
+    <script src="../views/js/update_doctor_validation.js?v=4" defer></script>
 </head>
 
 <body>
     <h1>Update Doctor</h1>
-    <form id="doctorForm" action="" method="post" onsubmit="return collect_doctor_data()">
 
+    <?php if ($SuccessMessage !== ""): ?>
+        <p class="ok" style="font-weight: bold;"><?php echo htmlspecialchars($SuccessMessage); ?></p>
+    <?php endif; ?>
+
+    <form id="doctorForm" action="" method="post" onsubmit="return collect_doctor_data()" novalidate>
         <fieldset>
             <legend>Search Doctor</legend>
             <table>
                 <tr>
-                    <td><label for="doctorID">Doctor ID :</label></td>
+                    <td><label for="searchPhone">Phone Number :</label></td>
                     <td>
-                        <input type="text" name="doctorID" id="doctorID" class="doctorID"
-                            placeholder="Enter DoctorID for search a doctor ">
-                        <p id="DoctorIDError" class="Errors"></p>
+                        <input type="text" name="searchPhone" id="searchPhone"
+                            value="<?php echo htmlspecialchars($SearchPhone); ?>"
+                            placeholder="Enter Phone Number (e.g., 017xxxxxxxx)">
+                        <p id="SearchPhoneError" class="Errors"><?php echo htmlspecialchars($SearchPhoneError); ?></p>
+                        <p id="SearchStatus" class="ok"></p>
                     </td>
                     <td>
                         <input type="button" id="searchBtn" name="searchBtn" value="Search" onclick="search_doctor()">
@@ -32,155 +38,38 @@ include __DIR__ . "/../controllers/auth_check.php";
                 </tr>
             </table>
         </fieldset>
+        <br>
 
         <fieldset>
-            <legend>Doctor Personal Information</legend>
+            <legend>Update Information</legend>
             <table>
-                <tr>
-                    <td><label for="doctorName">Doctor Name :</label></td>
-                    <td>
-                        <input type="text" name="doctorName" id="doctorName" placeholder="Enter Doctor Full Name"
-                            readonly>
-                        <p id="DoctorNameError" class="Errors"></p>
-                    </td>
-                </tr>
-
-                <tr>
-                    <td><label for="dob">Date of Birth :</label></td>
-                    <td>
-                        <input type="date" name="dob" id="dob" readonly>
-                        <p id="DobError" class="Errors"></p>
-                    </td>
-                </tr>
-
-                <tr>
-                    <td><label>Gender :</label></td>
-                    <td>
-                        <input type="radio" name="gender" id="Male" value="Male"> Male
-                        <input type="radio" name="gender" id="Female" value="Female"> Female
-                        <input type="radio" name="gender" id="Other" value="Other"> Other
-                        <p id="GenderError" class="Errors"></p>
-                    </td>
-                </tr>
-
                 <tr>
                     <td><label for="phone">Phone :</label></td>
                     <td>
                         <input type="text" name="phone" id="phone"
+                            value=""
                             placeholder="Enter Contact Number (e.g., 017xxxxxxxx)">
-                        <p id="PhoneError" class="Errors"></p>
+                        <p id="PhoneError" class="Errors"><?php echo htmlspecialchars($PhoneError); ?></p>
                     </td>
                 </tr>
 
                 <tr>
                     <td><label for="email">Email Address :</label></td>
                     <td>
-                        <input type="email" name="email" id="email" placeholder="Enter Email Address">
-                        <p id="EmailError" class="Errors"></p>
+                        <input type="email" name="email" id="email"
+                            value=""
+                            placeholder="Enter Email Address">
+                        <p id="EmailError" class="Errors"><?php echo htmlspecialchars($EmailError); ?></p>
                     </td>
                 </tr>
 
                 <tr>
-                    <td><label for="address">Address :</label></td>
-                    <td>
-                        <textarea name="address" id="address" rows="4"
-                            placeholder="Enter Chamber or Residential Address"></textarea>
-                        <p id="AddressError" class="Errors"></p>
-                    </td>
-                </tr>
-            </table>
-        </fieldset>
-        <br>
-
-        <fieldset>
-            <legend>Professional Details</legend>
-            <table>
-                <tr>
-                    <td><label for="licenseNo">License No :</label></td>
-                    <td>
-                        <input type="text" name="licenseNo" id="licenseNo"
-                            placeholder="Enter Medical Registration / License No">
-                        <p id="LicenseError" class="Errors"></p>
-                    </td>
-                </tr>
-
-                <tr>
-                    <td><label for="specialization">Specialization :</label></td>
-                    <td>
-                        <select name="specialization" id="specialization">
-                            <option value="">Select Specialization</option>
-                            <option value="General Physician">General Physician / Medicine</option>
-                            <option value="Cardiology">Cardiology</option>
-                            <option value="Dermatology">Dermatology</option>
-                            <option value="Pediatrics">Pediatrics (Child Specialist)</option>
-                            <option value="Orthopedics">Orthopedics</option>
-                            <option value="Neurology">Neurology</option>
-                            <option value="Gynecology & Obstetrics">Gynecology & Obstetrics</option>
-                            <option value="ENT">ENT (Ear, Nose & Throat)</option>
-                            <option value="Ophthalmology">Ophthalmology (Eye)</option>
-                            <option value="Psychiatry">Psychiatry</option>
-                            <option value="Gastroenterology">Gastroenterology</option>
-                            <option value="Dentistry">Dentistry</option>
-                        </select>
-                        <p id="SpecializationError" class="Errors"></p>
-                    </td>
-                </tr>
-
-                <tr>
-                    <td><label for="qualification">Degrees :</label></td>
-                    <td>
-                        <input type="text" name="qualification" id="qualification"
-                            placeholder="e.g., MBBS, FCPS, MD, MS">
-                        <p id="QualificationError" class="Errors"></p>
-                    </td>
-                </tr>
-
-                <tr>
-                    <td><label for="designation">Designation :</label></td>
-                    <td>
-                        <select name="designation" id="designation">
-                            <option value="">Select Designation</option>
-                            <option value="Medical Officer">Medical Officer</option>
-                            <option value="Resident Physician">Resident Physician</option>
-                            <option value="Consultant">Consultant</option>
-                            <option value="Senior Consultant">Senior Consultant</option>
-                            <option value="Assistant Professor">Assistant Professor</option>
-                            <option value="Associate Professor">Associate Professor</option>
-                            <option value="Professor">Professor</option>
-                        </select>
-                        <p id="DesignationError" class="Errors"></p>
-                    </td>
-                </tr>
-
-                <tr>
-                    <td><label>Visiting Days :</label></td>
-                    <td>
-                        <input type="checkbox" name="visitingDays" id="sat" value="Saturday"> Sat
-                        <input type="checkbox" name="visitingDays" id="sun" value="Sunday"> Sun
-                        <input type="checkbox" name="visitingDays" id="mon" value="Monday"> Mon
-                        <input type="checkbox" name="visitingDays" id="tue" value="Tuesday"> Tue
-                        <input type="checkbox" name="visitingDays" id="wed" value="Wednesday"> Wed
-                        <input type="checkbox" name="visitingDays" id="thu" value="Thursday"> Thu
-                        <input type="checkbox" name="visitingDays" id="fri" value="Friday"> Fri
-                        <p id="VisitingDaysError" class="Errors"></p>
-                    </td>
-                </tr>
-
-                <tr>
-                    <td><label for="visitingHours">Visiting Hours :</label></td>
-                    <td>
-                        <input type="text" name="visitingHours" id="visitingHours"
-                            placeholder="e.g., 05:00 PM - 09:00 PM">
-                        <p id="VisitingHoursError" class="Errors"></p>
-                    </td>
-                </tr>
-
-                <tr>
-                    <td><label for="consultationFee">Consultation Fee (Tk):</label></td>
+                    <td><label for="consultationFee">Consultation Fee (Tk) :</label></td>
                     <td>
                         <input type="number" name="consultationFee" id="consultationFee"
+                            value=""
                             placeholder="Enter Consultation Fee (e.g., 800)" min="0">
-                        <p id="FeeError" class="Errors"></p>
+                        <p id="FeeError" class="Errors"><?php echo htmlspecialchars($FeeError); ?></p>
                     </td>
                 </tr>
             </table>
@@ -189,7 +78,7 @@ include __DIR__ . "/../controllers/auth_check.php";
 
         <div class="button-group">
             <input type="submit" id="submit" value="Update Doctor">
-            <input type="reset" id="reset" value="Reset">
+            <input type="reset" id="reset" value="Reset" onclick="return reset_update_form()">
         </div>
 
     </form>
