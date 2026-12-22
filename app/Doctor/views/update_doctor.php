@@ -44,9 +44,7 @@ include __DIR__ . "/../controllers/update_doctor_controller.php";
                 <tr>
                     <td><label for="phone">Phone :</label></td>
                     <td>
-                        <input type="text" name="phone" id="phone"
-                            value=""
-                            placeholder="Enter Contact Number (e.g., 017xxxxxxxx)">
+                        <input type="text" name="phone" id="phone" value="" placeholder="Enter Contact Number (e.g., 017xxxxxxxx)">
                         <p id="PhoneError" class="Errors"><?php echo htmlspecialchars($PhoneError); ?></p>
                     </td>
                 </tr>
