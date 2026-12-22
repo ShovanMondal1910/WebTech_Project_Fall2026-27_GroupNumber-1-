@@ -43,17 +43,17 @@ if (($_SERVER["REQUEST_METHOD"] ?? "") == "POST" && isset($_POST["searchCustomer
 
 if (($_SERVER["REQUEST_METHOD"] ?? "") == "POST" && isset($_POST["deleteCustomer"]))
 {
-    $CustomerId = trim($_POST["customerId"] ?? "");
+    $UserName = trim($_POST["username"] ?? "");
 
-    if ($CustomerId == "" || !ctype_digit($CustomerId))
+    if ($UserName == "")
     {
-        $UsernameError = "Invalid customer information.";
+        $UsernameError = "Username is required.";
     }
     else
     {
         $db = new Database();
 
-        if ($db->deleteCustomerById($CustomerId))
+        if ($db->deleteCustomerByUsername($UserName))
         {
             $SuccessMessage = "Customer deleted successfully.";
         }
