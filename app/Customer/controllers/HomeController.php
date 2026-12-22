@@ -4,6 +4,6 @@ session_start();
 session_unset();
 session_destroy();
 
-header("Location:CustomerLogin.php");
+header("Location: ../views/Pages/CustomerLogin.php");
 exit();
 ?>
