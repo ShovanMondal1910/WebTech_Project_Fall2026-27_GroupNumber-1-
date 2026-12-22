@@ -16,27 +16,13 @@
             </div>
 
             <nav>
-    <a href="Home.html" class="active">Home</a>
-    <a href="medicines.html">Medicines</a>
-    <a href="cart.html">My Cart</a>
-    <a href="orders.html">My Orders</a>
-
-    <div class="dropdown">
-        <button type="button" class="dropbtn" onclick="toggleCustomerMenu()">
-            Customer ▼
-        </button>
-
-        <div class="dropdown-content" id="customerMenu">
-            <a href="AddCustomer.php">Add Customer</a>
-            <a href="SearchCustomer.php">Search Customer</a>
-            <a href="ViewCustomers.php">View All Customers</a>
-            <a href="UpdateCustomer.php">Update Customer</a>
-            <a href="DeleteCustomer.php">Delete Customer</a>
-        </div>
-    </div>
-
-    <a href="../../controllers/LogoutController.php">Logout</a>
-</nav>
+                <a href="Home.html"  class="active">Home</a>
+                <a href="medicines.html">Medicines</a>
+                <a href="cart.html">My Cart</a>
+                <a href="orders.html">My Orders</a>
+                <a href="profile.html">MyProfile</a>
+                <a href="../../controllers/LogoutController.php">Logout</a>
+            </nav>
         </header>
 
         <div class ="welcome-section">
