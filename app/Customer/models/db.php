@@ -99,6 +99,25 @@ class Database{
     }
 
     public function updateCustomer($searchPhone, $phone, $email, $address)
+    {
+        $sql="UPDATE customers SET phone = ?, email = ?, address = ? WHERE phone = ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("ssss",$phone, $email, $address, $searchPhone);
+        try
+        {
+            $success=$stmt->execute();
+        }
+        catch(mysqli_sql_exception $e)
+        {
+            $stmt->close();
+            return false;
+        }
+        $stmt->close();
+        return $success;
+
+
+
+    }
        
 
    
