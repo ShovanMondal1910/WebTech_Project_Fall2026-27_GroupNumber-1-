@@ -25,9 +25,9 @@ class Database{
 
     public function userExist($UserName, $Email)
     {
-        $sql = "SELECT id FROM customers WHERE username = ? OR email = ?";
+        $sql = "SELECT id FROM customers WHERE username = ?";
         $stmt = $this->conn->prepare($sql);
-        $stmt->bind_param("ss", $UserName, $Email);
+        $stmt->bind_param("s", $UserName);
         $stmt->execute();
         $stmt->store_result();
         $exist = $stmt->num_rows > 0;
@@ -74,14 +74,14 @@ class Database{
         return $customer ?: null;
     }
 
-    public function phoneexists($phone)
+    public function phoneExists($phone)
     {
        $sql="SELECT id FROM customers WHERE phone = ? LIMIT 1";
        $stmt=$this->conn->prepare($sql);
        $stmt->bind_param("s",$phone);
        $stmt->execute();
        $stmt->store_result();
-       $exist=$stmt->num_rows()>0;
+       $exist=$stmt->num_rows >0;
        $stmt->close();
        return $exist;
     }
