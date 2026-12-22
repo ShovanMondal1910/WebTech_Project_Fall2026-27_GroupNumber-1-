@@ -86,7 +86,23 @@ class Database{
        return $exist;
     }
 
-    
+    public function emailExists($email)
+    {
+        $sql = "SELECT id FROM customers WHERE email = ? LIMIT 1";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("s", $email);
+        $stmt->execute();
+        $stmt->store_result();
+        $exist = $stmt->num_rows > 0;
+        $stmt->close();
+        return $exist;
+    }
+       
+
+   
+
+
+
 
 
 
