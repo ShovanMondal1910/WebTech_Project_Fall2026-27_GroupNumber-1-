@@ -16,11 +16,11 @@
             </div>
 
             <nav>
-                <a href="Home.html"  class="active">Home</a>
-                <a href="medicines.html">Medicines</a>
-                <a href="cart.html">My Cart</a>
-                <a href="orders.html">My Orders</a>
-                <a href="CustomerDashboard.html">Customer</a>
+                <a href="Home.php"  class="active">Home</a>
+                <a href="medicines.php">Medicines</a>
+                <a href="cart.php">My Cart</a>
+                <a href="orders.php">My Orders</a>
+                <a href="CustomerDashboard.php">Customer</a>
                 <a href="../../controllers/LogoutController.php">Logout</a>
             </nav>
         </header>
