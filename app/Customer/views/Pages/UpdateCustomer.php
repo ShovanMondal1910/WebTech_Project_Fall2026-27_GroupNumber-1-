@@ -1,3 +1,4 @@
+
 <?php
 include __DIR__ . "/../../controllers/UpdateCustomerController.php";
 ?>
@@ -8,11 +9,10 @@ include __DIR__ . "/../../controllers/UpdateCustomerController.php";
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Update Customer</title>
-    <script src="../js/UpdateController.js" defer></script>
 
     <link rel="stylesheet" href="../Design/UpdateCustomer.css">
+    <script src="../js/UpdateValidation.js" defer></script>
 </head>
 
 <body>
@@ -27,6 +27,8 @@ include __DIR__ . "/../../controllers/UpdateCustomerController.php";
 
     <form id="customerForm" action="" method="post"
         onsubmit="return collect_customer_data()" novalidate>
+
+        <input type="hidden" name="updateCustomer" value="1">
 
         <fieldset>
             <legend>Search Customer</legend>
@@ -68,7 +70,6 @@ include __DIR__ . "/../../controllers/UpdateCustomerController.php";
             <legend>Update Information</legend>
 
             <table>
-
                 <tr>
                     <td>
                         <label for="phone">Phone :</label>
@@ -120,7 +121,6 @@ include __DIR__ . "/../../controllers/UpdateCustomerController.php";
                         </p>
                     </td>
                 </tr>
-
             </table>
         </fieldset>
 

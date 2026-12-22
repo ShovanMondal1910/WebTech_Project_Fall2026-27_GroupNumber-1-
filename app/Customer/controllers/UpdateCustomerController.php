@@ -30,24 +30,29 @@ function validateAddress($Address)
 
 
 // Initialize Variables
-$SearchPhone = "";
+
+$SearchPhone      = "";
+$Phone            = "";
+$Email            = "";
+$Address          = "";
 
 $SearchPhoneError = "";
-$PhoneError = "";
-$EmailError = "";
-$AddressError = "";
+$PhoneError       = "";
+$EmailError       = "";
+$AddressError     = "";
 
-$SuccessMessage = "";
+$SuccessMessage   = "";
 
 
 // SEARCH CUSTOMER
+
 if (($_SERVER["REQUEST_METHOD"] ?? "") == "POST" && isset($_POST["searchCustomer"]))
 {
     $phone = trim($_POST["phone"] ?? "");
 
     $phoneErr = validatePhone($phone);
 
-    if ($phoneErr != "")
+    if ($phoneErr !== "")
     {
         echo "ERROR|" . $phoneErr;
         exit();
@@ -74,18 +79,18 @@ if (($_SERVER["REQUEST_METHOD"] ?? "") == "POST" && isset($_POST["searchCustomer
 
 
 // UPDATE CUSTOMER
-if (($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
+
+if (($_SERVER["REQUEST_METHOD"] ?? "") == "POST" && isset($_POST["updateCustomer"]))
 {
     $SearchPhone = trim($_POST["searchPhone"] ?? "");
-
-    $Phone = trim($_POST["phone"] ?? "");
-    $Email = trim($_POST["email"] ?? "");
-    $Address = trim($_POST["address"] ?? "");
+    $Phone       = trim($_POST["phone"] ?? "");
+    $Email       = trim($_POST["email"] ?? "");
+    $Address     = trim($_POST["address"] ?? "");
 
     $SearchPhoneError = validatePhone($SearchPhone);
-    $PhoneError = validatePhone($Phone);
-    $EmailError = validateEmail($Email);
-    $AddressError = validateAddress($Address);
+    $PhoneError       = validatePhone($Phone);
+    $EmailError       = validateEmail($Email);
+    $AddressError     = validateAddress($Address);
 
 
     if ($SearchPhoneError == "" &&
