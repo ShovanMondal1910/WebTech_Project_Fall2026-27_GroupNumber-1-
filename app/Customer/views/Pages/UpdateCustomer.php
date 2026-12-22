@@ -10,6 +10,7 @@ include __DIR__ . "/../../controllers/UpdateCustomerController.php";
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Update Customer</title>
+    <script src="../js/UpdateCustomerValidation.js?v=1" defer></script>
 
     <link rel="stylesheet" href="../Design/UpdateCustomer.css">
 </head>
