@@ -43,8 +43,8 @@ include __DIR__ . "/../../controllers/UpdateCustomerController.php";
                         <input type="text"
                             name="searchPhone"
                             id="searchPhone"
-                            value="<?php echo htmlspecialchars($SearchPhone); ?>"
-                            placeholder="Enter Phone Number (e.g., 017xxxxxxxx)">
+                            value=" "
+                            placeholder="Enter Phone Number">
 
                         <p id="SearchPhoneError" class="Errors">
                             <?php echo htmlspecialchars($SearchPhoneError); ?>
