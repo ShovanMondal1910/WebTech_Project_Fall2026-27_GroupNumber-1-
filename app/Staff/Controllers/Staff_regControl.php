@@ -328,7 +328,7 @@ if($Page == "login" && ($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
             if($Staff)
             {
                 session_regenerate_id(true);
-                $_SESSION["loged_in"] = true;
+                $_SESSION["staff_logged_in"] = true;
                 $_SESSION["user_id"] = $User["id"];
                 $_SESSION["stuff_id"] = $Staff["stuffId"];
                 $_SESSION["username"] = $User["username"];
