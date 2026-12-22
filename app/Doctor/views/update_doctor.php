@@ -26,9 +26,7 @@ include __DIR__ . "/../controllers/update_doctor_controller.php";
                 <tr>
                     <td><label for="searchPhone">Phone Number :</label></td>
                     <td>
-                        <input type="text" name="searchPhone" id="searchPhone"
-                            value="<?php echo htmlspecialchars($SearchPhone); ?>"
-                            placeholder="Enter Phone Number (e.g., 017xxxxxxxx)">
+                        <input type="text" name="searchPhone" id="searchPhone" value="<?php echo htmlspecialchars($SearchPhone); ?>" placeholder="Enter Phone Number (e.g., 017xxxxxxxx)">
                         <p id="SearchPhoneError" class="Errors"><?php echo htmlspecialchars($SearchPhoneError); ?></p>
                         <p id="SearchStatus" class="ok"></p>
                     </td>
