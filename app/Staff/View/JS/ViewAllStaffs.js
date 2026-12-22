@@ -13,7 +13,7 @@ function validate_search() {
 }
 
 function show_all_rows() {
-    let rows = document.querySelectorAll("#stuffTable tbody tr");
+    let rows = document.querySelectorAll("#staffTable tbody tr");
 
     for (let i = 0; i < rows.length; i++) {
         rows[i].style.display = "";
@@ -23,7 +23,7 @@ function show_all_rows() {
 function search_stuff() {
     let search = document.getElementById("search").value.trim().toLowerCase();
     let error = document.getElementById("SearchError");
-    let rows = document.querySelectorAll("#stuffTable tbody tr");
+    let rows = document.querySelectorAll("#staffTable tbody tr");
     let found = 0;
 
     for (let i = 0; i < rows.length; i++) {
