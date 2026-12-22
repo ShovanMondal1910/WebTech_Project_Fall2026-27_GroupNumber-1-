@@ -15,7 +15,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["update_staff"])) {
 
     if ($staffId > 0 && $name !== "" && $phone !== "" && $shift !== "") {
         if ($db->updateStaff($staffId, $name, $phone, $shift)) {
-            header("Location: ViewAllStaffs.php"); // Post / Redirect / Get
+            header("Location: ViewAllStaffs.php"); 
             exit;
         } else {
             $message = "Failed to update staff record.";
