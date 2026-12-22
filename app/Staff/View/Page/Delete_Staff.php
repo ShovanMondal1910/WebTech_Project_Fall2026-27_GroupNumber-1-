@@ -15,7 +15,6 @@ require_once __DIR__ . "/../../Controllers/Staff_deleteControl.php";
     <a href="Staff_Welcome.php">Staff Panel</a>
     <a href="ViewAllStaffs.php">View All Staffs</a>
     <a href="UpdateStaff.php">Update Staff</a>
-    <a href="Delete_Staff.php" class="active">Delete Staff</a>
     <a href="SellMedicine.php">Sell Medicine</a>
 </div>
 
