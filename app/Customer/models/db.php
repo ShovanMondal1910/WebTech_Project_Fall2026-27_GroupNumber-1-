@@ -97,6 +97,8 @@ class Database{
         $stmt->close();
         return $exist;
     }
+
+    public function updateCustomer($searchPhone, $phone, $email, $address)
        
 
    
