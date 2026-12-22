@@ -20,7 +20,16 @@
                 <a href="medicines.html">Medicines</a>
                 <a href="cart.html">My Cart</a>
                 <a href="orders.html">My Orders</a>
-                <a href="CustomerDashboard.php">Customer</a>
+                <div class="dropdown">
+                <a href="#">Customer ▼</a>
+                <div class="dropdown-content">
+                <a href="AddCustomer.php">Add Customer</a>
+                <a href="SearchCustomer.php">Search Customer</a>
+                <a href="ViewCustomers.php">View All Customers</a>
+                <a href="UpdateCustomer.php">Update Customer</a>
+                <a href="DeleteCustomer.php">Delete Customer</a>
+                </div>
+            </div>
                 <a href="../../controllers/LogoutController.php">Logout</a>
             </nav>
         </header>
