@@ -125,7 +125,7 @@ require_once __DIR__ . "/../../Controllers/Sell medicineControl.php";
                         <td>
                             <form method="post" style="display:inline;" onsubmit="return confirm('Delete this sale record?');">
                                 <input type="hidden" name="delete_sale_id" value="<?php echo (int) $sale["id"]; ?>">
-                                <input type="submit" value="Delete">
+                                <input type="submit" class="deleteBtn" value="Delete">
                             </form>
                         </td>
                     </tr>
