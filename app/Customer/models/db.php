@@ -81,7 +81,7 @@ class Database{
        $stmt->bind_param("s",$phone);
        $stmt->execute();
        $stmt->store_result();
-       $exist=$stmt->num_rows.0;
+       $exist=$stmt->num_rows()>0;
        $stmt->close();
        return $exist;
     }
